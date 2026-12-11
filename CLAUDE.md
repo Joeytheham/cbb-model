@@ -20,6 +20,16 @@ walk-forward against closing spreads. See README.md for commands.
    `attach` reads those CSVs. Needs the repo on GitHub with secret ODDS_API_KEY. Then: daily model
    picks into the `bets` ledger (paper=True) and closing line value tracking.
 
+## Box scores (found 2026-12-11, not yet used)
+super_sked col 50 is a Python-literal list: [date, minutes, team1, team2, then team1 FGM, FGA, 3PM, 3PA,
+FTM, FTA, OREB, DREB, REB, AST, STL, BLK, TO, PF, PTS (idx 4-18), then team2 same 15 stats (idx 19-33),
+possessions (idx 34), ...]. team1 = away (col 8). Checked: 2*FGM+3PM+FTM == PTS == score for 99.8% of D1
+games 2022-2026 (drop the ~0.2% that don't). Unplayed games have no box score.
+Planned step 2b: parse into a team_games table, then as-of-date (earlier dates only) opponent-adjusted
+tempo, per-possession efficiency and Four Factors (eFG%, TO%, ORB%, FT rate, 3PA rate) for offense and
+defense. Add features one group at a time; keep a group only if out-of-sample MAE improves.
+Height/experience: not in this file; would need a per-season historical source (unverified).
+
 ## Rules (do not break)
 - Features use only games from EARLIER dates. Same-day games never see each other. `tests/test_leakage.py` must pass.
 - Never backtest with a current-day rating snapshot; it contains the future.
