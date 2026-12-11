@@ -1,0 +1,39 @@
+from datetime import date
+
+import pandas as pd
+
+from backtest.performance import ats, join_lines, line_moves_toward_model, straight_up
+
+
+def _preds():
+    return pd.DataFrame({
+        "date": pd.to_datetime(["2026-12-11"] * 3), "home": ["A", "C", "E"], "away": ["B", "D", "F"],
+        "pred_margin": [10.0, -3.0, 2.0], "margin": [6.0, 4.0, 3.0],
+        "home_score": [76, 74, 73], "away_score": [70, 70, 70],
+    })
+
+
+def _lines():
+    # game 2 logged with home/away swapped (D home) -> must flip sign when joined
+    return pd.DataFrame({"date": [date(2026, 12, 11)] * 3, "home": ["A", "D", "E"], "away": ["B", "C", "F"],
+                         "open_spread": [-6.0, 1.0, -3.0], "close_spread": [-7.5, 2.0, -3.0], "n_snaps": [2, 2, 2]})
+
+
+def test_join_flips_swapped_games():
+    j = join_lines(_preds(), _lines()).set_index("home")
+    assert j.loc["C", "close_spread"] == -2.0 and j.loc["A", "close_spread"] == -7.5
+
+
+def test_ats_record():
+    j = join_lines(_preds(), _lines())
+    r = ats(j)
+    # A: model +10 vs line home by 7.5 -> bet A; won by 6 -> L.  C: model -3 vs C by 2 -> bet D; C won by 4 -> L.
+    # E: model +2 vs line home by 3 -> bet F; E won by 3 -> push.
+    assert (r["w"], r["l"], r["push"]) == (0, 2, 1)
+
+
+def test_straight_up_and_line_moves():
+    assert straight_up(_preds())["correct"] == 2
+    m = line_moves_toward_model(join_lines(_preds(), _lines()))
+    # A: model liked A vs open (10 > 6), line moved to A -7.5 -> toward. C: model liked D vs open C -1, moved to C -2 -> away.
+    assert (m["toward"], m["games"]) == (1, 2)

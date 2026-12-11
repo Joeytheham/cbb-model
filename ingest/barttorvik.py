@@ -146,7 +146,37 @@ def load_seasons(years, db_path, refetch=False) -> pd.DataFrame:
     return games
 
 
+def current_season(today=None) -> int:
+    """Season year as Barttorvik names it: 2026-27 -> 2027 (new season from August)."""
+    today = today or pd.Timestamp.now(tz="America/New_York")
+    return today.year + 1 if today.month >= 8 else today.year
+
+
+def refresh(year: int) -> None:
+    """Re-download one season's super_sked, keeping the old file unless the new one looks sane
+    (same column count, at least as many rows). Used by the daily GitHub Action."""
+    path = RAW_DIR / f"super_sked_{year}.csv"
+    old = pd.read_csv(path, header=None) if path.exists() else None
+    backup = path.with_suffix(".bak")
+    if path.exists():
+        path.replace(backup)
+    try:
+        new = pd.read_csv(fetch_raw("super_sked", year), header=None)
+        if old is not None and (new.shape[1] != old.shape[1] or len(new) < len(old)):
+            raise RuntimeError(f"new file looks wrong: {new.shape} vs old {old.shape}")
+        played = pd.to_numeric(new[COLMAP["home_score"]], errors="coerce").notna().sum()
+        print(f"refreshed {path}: {len(new):,} rows, {played:,} with scores")
+        backup.unlink(missing_ok=True)
+    except Exception as e:
+        if backup.exists():
+            backup.replace(path)
+        raise SystemExit(f"refresh failed, kept the old file: {e}")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) >= 2 and sys.argv[1] == "refresh":
+        refresh(int(sys.argv[2]) if len(sys.argv) >= 3 else current_season())
+        sys.exit(0)
     if len(sys.argv) >= 3 and sys.argv[1] == "inspect":
         year = int(sys.argv[2])
         inspect_raw(fetch_raw("super_sked", year))

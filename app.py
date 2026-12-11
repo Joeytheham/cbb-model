@@ -18,7 +18,8 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from backtest.walkforward import walk_forward
+from backtest import performance as perf
+from backtest.walkforward import BREAKEVEN, walk_forward
 from features.boxscore import box_features_from_state, build_box_features
 from features.ratings import build_features, features_from_state
 from ingest.live_lines import book_lines, consensus, line_history, open_lines, fetch_current, logged_snapshots, schedule, todays_games
@@ -30,8 +31,11 @@ st.set_page_config(page_title="CBB model", layout="wide")
 
 
 @st.cache_data(show_spinner="Loading games...")
-def load_games(db: str) -> pd.DataFrame:
-    if not Path(db).exists():  # e.g. on Streamlit Community Cloud: build from the season files in data/raw
+def load_games(db: str, raw_stamp: float = 0.0) -> pd.DataFrame:
+    """raw_stamp (newest data/raw mtime) is only a cache key: new results -> reload."""
+    raw = list(Path("data/raw").glob("super_sked_*.csv"))
+    stale = Path(db).exists() and raw and max(f.stat().st_mtime for f in raw) > Path(db).stat().st_mtime
+    if not Path(db).exists() or stale:  # e.g. on Streamlit Community Cloud, or after the daily results refresh
         from ingest.barttorvik import load_seasons
         years = sorted(int(p.stem.rsplit("_", 1)[1]) for p in Path("data/raw").glob("super_sked_*.csv"))
         load_seasons(years, db)
@@ -206,7 +210,7 @@ def show_reason(g, r):
 
 
 try:
-    games = load_games(DB)
+    games = load_games(DB, max((f.stat().st_mtime for f in Path("data/raw").glob("super_sked_*.csv")), default=0.0))
 except Exception as e:
     st.error(f"Could not read {DB}: {e}\n\nBuild it first: `python -m ingest.barttorvik load 2022 2023 2024 2025 2026 2027`")
     st.stop()
@@ -220,7 +224,8 @@ st.title("College basketball margin model")
 st.caption(f"{len(games):,} games, {games['date'].min():%Y-%m-%d} to {games['date'].max():%Y-%m-%d}. "
            "Margins are HOME minus AWAY points.")
 
-tab_today, tab_match, tab_team, tab_bt = st.tabs(["Analyze today's matchups", "Matchup", "Team ratings", "Backtest"])
+tab_today, tab_perf, tab_match, tab_team, tab_bt = st.tabs(
+    ["Analyze today's matchups", "Performance history", "Matchup", "Team ratings", "Backtest"])
 
 latest_season = games["season"].max()
 teams = sorted(set(games.loc[games["season"] == latest_season, "home"])
@@ -319,6 +324,89 @@ with tab_today:
         if not bad.empty:
             st.warning("Could not match these odds-feed team names; add them to data/team_overrides.csv: "
                        + ", ".join(sorted(set(bad.loc[bad["home"].isna(), "odds_home"]) | set(bad.loc[bad["away"].isna(), "odds_away"]))))
+
+TRACK_START = pd.Timestamp("2026-12-11")  # live tracking began with Denver at UTSA
+
+with tab_perf:
+    st.subheader("Performance history")
+    st.caption("Live record since 2026-12-11 (first game: Denver at UTSA). Each pick uses ratings from earlier "
+               "dates only and a model trained only on earlier seasons, compared with the last pre-game line "
+               "the logger saved. Games count once their final scores are loaded (results refresh daily).")
+    live = preds[pd.to_datetime(preds["date"]) >= TRACK_START]
+    if live.empty:
+        st.info("No finished games since tracking started yet. Today's games (starting with Denver at UTSA) "
+                "show up here after tomorrow morning's results refresh.")
+    else:
+        su = perf.straight_up(live)
+        a, b, c = st.columns(3)
+        a.metric("Games tracked", f"{su['games']:,}")
+        b.metric("Winners picked", f"{su['correct']}-{su['wrong']}", f"{su['pct']:.1%}", delta_color="off")
+        c.metric("Avg miss on the margin", f"{su['mae']:.2f} pts")
+        st.caption(f"Winner % 95% CI: {su['lo']:.1%} to {su['hi']:.1%}. Picking winners is the easy part; "
+                   "the spread record below is what matters for betting.")
+    st.markdown("#### Against the spread (games the logger saw)")
+    ov2 = pd.read_csv("data/team_overrides.csv") if Path("data/team_overrides.csv").exists() else None
+    lines_all = perf.logged_lines(logged_snapshots(), sorted(set(games["home"]) | set(games["away"])),
+                                  dict(zip(ov2["odds_name"], ov2["canonical"])) if ov2 is not None else {})
+    j = perf.join_lines(live, lines_all)
+    if j.empty:
+        st.info(f"No finished games with a logged line yet. The logger started 2026-12-11 and has lines for "
+                f"{len(lines_all)} games so far; they count here once their final scores are loaded (the "
+                "results file refreshes once a day). Until a few hundred games are in, any ATS record is mostly luck.")
+    else:
+        rows = []
+        for t in (0.0, 2.0, 4.0, 6.0):
+            r = perf.ats(j, t)
+            rows.append({"bet when model differs by": f"{t:.0f}+ pts" if t else "any amount", "bets": r["bets"],
+                         "record (W-L-P)": f"{r['w']}-{r['l']}-{r['push']}",
+                         "win %": "" if np.isnan(r["pct"]) else f"{r['pct']:.1%}",
+                         "95% CI": "" if np.isnan(r["lo"]) else f"{r['lo']:.1%} to {r['hi']:.1%}",
+                         "ROI at -110": "" if np.isnan(r["roi"]) else f"{r['roi']:+.1%}"})
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+        r0 = perf.ats(j)
+        st.caption(f"Break-even at -110 is {BREAKEVEN:.1%}. On these {r0['bets']} games: model avg miss "
+                   f"{r0['model_mae']:.2f} pts vs market (closing line) {r0['market_mae']:.2f} pts; the model "
+                   "has to beat the market's number before any edge is believable. Lines are the last pre-game "
+                   "snapshot the logger took (median across books), not always the true close.")
+        mv = perf.line_moves_toward_model(j)
+        if mv["games"]:
+            st.markdown(f"**Line moved toward the model's side:** {mv['toward']} of {mv['games']} games "
+                        f"({mv['pct']:.0%}, 95% CI {mv['lo']:.0%} to {mv['hi']:.0%}). Above 50% over many games "
+                        "would suggest the model sees something the market later agrees with.")
+        show = j.sort_values("date", ascending=False).head(200)
+        edge = show["pred_margin"] + show["close_spread"]
+        diff = show["margin"] + show["close_spread"]
+        res = np.where(diff == 0, "push", np.where((edge > 0) == (diff > 0), "W", "L"))
+        st.dataframe(pd.DataFrame({
+            "date": pd.to_datetime(show["date"]).dt.strftime("%Y-%m-%d"),
+            "matchup": show["away"] + " at " + show["home"],
+            "line (home)": show["close_spread"].map(fmt_line),
+            "model (home)": (-show["pred_margin"]).map(fmt_line),
+            "final": show["away_score"].astype(int).astype(str) + "-" + show["home_score"].astype(int).astype(str),
+            "model side": np.where(edge > 0, show["home"], show["away"]),
+            "ATS": res,
+        }), width="stretch", hide_index=True)
+
+    st.markdown("#### Tracked games")
+    recent = live.sort_values("date", ascending=False)
+    ok_w = np.sign(recent["pred_margin"]) == np.sign(recent["margin"])
+    st.dataframe(pd.DataFrame({
+        "date": pd.to_datetime(recent["date"]).dt.strftime("%Y-%m-%d"),
+        "matchup": recent["away"] + np.where(recent["neutral"], " vs ", " at ") + recent["home"],
+        "model (home)": (-recent["pred_margin"]).map(fmt_line),
+        "final (away-home)": recent["away_score"].astype(int).astype(str) + "-" + recent["home_score"].astype(int).astype(str),
+        "miss (pts)": (recent["pred_margin"] - recent["margin"]).abs().round(1),
+        "winner": np.where(ok_w, "✓", "✗"),
+    }), width="stretch", hide_index=True)
+
+    with st.expander("Before live tracking: backtest on 2024 to 2026-12-10 (no betting lines)"):
+        old = preds[pd.to_datetime(preds["date"]) < TRACK_START]
+        so = perf.straight_up(old)
+        st.markdown(f"{so['games']:,} games: winners {so['correct']:,}-{so['wrong']:,} ({so['pct']:.1%}, 95% CI "
+                    f"{so['lo']:.1%} to {so['hi']:.1%}), avg miss {so['mae']:.2f} pts, within 10 pts "
+                    f"{so['within_10']:.0%}. Same out-of-sample method as above; no spread record because no "
+                    "historical lines are loaded (step 3 of the plan).")
+        st.dataframe(perf.by_season(old), width="stretch", hide_index=True)
 
 with tab_match:
     st.subheader("Predict a game")
