@@ -16,7 +16,8 @@ walk-forward against closing spreads. See README.md for commands.
   data/live CSVs + in-memory live fetches), PRE-GAME snapshots only (feed carries in-game lines), consensus home
   spread, line history (open/move columns, movement chart), home/neutral from the unplayed rows of super_sked.
 - `backtest/performance.py` + app "Performance history" tab: live record from TRACK_START 2026-12-11 (first game
-  Denver at UTSA): winners, ATS vs last logged pre-game line (CI, ROI, model vs market MAE), line-moved-toward-model.
+  Denver at UTSA): winners, CLV (bet = model side at first logged line, vs last pre-game line; counts at tip-off,
+  started games scored with season_model), ATS vs last logged pre-game line (CI, ROI, model vs market MAE).
   Older walk-forward backtest in an expander. Results refresh: `python -m ingest.barttorvik refresh` (keeps old file
   if the download looks wrong), run by log-lines.yml on every run (6x/day).
 - `features/boxscore.py`: as-of-date opponent-adjusted tempo + Four Factors ratings from box scores (step 2b).

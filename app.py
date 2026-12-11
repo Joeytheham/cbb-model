@@ -69,6 +69,42 @@ def full_model(feat: pd.DataFrame):
     return make_model().fit(train[cols], train["margin"]), cols
 
 
+@st.cache_resource(show_spinner=False)
+def season_model(feat: pd.DataFrame):
+    """Model trained only on seasons before the current one: the same model walk_forward uses for this
+    season, so live picks are out of sample."""
+    cols = [c for c in FEATURES if c in feat.columns]
+    cur = feat["season"].max()
+    train = feat[(feat["season"] < cur) & (feat[["n_h", "n_a"]].min(axis=1) >= 3)]
+    return make_model().fit(train[cols], train["margin"]), cols
+
+
+def clv_games(lines_all: pd.DataFrame, j: pd.DataFrame) -> pd.DataFrame:
+    """Games since TRACK_START whose tip has passed: finished ones (j, from walk-forward preds) plus started or
+    unscored ones scored now from saved ratings with the season model."""
+    cols_keep = ["date", "home", "away", "open_spread", "close_spread", "pred_margin"]
+    done = j[cols_keep].copy() if not j.empty else pd.DataFrame(columns=cols_keep)
+    done["date"] = pd.to_datetime(done["date"]).dt.date
+    now = pd.Timestamp.now(tz="UTC").tz_localize(None)
+    st_ = lines_all[(pd.to_datetime(lines_all["commence_time"]) < now)
+                    & (pd.to_datetime(lines_all["date"]) >= TRACK_START)]
+    if not done.empty:
+        key = set(zip(done["date"], done["home"], done["away"])) | set(zip(done["date"], done["away"], done["home"]))
+        st_ = st_[[k not in key for k in zip(st_["date"], st_["home"], st_["away"])]]
+    last_day = pd.to_datetime(games["date"]).max().date()
+    st_ = st_[st_["date"] > last_day]  # games on days after the last loaded result: ratings state is valid
+    parts = [done]
+    if not st_.empty:
+        m, cols = season_model(feat)
+        sched = schedule()
+        neutral = {(r.date, r.home, r.away): r.neutral for r in sched.itertuples()}
+        for d, g in st_.groupby("date"):
+            mu = [(r.home, r.away, neutral.get((d, r.home, r.away), False)) for r in g.itertuples()]
+            p = predict_games(games, mu, m, cols, d)
+            parts.append(g.assign(pred_margin=p["pred_margin"].values)[cols_keep])
+    return pd.concat(parts, ignore_index=True)
+
+
 def predict_games(games: pd.DataFrame, matchups, model, cols, day=None) -> pd.DataFrame:
     """Score unplayed games (home, away, neutral) on `day` (default: the day after the last game) from the
     saved end-of-history ratings. They all share one date, so they never see each other."""
@@ -361,11 +397,52 @@ with tab_perf:
         c.metric("Avg miss on the margin", f"{su['mae']:.2f} pts")
         st.caption(f"Winner % 95% CI: {su['lo']:.1%} to {su['hi']:.1%}. Picking winners is the easy part; "
                    "the spread record below is what matters for betting.")
-    st.markdown("#### Against the spread (games the logger saw)")
+    st.markdown("#### Beating the closing line (CLV)")
     ov2 = pd.read_csv("data/team_overrides.csv") if Path("data/team_overrides.csv").exists() else None
     lines_all = perf.logged_lines(logged_snapshots(), sorted(set(games["home"]) | set(games["away"])),
                                   dict(zip(ov2["odds_name"], ov2["canonical"])) if ov2 is not None else {})
     j = perf.join_lines(live, lines_all)
+    cg = clv_games(lines_all, j)
+    c0 = perf.clv(cg)
+    if c0["bets"] == 0:
+        st.info("No tracked games have tipped off yet. CLV needs no final score, so games count as soon as they start.")
+    else:
+        a, b, c = st.columns(3)
+        a.metric("Bets tracked", c0["bets"])
+        b.metric("Beat the closing line", f"{c0['beat']}-{c0['worse']}" + (f" ({c0['same']} same)" if c0["same"] else ""),
+                 "" if np.isnan(c0["pct"]) else f"{c0['pct']:.0%}", delta_color="off")
+        c.metric("Avg CLV per bet", f"{c0['avg_pts']:+.2f} pts")
+        if not np.isnan(c0["lo"]):
+            st.caption(f"Beat % 95% CI: {c0['lo']:.0%} to {c0['hi']:.0%} (games whose line did not move are left out "
+                       "of the %). Over hundreds of bets, beating the close more than ~50% with positive average CLV "
+                       "is the best early sign of a real edge; win/loss records take far longer to mean anything.")
+        rows = []
+        for t in (0.0, 2.0, 4.0, 6.0):
+            r = perf.clv(cg, t)
+            rows.append({"bet when model differs by": f"{t:.0f}+ pts" if t else "any amount", "bets": r["bets"],
+                         "beat-worse-same": f"{r['beat']}-{r['worse']}-{r['same']}",
+                         "beat %": "" if np.isnan(r["pct"]) else f"{r['pct']:.0%}",
+                         "95% CI": "" if np.isnan(r["lo"]) else f"{r['lo']:.0%} to {r['hi']:.0%}",
+                         "avg CLV": "" if np.isnan(r["avg_pts"]) else f"{r['avg_pts']:+.2f} pts"})
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+        cg = cg.assign(edge=cg["pred_margin"] + cg["open_spread"]).sort_values("date", ascending=False)
+        side_home = cg["edge"] > 0
+        pts = np.where(side_home, cg["open_spread"] - cg["close_spread"], cg["close_spread"] - cg["open_spread"])
+        st.dataframe(pd.DataFrame({
+            "date": pd.to_datetime(cg["date"]).dt.strftime("%Y-%m-%d"),
+            "matchup": cg["away"] + " at " + cg["home"],
+            "model (home)": (-cg["pred_margin"]).map(fmt_line),
+            "bet": np.where(side_home, cg["home"] + " " + cg["open_spread"].map(fmt_line),
+                            cg["away"] + " " + (-cg["open_spread"]).map(fmt_line)),
+            "closed": np.where(side_home, cg["home"] + " " + cg["close_spread"].map(fmt_line),
+                               cg["away"] + " " + (-cg["close_spread"]).map(fmt_line)),
+            "CLV": [("0.0" if abs(x) < 0.05 else f"{x:+.1f}") for x in pts],
+        }), width="stretch", hide_index=True)
+        st.caption("Bet = the model's side at the first line the logger saw that day (usually ~11 AM ET, not the "
+                   "true opening line). Close = the last pre-game snapshot (median across books). Picks come from "
+                   "a model trained only on earlier seasons, so they can differ by a few tenths from today's tab.")
+
+    st.markdown("#### Against the spread (games the logger saw)")
     if j.empty:
         st.info(f"No finished games with a logged line yet. The logger started 2026-12-11 and has lines for "
                 f"{len(lines_all)} games so far; they count here once their final scores are loaded (the "
@@ -385,11 +462,6 @@ with tab_perf:
                    f"{r0['model_mae']:.2f} pts vs market (closing line) {r0['market_mae']:.2f} pts; the model "
                    "has to beat the market's number before any edge is believable. Lines are the last pre-game "
                    "snapshot the logger took (median across books), not always the true close.")
-        mv = perf.line_moves_toward_model(j)
-        if mv["games"]:
-            st.markdown(f"**Line moved toward the model's side:** {mv['toward']} of {mv['games']} games "
-                        f"({mv['pct']:.0%}, 95% CI {mv['lo']:.0%} to {mv['hi']:.0%}). Above 50% over many games "
-                        "would suggest the model sees something the market later agrees with.")
         show = j.sort_values("date", ascending=False).head(200)
         edge = show["pred_margin"] + show["close_spread"]
         diff = show["margin"] + show["close_spread"]

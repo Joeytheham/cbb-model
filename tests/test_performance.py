@@ -37,3 +37,11 @@ def test_straight_up_and_line_moves():
     m = line_moves_toward_model(join_lines(_preds(), _lines()))
     # A: model liked A vs open (10 > 6), line moved to A -7.5 -> toward. C: model liked D vs open C -1, moved to C -2 -> away.
     assert (m["toward"], m["games"]) == (1, 2)
+
+
+def test_clv():
+    from backtest.performance import clv
+    r = clv(join_lines(_preds(), _lines()))
+    # A: bet home at -6, closed -7.5 -> +1.5 (beat). C: bet D (away) at C -1, closed C -2 -> -1 (worse).
+    # E: model +2 vs open home by 3 -> bet F at +3, closed +3 -> same.
+    assert (r["beat"], r["worse"], r["same"]) == (1, 1, 1) and abs(r["avg_pts"] - (1.5 - 1.0) / 3) < 1e-9

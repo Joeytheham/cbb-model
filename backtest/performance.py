@@ -44,7 +44,7 @@ def logged_lines(snaps: pd.DataFrame, canon_teams, overrides: dict) -> pd.DataFr
     s = pregame(snaps)
     s = s[(s["market"] == "spreads") & (s["outcome"] == s["home_team"])].dropna(subset=["point"])
     if s.empty:
-        return pd.DataFrame(columns=["date", "home", "away", "open_spread", "close_spread", "n_snaps"])
+        return pd.DataFrame(columns=["date", "home", "away", "open_spread", "close_spread", "n_snaps", "commence_time"])
     med = (s.groupby(["event_id", "commence_time", "home_team", "away_team", "snapshot_ts"])["point"]
            .median().reset_index().sort_values("snapshot_ts"))
     ev = (med.groupby(["event_id", "commence_time", "home_team", "away_team"])
@@ -54,7 +54,8 @@ def logged_lines(snaps: pd.DataFrame, canon_teams, overrides: dict) -> pd.DataFr
     m = dict(zip(mp["odds_name"], mp["canonical"]))
     ev["home"], ev["away"] = ev["home_team"].map(m), ev["away_team"].map(m)
     ev["date"] = pd.to_datetime(ev["commence_time"]).dt.tz_localize("UTC").dt.tz_convert(ET).dt.date
-    return ev.dropna(subset=["home", "away"])[["date", "home", "away", "open_spread", "close_spread", "n_snaps"]]
+    return ev.dropna(subset=["home", "away"])[["date", "home", "away", "open_spread", "close_spread", "n_snaps",
+                                               "commence_time"]]
 
 
 def join_lines(p: pd.DataFrame, lines: pd.DataFrame) -> pd.DataFrame:
@@ -103,4 +104,19 @@ def line_moves_toward_model(j: pd.DataFrame) -> dict:
     return dict(games=n, toward=good, pct=good / n if n else np.nan, lo=lo, hi=hi)
 
 
-__all__ = ["straight_up", "by_season", "logged_lines", "join_lines", "ats", "line_moves_toward_model", "BREAKEVEN"]
+def clv(j: pd.DataFrame, min_edge: float = 0.0) -> dict:
+    """Closing line value. The bet: the model's side at the FIRST logged line of the day, placed when the
+    model differs from that line by at least min_edge. It beat the close if the last pre-game line ended up
+    worse for that side (e.g. bet home -3, closed -4.5 = +1.5 points of CLV)."""
+    j = j.dropna(subset=["open_spread", "close_spread", "pred_margin"])
+    edge = j["pred_margin"] - (-j["open_spread"])  # >0: model likes home vs the opening line
+    j, edge = j[edge.abs() >= max(min_edge, 1e-9)], edge[edge.abs() >= max(min_edge, 1e-9)]
+    pts = np.where(edge > 0, j["open_spread"] - j["close_spread"], j["close_spread"] - j["open_spread"])
+    beat, worse = int((pts > 0).sum()), int((pts < 0).sum())
+    lo, hi = wilson(beat, beat + worse)
+    return dict(bets=len(j), beat=beat, same=int((pts == 0).sum()), worse=worse,
+                pct=beat / (beat + worse) if beat + worse else np.nan, lo=lo, hi=hi,
+                avg_pts=float(pts.mean()) if len(j) else np.nan, points=pts)
+
+
+__all__ = ["straight_up", "by_season", "logged_lines", "join_lines", "ats", "clv", "line_moves_toward_model", "BREAKEVEN"]
