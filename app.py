@@ -12,6 +12,7 @@ import os
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
+from urllib.parse import quote_plus
 
 import numpy as np
 import pandas as pd
@@ -115,6 +116,11 @@ def fmt_line(x) -> str:
     return "PK" if abs(x) < 0.05 else f"{x:+.1f}"
 
 
+def news_url(team: str) -> str:
+    """Google News search for the last 3 days (free, opens in a new tab)."""
+    return "https://news.google.com/search?q=" + quote_plus(f'"{team}" basketball when:3d') + "&hl=en-US&gl=US&ceid=US:en"
+
+
 def fmt_price(x) -> str:
     return "" if pd.isna(x) else f"{int(x):+d}"
 
@@ -146,6 +152,8 @@ def show_reason(g, r):
     gap = pm - mkt_margin  # >0: model likes home more than the market
     st.markdown(f"#### Why the model says {home} {fmt_line(-pm)} (market {home} {fmt_line(g['mkt_home_spread'])})")
     lean = home if gap > 0 else away
+    oh, oa = (g["odds_away"], g["odds_home"]) if g["flipped"] else (g["odds_home"], g["odds_away"])
+    st.markdown(f"Check the news: [{away}]({news_url(oa)}) · [{home}]({news_url(oh)})")
     st.write(f"The model is **{abs(gap):.1f} points more favorable to {lean}** than the market. "
              f"Below is how the model builds its number for {home} (points toward each team).")
     rows = [(k, v) for k, v in parts.items()] + [("Baseline (average home result in training data)", const)]
@@ -245,13 +253,17 @@ with tab_today:
                 "difference": view["difference"].map(lambda d: f"{d:+.1f}"),
                 "model leans": view["model_side"],
                 "books": view["n_books"].astype(int).astype(str) + " books",
+                "away news": [news_url(n) for n in np.where(view["flipped"], view["odds_home"], view["odds_away"])],
+                "home news": [news_url(n) for n in np.where(view["flipped"], view["odds_away"], view["odds_home"])],
                 "games played (home/away)": view["n_h"].astype(int).astype(str) + " / " + view["n_a"].astype(int).astype(str),
             })
             out.loc[~view["sched_found"].values, "site"] = "home: " + view["home"] + " (not in schedule; assumed home)"
-            st.caption("Click a **matchup** to see why the model differs from the market, or a **books** cell to "
-                       "see every sportsbook's line.")
+            st.caption("Click a **matchup** to see why the model differs from the market, a **books** cell to "
+                       "see every sportsbook's line, or **news** for the last 3 days of news on that team.")
             ev = st.dataframe(out, width="stretch", hide_index=True, on_select="rerun",
-                              selection_mode="single-cell", key="today_table")
+                              selection_mode="single-cell", key="today_table",
+                              column_config={"away news": st.column_config.LinkColumn("away news", display_text="news"),
+                                             "home news": st.column_config.LinkColumn("home news", display_text="news")})
             st.caption("difference = model spread - market spread. Negative: model likes the home team more than "
                        "the market; positive: the away team. The model has NOT yet been tested against closing "
                        "lines (no historical odds loaded), so these differences are not proven betting edges. "
