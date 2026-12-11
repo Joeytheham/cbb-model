@@ -12,6 +12,7 @@ walk-forward against closing spreads. See README.md for commands.
 - `app.py`: Streamlit explorer (`streamlit run app.py`; deployed on Streamlit Community Cloud from main;
   the logger commits to main, so the app sees new snapshots): today's matchups (click matchup = why panel via models.baseline.explain,
   click books = per-book lines), matchup, team ratings, backtest tabs. Spreads always shown signed (-9.5, +8.5).
+  Why panel starts with a plain-language "Analyst breakdown" (models/narrative.py, one sentence per factor >= 0.3 pts).
 - `ingest/live_lines.py`: today's lines (live Odds API call if ODDS_API_KEY in env/Streamlit secrets, else newest
   data/live CSVs + in-memory live fetches), PRE-GAME snapshots only (feed carries in-game lines), consensus home
   spread, line history (open/move columns, movement chart), home/neutral from the unplayed rows of super_sked.
