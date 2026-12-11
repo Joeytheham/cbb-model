@@ -69,6 +69,7 @@ def todays_games(lines: pd.DataFrame, day, canon_teams, overrides: dict, sched: 
     m = dict(zip(mp["odds_name"], mp["canonical"]))
     g["home"], g["away"] = g["home_team"].map(m), g["away_team"].map(m)
     g["mkt_home_spread"] = g["home_spread"]
+    g["flipped"] = False
     sk = sched[sched["date"] == day]
     same = {(r.home, r.away): r.neutral for r in sk.itertuples()}
     neutral, found = [], []
@@ -78,9 +79,22 @@ def todays_games(lines: pd.DataFrame, day, canon_teams, overrides: dict, sched: 
         elif (r.away, r.home) in same:  # sources disagree on home side: use the schedule's, flip the spread
             g.at[i, "home"], g.at[i, "away"] = r.away, r.home
             g.at[i, "mkt_home_spread"] = -r.home_spread
+            g.at[i, "flipped"] = True
             neutral.append(same[(r.away, r.home)]), found.append(True)
         else:
             neutral.append(False), found.append(False)
     g["neutral"], g["sched_found"] = neutral, found
     g = g.rename(columns={"home_team": "odds_home", "away_team": "odds_away"})
     return g.sort_values("tip_et").reset_index(drop=True)
+
+
+def book_lines(snaps: pd.DataFrame, game) -> pd.DataFrame:
+    """Every book's spread for one game (latest snapshot), in our home/away orientation."""
+    s = snaps[(snaps["event_id"] == game["event_id"]) & (snaps["market"] == "spreads")]
+    s = s[s["snapshot_ts"] == s["snapshot_ts"].max()]
+    home_name = game["odds_away"] if game["flipped"] else game["odds_home"]
+    h = s[s["outcome"] == home_name].set_index("book")
+    a = s[s["outcome"] != home_name].set_index("book")
+    out = pd.DataFrame({"home_line": h["point"], "home_price": h["price"],
+                        "away_line": a["point"], "away_price": a["price"]}).dropna(subset=["home_line"])
+    return out.reset_index().sort_values("home_line")

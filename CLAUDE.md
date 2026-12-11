@@ -10,7 +10,8 @@ walk-forward against closing spreads. See README.md for commands.
 - `ingest/warehouse.py`: DuckDB tables. HOME spread convention (-5.5 = home favored). Naive UTC timestamps.
 - `features/ratings.py`, `models/baseline.py`, `backtest/walkforward.py`: features, model, evaluation.
 - `app.py`: Streamlit explorer (`streamlit run app.py`; deployed on Streamlit Community Cloud from branch
-  claude/upbeat-mendel-2gdt07): today's matchups, matchup, team ratings, backtest tabs.
+  claude/upbeat-mendel-2gdt07): today's matchups (click matchup = why panel via models.baseline.explain,
+  click books = per-book lines), matchup, team ratings, backtest tabs. Spreads always shown signed (-9.5, +8.5).
 - `ingest/live_lines.py`: today's lines (live Odds API call if ODDS_API_KEY in env/Streamlit secrets, else newest
   data/live CSV), consensus home spread, home/neutral from the unplayed rows of super_sked.
 - `features/boxscore.py`: as-of-date opponent-adjusted tempo + Four Factors ratings from box scores (step 2b).

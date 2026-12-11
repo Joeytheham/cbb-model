@@ -20,9 +20,9 @@ import streamlit as st
 from backtest.walkforward import walk_forward
 from features.boxscore import build_box_features
 from features.ratings import build_features
-from ingest.live_lines import consensus, fetch_current, logged_snapshots, schedule, todays_games
+from ingest.live_lines import book_lines, consensus, fetch_current, logged_snapshots, schedule, todays_games
 from ingest.warehouse import read_games
-from models.baseline import FEATURES, make_model
+from models.baseline import FEATURES, explain, make_model
 
 DB = "data/warehouse.duckdb"
 st.set_page_config(page_title="CBB model", layout="wide")
@@ -110,6 +110,68 @@ def live_snapshot(_key: str, nonce: int):
     return fetch_current(_key)
 
 
+def fmt_line(x) -> str:
+    """Spreads always carry a sign: -9.5, +8.5 (PK for a pick'em)."""
+    return "PK" if abs(x) < 0.05 else f"{x:+.1f}"
+
+
+def fmt_price(x) -> str:
+    return "" if pd.isna(x) else f"{int(x):+d}"
+
+
+def show_books(snaps, g):
+    st.markdown(f"#### Lines by book: {g['away']} at {g['home']}" if not g["neutral"]
+                else f"#### Lines by book: {g['away']} vs {g['home']} (neutral)")
+    b = book_lines(snaps, g)
+    if b.empty:
+        st.info("No per-book lines in this snapshot.")
+        return
+    st.dataframe(pd.DataFrame({
+        "book": b["book"],
+        g["home"]: b["home_line"].map(fmt_line) + "  (" + b["home_price"].map(fmt_price) + ")",
+        g["away"]: b["away_line"].map(fmt_line) + "  (" + b["away_price"].map(fmt_price) + ")",
+    }), width="stretch", hide_index=True)
+    best_h, best_a = b["home_line"].max(), b["away_line"].max()
+    st.caption(f"Median {g['home']} {fmt_line(g['mkt_home_spread'])}. Best number for {g['home']}: "
+               f"{fmt_line(best_h)} ({', '.join(b.loc[b['home_line'] == best_h, 'book'])}); for {g['away']}: "
+               f"{fmt_line(best_a)} ({', '.join(b.loc[b['away_line'] == best_a, 'book'])}). Prices in parentheses.")
+
+
+def show_reason(g, r):
+    model, cols = full_model(feat)
+    parts, const = explain(model, cols, r)
+    home, away = g["home"], g["away"]
+    pm = r["pred_margin"]
+    mkt_margin = -g["mkt_home_spread"]
+    gap = pm - mkt_margin  # >0: model likes home more than the market
+    st.markdown(f"#### Why the model says {home} {fmt_line(-pm)} (market {home} {fmt_line(g['mkt_home_spread'])})")
+    lean = home if gap > 0 else away
+    st.write(f"The model is **{abs(gap):.1f} points more favorable to {lean}** than the market. "
+             f"Below is how the model builds its number for {home} (points toward each team).")
+    rows = [(k, v) for k, v in parts.items()] + [("Baseline (average home result in training data)", const)]
+    tbl = pd.DataFrame({
+        "factor": [k for k, _ in rows],
+        "points": [f"{abs(v):.1f} toward {home if v > 0 else away}" if abs(v) >= 0.05 else "0.0" for _, v in rows],
+    })
+    st.dataframe(tbl, width="stretch", hide_index=True)
+    who = lambda m: f"{home if m > 0 else away} by {abs(m):.1f}" if abs(m) >= 0.05 else "a pick'em"
+    st.caption(f"These add up to {who(pm)}. The ratings alone (team strength + home court, before the model's "
+               f"weighting) say {who(r['raw_margin'])}.")
+    biggest = max(parts.items(), key=lambda kv: abs(kv[1]))
+    notes = [f"Largest factor: **{biggest[0]}**, {abs(biggest[1]):.1f} points toward {home if biggest[1] > 0 else away}."]
+    notes.append(f"Ratings: {home} offense {r['off_h']:+.1f}, defense {r['def_h']:+.1f}; {away} offense "
+                 f"{r['off_a']:+.1f}, defense {r['def_a']:+.1f} (points vs average; defense + means allows more).")
+    n_min = int(min(r["n_h"], r["n_a"]))
+    if n_min < 8:
+        notes.append(f"Only {n_min} games played by one team this season, so its rating is still shaky.")
+    if int(r["rest_h"]) != int(r["rest_a"]):
+        notes.append(f"Rest: {home} {int(r['rest_h'])} days, {away} {int(r['rest_a'])} days (capped at 7).")
+    notes.append("The model does not know about injuries, suspensions, lineup changes, travel or motivation. "
+                 "The market does, so a big gap is often explained by news the model can't see.")
+    for n in notes:
+        st.markdown("- " + n)
+
+
 try:
     games = load_games(DB)
 except Exception as e:
@@ -172,25 +234,37 @@ with tab_today:
             ok["model_side"] = np.where(ok["difference"] < 0, ok["home"], ok["away"])
             min_diff = st.slider("Only show games where |difference| is at least", 0.0, 10.0, 0.0, 0.5)
             view = ok[ok["difference"].abs() >= min_diff].sort_values("difference", key=abs, ascending=False)
+            view = view.reset_index(drop=True)
             out = pd.DataFrame({
                 "tip (ET)": view["tip_et"].dt.strftime("%H:%M"),
-                "matchup": view["away"] + " vs " + view["home"],
+                "matchup": np.where(view["neutral"], view["away"] + " vs " + view["home"],
+                                    view["away"] + " at " + view["home"]),
                 "site": np.where(view["neutral"], "neutral", "home: " + view["home"]),
-                "market spread (home)": view["mkt_home_spread"],
-                "model spread (home)": view["model_spread"].round(1),
-                "difference": view["difference"].round(1),
+                "market spread (home)": view["mkt_home_spread"].map(fmt_line),
+                "model spread (home)": view["model_spread"].map(fmt_line),
+                "difference": view["difference"].map(lambda d: f"{d:+.1f}"),
                 "model leans": view["model_side"],
-                "books": view["n_books"],
+                "books": view["n_books"].astype(int).astype(str) + " books",
                 "games played (home/away)": view["n_h"].astype(int).astype(str) + " / " + view["n_a"].astype(int).astype(str),
             })
-            out.loc[~view["neutral"].values, "matchup"] = (view["away"] + " at " + view["home"])[~view["neutral"].values]
             out.loc[~view["sched_found"].values, "site"] = "home: " + view["home"] + " (not in schedule; assumed home)"
-            st.dataframe(out, width="stretch", hide_index=True)
+            st.caption("Click a **matchup** to see why the model differs from the market, or a **books** cell to "
+                       "see every sportsbook's line.")
+            ev = st.dataframe(out, width="stretch", hide_index=True, on_select="rerun",
+                              selection_mode="single-cell", key="today_table")
             st.caption("difference = model spread - market spread. Negative: model likes the home team more than "
                        "the market; positive: the away team. The model has NOT yet been tested against closing "
                        "lines (no historical odds loaded), so these differences are not proven betting edges. "
                        "Big differences are more often the model missing something (injuries, lineup news) than "
                        "the market being wrong.")
+            cells = ev.selection.cells if ev is not None else []
+            if cells:
+                row_i, col = cells[0]
+                g = view.iloc[row_i]
+                if col == "books":
+                    show_books(snaps, g)
+                elif col in ("matchup", "model leans", "model spread (home)", "difference", "market spread (home)"):
+                    show_reason(g, p[p["home"].eq(g["home"]) & p["away"].eq(g["away"])].iloc[0])
         if not bad.empty:
             st.warning("Could not match these odds-feed team names; add them to data/team_overrides.csv: "
                        + ", ".join(sorted(set(bad.loc[bad["home"].isna(), "odds_home"]) | set(bad.loc[bad["away"].isna(), "odds_away"]))))
@@ -212,7 +286,7 @@ with tab_match:
         a, b, c = st.columns(3)
         a.metric("Predicted margin", f"{fav} by {abs(m):.1f}")
         b.metric(f"{home} win chance", f"{win_p:.0%}")
-        c.metric("Model spread (home)", f"{-m:+.1f}")
+        c.metric("Model spread (home)", fmt_line(-m))
         st.caption(f"Win chance assumes errors are roughly normal with SD {resid_sd:.1f} points (from the backtest). "
                    f"Games played this season: {home} {int(r['n_h'])}, {away} {int(r['n_a'])}. "
                    "Few games means a shaky rating.")
