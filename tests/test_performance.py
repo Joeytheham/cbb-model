@@ -16,7 +16,8 @@ def _preds():
 def _lines():
     # game 2 logged with home/away swapped (D home) -> must flip sign when joined
     return pd.DataFrame({"date": [date(2026, 12, 11)] * 3, "home": ["A", "D", "E"], "away": ["B", "C", "F"],
-                         "open_spread": [-6.0, 1.0, -3.0], "close_spread": [-7.5, 2.0, -3.0], "n_snaps": [2, 2, 2]})
+                         "open_spread": [-6.0, 1.0, -3.0], "close_spread": [-7.5, 2.0, -3.0], "n_snaps": [2, 2, 2],
+                         "close_min_before_tip": [10.0, 30.0, 45.0]})
 
 
 def test_join_flips_swapped_games():
@@ -45,3 +46,10 @@ def test_clv():
     # A: bet home at -6, closed -7.5 -> +1.5 (beat). C: bet D (away) at C -1, closed C -2 -> -1 (worse).
     # E: model +2 vs open home by 3 -> bet F at +3, closed +3 -> same.
     assert (r["beat"], r["worse"], r["same"]) == (1, 1, 1) and abs(r["avg_pts"] - (1.5 - 1.0) / 3) < 1e-9
+
+
+def test_stale_close_is_not_counted():
+    from backtest.performance import clv
+    j = join_lines(_preds(), _lines())
+    j.loc[j["home"] == "A", "close_min_before_tip"] = 150.0
+    assert clv(j)["bets"] == 2

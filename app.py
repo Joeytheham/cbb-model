@@ -82,7 +82,7 @@ def season_model(feat: pd.DataFrame):
 def clv_games(lines_all: pd.DataFrame, j: pd.DataFrame) -> pd.DataFrame:
     """Games since TRACK_START whose tip has passed: finished ones (j, from walk-forward preds) plus started or
     unscored ones scored now from saved ratings with the season model."""
-    cols_keep = ["date", "home", "away", "open_spread", "close_spread", "pred_margin"]
+    cols_keep = ["date", "home", "away", "open_spread", "close_spread", "pred_margin", "close_min_before_tip"]
     done = j[cols_keep].copy() if not j.empty else pd.DataFrame(columns=cols_keep)
     done["date"] = pd.to_datetime(done["date"]).dt.date
     now = pd.Timestamp.now(tz="UTC").tz_localize(None)
@@ -404,14 +404,18 @@ with tab_perf:
     j = perf.join_lines(live, lines_all)
     cg = clv_games(lines_all, j)
     c0 = perf.clv(cg)
-    if c0["bets"] == 0:
+    if c0["bets"] == 0 and cg.empty:
         st.info("No tracked games have tipped off yet. CLV needs no final score, so games count as soon as they start.")
     else:
         a, b, c = st.columns(3)
         a.metric("Bets tracked", c0["bets"])
         b.metric("Beat the closing line", f"{c0['beat']}-{c0['worse']}" + (f" ({c0['same']} same)" if c0["same"] else ""),
                  "" if np.isnan(c0["pct"]) else f"{c0['pct']:.0%}", delta_color="off")
-        c.metric("Avg CLV per bet", f"{c0['avg_pts']:+.2f} pts")
+        c.metric("Avg CLV per bet", "" if np.isnan(c0["avg_pts"]) else f"{c0['avg_pts']:+.2f} pts")
+        n_stale = int((cg["close_min_before_tip"] > perf.FRESH_CLOSE_MIN).sum())
+        if n_stale:
+            st.caption(f"{n_stale} game(s) left out: our last pre-game snapshot was more than "
+                       f"{perf.FRESH_CLOSE_MIN} min before tip-off, so it is not a real closing line.")
         if not np.isnan(c0["lo"]):
             st.caption(f"Beat % 95% CI: {c0['lo']:.0%} to {c0['hi']:.0%} (games whose line did not move are left out "
                        "of the %). Over hundreds of bets, beating the close more than ~50% with positive average CLV "
@@ -437,6 +441,8 @@ with tab_perf:
             "closed": np.where(side_home, cg["home"] + " " + cg["close_spread"].map(fmt_line),
                                cg["away"] + " " + (-cg["close_spread"]).map(fmt_line)),
             "CLV": [("0.0" if abs(x) < 0.05 else f"{x:+.1f}") for x in pts],
+            "close taken": [f"{m:.0f} min before tip" + ("" if m <= perf.FRESH_CLOSE_MIN else " (stale, not counted)")
+                            for m in cg["close_min_before_tip"]],
         }), width="stretch", hide_index=True)
         st.caption("Bet = the model's side at the first line the logger saw that day (usually ~11 AM ET, not the "
                    "true opening line). Close = the last pre-game snapshot (median across books). Picks come from "

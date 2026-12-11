@@ -44,18 +44,20 @@ def logged_lines(snaps: pd.DataFrame, canon_teams, overrides: dict) -> pd.DataFr
     s = pregame(snaps)
     s = s[(s["market"] == "spreads") & (s["outcome"] == s["home_team"])].dropna(subset=["point"])
     if s.empty:
-        return pd.DataFrame(columns=["date", "home", "away", "open_spread", "close_spread", "n_snaps", "commence_time"])
+        return pd.DataFrame(columns=["date", "home", "away", "open_spread", "close_spread", "n_snaps", "commence_time", "close_min_before_tip"])
     med = (s.groupby(["event_id", "commence_time", "home_team", "away_team", "snapshot_ts"])["point"]
            .median().reset_index().sort_values("snapshot_ts"))
     ev = (med.groupby(["event_id", "commence_time", "home_team", "away_team"])
-          .agg(open_spread=("point", "first"), close_spread=("point", "last"), n_snaps=("point", "size"))
+          .agg(open_spread=("point", "first"), close_spread=("point", "last"), n_snaps=("point", "size"),
+               close_ts=("snapshot_ts", "last"))
           .reset_index())
+    ev["close_min_before_tip"] = (pd.to_datetime(ev["commence_time"]) - pd.to_datetime(ev["close_ts"])).dt.total_seconds() / 60
     mp = build_mapping(pd.concat([ev["home_team"], ev["away_team"]]).unique(), canon_teams, overrides)
     m = dict(zip(mp["odds_name"], mp["canonical"]))
     ev["home"], ev["away"] = ev["home_team"].map(m), ev["away_team"].map(m)
     ev["date"] = pd.to_datetime(ev["commence_time"]).dt.tz_localize("UTC").dt.tz_convert(ET).dt.date
     return ev.dropna(subset=["home", "away"])[["date", "home", "away", "open_spread", "close_spread", "n_snaps",
-                                               "commence_time"]]
+                                               "commence_time", "close_min_before_tip"]]
 
 
 def join_lines(p: pd.DataFrame, lines: pd.DataFrame) -> pd.DataFrame:
@@ -104,11 +106,16 @@ def line_moves_toward_model(j: pd.DataFrame) -> dict:
     return dict(games=n, toward=good, pct=good / n if n else np.nan, lo=lo, hi=hi)
 
 
-def clv(j: pd.DataFrame, min_edge: float = 0.0) -> dict:
+FRESH_CLOSE_MIN = 60  # a "close" older than this before tip-off is stale and is left out of CLV
+
+
+def clv(j: pd.DataFrame, min_edge: float = 0.0, max_close_age: float = FRESH_CLOSE_MIN) -> dict:
     """Closing line value. The bet: the model's side at the FIRST logged line of the day, placed when the
     model differs from that line by at least min_edge. It beat the close if the last pre-game line ended up
     worse for that side (e.g. bet home -3, closed -4.5 = +1.5 points of CLV)."""
     j = j.dropna(subset=["open_spread", "close_spread", "pred_margin"])
+    if "close_min_before_tip" in j:
+        j = j[j["close_min_before_tip"] <= max_close_age]
     edge = j["pred_margin"] - (-j["open_spread"])  # >0: model likes home vs the opening line
     j, edge = j[edge.abs() >= max(min_edge, 1e-9)], edge[edge.abs() >= max(min_edge, 1e-9)]
     pts = np.where(edge > 0, j["open_spread"] - j["close_spread"], j["close_spread"] - j["open_spread"])
