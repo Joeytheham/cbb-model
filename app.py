@@ -8,6 +8,9 @@ Matchup tab: uses ratings as of today, i.e. after every game in the database. Th
 predicting future games but must never be used to judge past games (it contains their results).
 """
 import math
+import os
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +20,7 @@ import streamlit as st
 from backtest.walkforward import walk_forward
 from features.boxscore import build_box_features
 from features.ratings import build_features
+from ingest.live_lines import consensus, fetch_current, logged_snapshots, schedule, todays_games
 from ingest.warehouse import read_games
 from models.baseline import FEATURES, make_model
 
@@ -60,16 +64,43 @@ def full_model(feat: pd.DataFrame):
     return make_model().fit(train[cols], train["margin"]), cols
 
 
-def predict_matchup(games: pd.DataFrame, home: str, away: str, neutral: bool, model, cols) -> pd.Series:
-    """Append an unplayed game dated the day after the last game; its features see every real game."""
+def predict_games(games: pd.DataFrame, matchups, model, cols, day=None) -> pd.DataFrame:
+    """Append unplayed games (home, away, neutral) on `day` (default: the day after the last game).
+    All of them share one date, so they see every real game before it and never each other."""
     last = games.sort_values("date").iloc[-1]
-    row = {c: np.nan for c in games.columns}
-    row.update(game_id="whatif", season=last["season"], date=pd.to_datetime(last["date"]) + pd.Timedelta(days=1),
-               home=home, away=away, neutral=neutral, home_score=0, away_score=0, poss=np.nan)
-    f = featurize(pd.concat([games, pd.DataFrame([row])], ignore_index=True))
-    r = f[f["game_id"] == "whatif"].iloc[0].copy()
-    r["pred_margin"] = model.predict(pd.DataFrame([r[cols]]).astype(float))[0]
-    return r
+    when = pd.to_datetime(last["date"]) + pd.Timedelta(days=1)
+    if day is not None:
+        when = max(when, pd.Timestamp(day))
+    rows = []
+    for i, (home, away, neutral) in enumerate(matchups):
+        row = {c: np.nan for c in games.columns}
+        row.update(game_id=f"whatif-{i}", season=last["season"], date=when, home=home, away=away,
+                   neutral=bool(neutral), home_score=0, away_score=0, poss=np.nan)
+        rows.append(row)
+    f = featurize(pd.concat([games, pd.DataFrame(rows)], ignore_index=True))
+    f = f[f["game_id"].str.startswith("whatif-")].copy()
+    f["order"] = f["game_id"].str.split("-").str[1].astype(int)
+    f = f.sort_values("order").reset_index(drop=True)
+    f["pred_margin"] = model.predict(f[cols].astype(float))
+    return f
+
+
+def predict_matchup(games, home, away, neutral, model, cols) -> pd.Series:
+    return predict_games(games, [(home, away, neutral)], model, cols).iloc[0]
+
+
+def odds_key():
+    try:
+        k = st.secrets.get("ODDS_API_KEY")
+    except Exception:  # no secrets file
+        k = None
+    return k or os.environ.get("ODDS_API_KEY")
+
+
+@st.cache_data(ttl=900, show_spinner="Fetching live lines (1 Odds API credit)...")
+def live_snapshot(_key: str, nonce: int):
+    """Cached 15 min for everyone, so reloading the page does not spend credits."""
+    return fetch_current(_key)
 
 
 try:
@@ -87,11 +118,75 @@ st.title("College basketball margin model")
 st.caption(f"{len(games):,} games, {games['date'].min():%Y-%m-%d} to {games['date'].max():%Y-%m-%d}. "
            "Margins are HOME minus AWAY points.")
 
-tab_match, tab_team, tab_bt = st.tabs(["Matchup", "Team ratings", "Backtest"])
+tab_today, tab_match, tab_team, tab_bt = st.tabs(["Analyze today's matchups", "Matchup", "Team ratings", "Backtest"])
 
 latest_season = games["season"].max()
 teams = sorted(set(games.loc[games["season"] == latest_season, "home"])
                | set(games.loc[games["season"] == latest_season, "away"]))
+
+with tab_today:
+    st.subheader("Analyze today's matchups")
+    today_et = datetime.now(ZoneInfo("America/New_York")).date()
+    day = st.date_input("Date (Eastern)", today_et)
+    key = odds_key()
+    c1, c2 = st.columns([1, 3])
+    if key:
+        if c1.button("Fetch live lines"):
+            st.session_state["live"] = live_snapshot(key, int(datetime.now().timestamp() // 900))
+        c2.caption("Each fetch uses 1 Odds API credit (free plan: 500/month; the GitHub logger uses ~186). "
+                   "Results are reused for 15 minutes.")
+    else:
+        c2.caption("No ODDS_API_KEY set, so this shows the newest lines the GitHub logger saved in data/live/. "
+                   "Add the key in the app's Secrets to fetch live lines.")
+    if "live" in st.session_state:
+        snaps, left = st.session_state["live"]
+        src = f"live fetch, credits left: {left:.0f}" if left is not None else "live fetch"
+    else:
+        snaps, src = logged_snapshots(), "logged lines in data/live/"
+    lines = consensus(snaps)
+    ov = pd.read_csv("data/team_overrides.csv") if Path("data/team_overrides.csv").exists() else None
+    overrides = dict(zip(ov["odds_name"], ov["canonical"])) if ov is not None else {}
+    all_teams = sorted(set(games["home"]) | set(games["away"]))
+    tg = todays_games(lines, day, all_teams, overrides, schedule()) if not lines.empty else pd.DataFrame()
+    if tg.empty:
+        st.info(f"No lines for {day} in the {src}. Try Fetch live lines, or another date.")
+    else:
+        st.caption(f"Lines: {src}, snapshot {tg['snapshot_ts'].max():%Y-%m-%d %H:%M} UTC. "
+                   "Market spread = median across books. Spreads are for the HOME team (-5.5 = home favored).")
+        ok = tg.dropna(subset=["home", "away"])
+        bad = tg[tg["home"].isna() | tg["away"].isna()]
+        if not ok.empty:
+            model, cols = full_model(feat)
+            p = predict_games(games, list(zip(ok["home"], ok["away"], ok["neutral"])), model, cols, day)
+            ok = ok.reset_index(drop=True)
+            ok["model_spread"] = -p["pred_margin"].values
+            ok["n_h"], ok["n_a"] = p["n_h"].values, p["n_a"].values
+            ok["difference"] = ok["model_spread"] - ok["mkt_home_spread"]
+            ok["model_side"] = np.where(ok["difference"] < 0, ok["home"], ok["away"])
+            min_diff = st.slider("Only show games where |difference| is at least", 0.0, 10.0, 0.0, 0.5)
+            view = ok[ok["difference"].abs() >= min_diff].sort_values("difference", key=abs, ascending=False)
+            out = pd.DataFrame({
+                "tip (ET)": view["tip_et"].dt.strftime("%H:%M"),
+                "matchup": view["away"] + " vs " + view["home"],
+                "site": np.where(view["neutral"], "neutral", "home: " + view["home"]),
+                "market spread (home)": view["mkt_home_spread"],
+                "model spread (home)": view["model_spread"].round(1),
+                "difference": view["difference"].round(1),
+                "model leans": view["model_side"],
+                "books": view["n_books"],
+                "games played (home/away)": view["n_h"].astype(int).astype(str) + " / " + view["n_a"].astype(int).astype(str),
+            })
+            out.loc[~view["neutral"].values, "matchup"] = (view["away"] + " at " + view["home"])[~view["neutral"].values]
+            out.loc[~view["sched_found"].values, "site"] = "home: " + view["home"] + " (not in schedule; assumed home)"
+            st.dataframe(out, width="stretch", hide_index=True)
+            st.caption("difference = model spread - market spread. Negative: model likes the home team more than "
+                       "the market; positive: the away team. The model has NOT yet been tested against closing "
+                       "lines (no historical odds loaded), so these differences are not proven betting edges. "
+                       "Big differences are more often the model missing something (injuries, lineup news) than "
+                       "the market being wrong.")
+        if not bad.empty:
+            st.warning("Could not match these odds-feed team names; add them to data/team_overrides.csv: "
+                       + ", ".join(sorted(set(bad.loc[bad["home"].isna(), "odds_home"]) | set(bad.loc[bad["away"].isna(), "odds_away"]))))
 
 with tab_match:
     st.subheader("Predict a game")

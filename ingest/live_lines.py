@@ -1,0 +1,86 @@
+"""Today's lines for the app's "Analyze today's matchups" view.
+
+Lines come from The Odds API (current odds, spreads only = 1 credit per call) when ODDS_API_KEY
+is set, otherwise from the newest CSV the free GitHub logger wrote to data/live/.
+Home/away and neutral site come from Barttorvik's schedule (the unplayed rows of super_sked),
+because the odds feed does not say whether a game is on a neutral court.
+"""
+from pathlib import Path
+
+import pandas as pd
+
+from ingest.barttorvik import COLMAP
+from ingest.names import build_mapping
+from ingest.odds import OddsClient, flatten, read_live_csvs
+
+ET = "America/New_York"
+
+
+def fetch_current(api_key: str):
+    """One live call (1 credit). Returns (snapshot rows, credits remaining or None)."""
+    client = OddsClient(api_key=api_key)
+    payload, _ = client.current("spreads")
+    now = pd.Timestamp.now(tz="UTC").tz_localize(None).floor("min")
+    return flatten(payload, now), client.remaining
+
+
+def logged_snapshots(csv_dir="data/live") -> pd.DataFrame:
+    return read_live_csvs(csv_dir)
+
+
+def consensus(snaps: pd.DataFrame) -> pd.DataFrame:
+    """Latest snapshot per event; median home spread across books."""
+    s = snaps[(snaps["market"] == "spreads") & (snaps["outcome"] == snaps["home_team"])].dropna(subset=["point"])
+    if s.empty:
+        return pd.DataFrame(columns=["event_id", "commence_time", "home_team", "away_team", "home_spread",
+                                     "n_books", "snapshot_ts"])
+    s = s[s["snapshot_ts"] == s.groupby("event_id")["snapshot_ts"].transform("max")]
+    out = (s.groupby(["event_id", "commence_time", "home_team", "away_team"], as_index=False)
+           .agg(home_spread=("point", "median"), n_books=("book", "nunique"), snapshot_ts=("snapshot_ts", "max")))
+    out["tip_et"] = pd.to_datetime(out["commence_time"]).dt.tz_localize("UTC").dt.tz_convert(ET)
+    return out
+
+
+def schedule(raw_dir="data/raw") -> pd.DataFrame:
+    """Unplayed D1-vs-D1 games from the newest super_sked file: date, home, away, neutral."""
+    files = sorted(Path(raw_dir).glob("super_sked_*.csv"))
+    if not files:
+        return pd.DataFrame(columns=["date", "home", "away", "neutral"])
+    raw = pd.read_csv(files[-1], header=None)
+    c = COLMAP
+    df = pd.DataFrame({
+        "date": pd.to_datetime(raw[c["date"]], format="%m/%d/%y").dt.date,
+        "home": raw[c["home"]].astype(str), "away": raw[c["away"]].astype(str),
+        "neutral": raw[c["neutral"]].astype(bool),
+        "d1": (pd.to_numeric(raw[c["away_rank"]]) > 0) & (pd.to_numeric(raw[c["home_rank"]]) > 0),
+    })
+    return df[df["d1"]].drop(columns="d1")
+
+
+def todays_games(lines: pd.DataFrame, day, canon_teams, overrides: dict, sched: pd.DataFrame) -> pd.DataFrame:
+    """Map odds names to our names, keep games on `day` (ET), orient them like the schedule.
+
+    Columns: tip_et, home, away, neutral, mkt_home_spread (in OUR home/away orientation), n_books,
+    snapshot_ts, sched_found, odds_home, odds_away. Unmapped teams keep NaN home/away."""
+    g = lines[lines["tip_et"].dt.date == day].copy()
+    if g.empty:
+        return g
+    mp = build_mapping(pd.concat([g["home_team"], g["away_team"]]).unique(), canon_teams, overrides)
+    m = dict(zip(mp["odds_name"], mp["canonical"]))
+    g["home"], g["away"] = g["home_team"].map(m), g["away_team"].map(m)
+    g["mkt_home_spread"] = g["home_spread"]
+    sk = sched[sched["date"] == day]
+    same = {(r.home, r.away): r.neutral for r in sk.itertuples()}
+    neutral, found = [], []
+    for i, r in g.iterrows():
+        if (r.home, r.away) in same:
+            neutral.append(same[(r.home, r.away)]), found.append(True)
+        elif (r.away, r.home) in same:  # sources disagree on home side: use the schedule's, flip the spread
+            g.at[i, "home"], g.at[i, "away"] = r.away, r.home
+            g.at[i, "mkt_home_spread"] = -r.home_spread
+            neutral.append(same[(r.away, r.home)]), found.append(True)
+        else:
+            neutral.append(False), found.append(False)
+    g["neutral"], g["sched_found"] = neutral, found
+    g = g.rename(columns={"home_team": "odds_home", "away_team": "odds_away"})
+    return g.sort_values("tip_et").reset_index(drop=True)

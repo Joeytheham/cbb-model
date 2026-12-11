@@ -32,7 +32,8 @@ backtests walk-forward against closing spreads.
 
 ## Local web page (Streamlit, runs only on your computer)
     streamlit run app.py      # opens http://localhost:8501
-Tabs: Matchup (predict any two teams with today's ratings), Team ratings (rating before each game),
+Tabs: Analyze today's matchups (market spread vs model spread; set ODDS_API_KEY as an env var or in the
+Streamlit app's Secrets to fetch live lines, 1 credit per fetch, cached 15 min), Matchup (predict any two teams with today's ratings), Team ratings (rating before each game),
 Backtest (walk-forward MAE by season, every prediction). Matchup ratings include all played games,
 so use it for upcoming games only; judge past games in the Backtest tab.
 
