@@ -1,0 +1,35 @@
+# CBB betting model: notes for Claude
+
+Predicts college basketball point margin from leakage-safe team ratings and backtests it
+walk-forward against closing spreads. See README.md for commands.
+
+## Layout
+- `ingest/barttorvik.py`: game results. super_sked `COLMAP` verified on real data; `tests/test_barttorvik.py` pins it.
+- `ingest/odds.py`: The Odds API v4 loader (historical pull, closing-line selection, join). Not yet run live.
+- `ingest/names.py`: maps odds-provider names to results-source names. Fuzzy matches are suggestions only.
+- `ingest/warehouse.py`: DuckDB tables. HOME spread convention (-5.5 = home favored). Naive UTC timestamps.
+- `features/ratings.py`, `models/baseline.py`, `backtest/walkforward.py`: features, model, evaluation.
+
+## Plan
+1. Verify the pipeline (tests + synthetic run). DONE 2026-12-11: 10 tests pass.
+2. Real results. DONE 2026-12-11: 2022-2027 loaded, 30,148 D1 games. Model MAE 9.13 on real games; no lines yet.
+3. NEXT. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
+4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.
+5. Live paper trading. LOGGER BUILT 2026-12-11: `.github/workflows/log-lines.yml` runs
+   `python -m ingest.odds live` (spreads, 1 free-tier credit) 6x/day into data/live/YYYY-MM-DD.csv;
+   `attach` reads those CSVs. Needs the repo on GitHub with secret ODDS_API_KEY. Then: daily model
+   picks into the `bets` ledger (paper=True) and closing line value tracking.
+
+## Rules (do not break)
+- Features use only games from EARLIER dates. Same-day games never see each other. `tests/test_leakage.py` must pass.
+- Never backtest with a current-day rating snapshot; it contains the future.
+- Never guess raw column positions. Inspect the real file first.
+- The API key comes only from the `ODDS_API_KEY` env var, never from code. Respect `--max-credits`.
+- Synthetic results mean nothing for profit. Never present a win rate without its CI and the market's MAE.
+- Keep fake data in `data/synthetic.duckdb`, separate from `data/warehouse.duckdb`.
+
+## Keep usage low (user is on a $20/mo Claude budget)
+- Read CLAUDE.md and README.md first; do not re-explore the whole project each session.
+- Do not spawn subagents. Do not dump large files or full CSVs; use head/grep/small pandas summaries.
+- One step of the plan per session. Update this file's Plan section when a step is done.
+- Never enable or suggest anything that costs extra money without asking.

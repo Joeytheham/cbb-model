@@ -1,0 +1,6 @@
+data/*.duckdb
+data/*.duckdb.wal
+data/team_review.csv
+__pycache__/
+.pytest_cache/
+*.zip

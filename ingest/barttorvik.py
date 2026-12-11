@@ -1,0 +1,126 @@
+"""Best-effort Barttorvik download + normalization into the canonical games table.
+
+STATUS: super_sked COLMAP verified 2026-12-11 against the real 2026 file
+(55 columns, no header). The file for year Y is the season ending in Y
+(2026 = 2025-26). Checked: team1 (col 8) is the away side in every "A at B"
+game; col 27/28 are team1/team2 points (verified on away wins); col 7 == 1
+exactly when the matchup reads "vs." (neutral site); cols 46/47 hold the D1
+ranks and are 0 for non-D1 teams, matching the "D2" conference label.
+
+    python -m ingest.barttorvik inspect 2026
+    python -m ingest.barttorvik load 2022 2023 2024 2025 2026 --db data/warehouse.duckdb
+
+Also note: Barttorvik gives game RESULTS; it does not give betting lines.
+Closing spreads must come from a separate odds source (the ingest/odds.py
+step in the project plan) and be joined on date + teams.
+"""
+import sys
+import urllib.request
+from pathlib import Path
+
+import pandas as pd
+
+RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
+
+# Candidate endpoints (unverified).
+URLS = {
+    "super_sked": "https://barttorvik.com/{year}_super_sked.csv",
+    "team_results": "https://barttorvik.com/{year}_team_results.csv",
+}
+
+# canonical column -> integer position in the raw super_sked file (verified, see docstring).
+# For neutral-site games "home" is simply team2; build_features gives it no home edge.
+COLMAP = {
+    "key": 0,
+    "date": 1,
+    "away": 8,
+    "home": 14,
+    "neutral": 7,
+    "away_score": 27,
+    "home_score": 28,
+    "away_rank": 46,
+    "home_rank": 47,
+}
+
+
+def fetch_raw(kind: str, year: int) -> Path:
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    url = URLS[kind].format(year=year)
+    dest = RAW_DIR / f"{kind}_{year}.csv"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (research script)"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        dest.write_bytes(resp.read())
+    return dest
+
+
+def inspect_raw(path: Path, rows: int = 5) -> None:
+    df = pd.read_csv(path, header=None, nrows=rows)
+    print(f"{path}  ->  {df.shape[1]} columns")
+    with pd.option_context("display.max_columns", None, "display.width", 250):
+        print(df)
+
+
+def normalize_games(path: Path, season: int, colmap: dict = None, d1_only: bool = True) -> pd.DataFrame:
+    colmap = colmap or COLMAP
+    unset = [k for k, v in colmap.items() if v is None]
+    if unset:
+        raise RuntimeError(
+            f"COLMAP not filled in for {unset}. Run inspect first and map the real columns."
+        )
+    raw = pd.read_csv(path, header=None)
+    pick = lambda key: raw[colmap[key]] if isinstance(colmap[key], int) else raw[colmap[key]]
+    df = pd.DataFrame(
+        {
+            "date": pd.to_datetime(pick("date"), format="%m/%d/%y"),
+            "home": pick("home").astype(str),
+            "away": pick("away").astype(str),
+            "neutral": pick("neutral").astype(bool),
+            "home_score": pd.to_numeric(pick("home_score")),
+            "away_score": pd.to_numeric(pick("away_score")),
+        }
+    )
+    if d1_only:  # non-D1 opponents have rank 0; their 70-point blowouts distort ratings
+        d1 = (pd.to_numeric(pick("away_rank")) > 0) & (pd.to_numeric(pick("home_rank")) > 0)
+        df = df[d1.values]
+    df = df.dropna(subset=["home_score", "away_score"]).copy()  # unplayed games have no score
+    df["season"] = season
+    df["closing_spread"] = float("nan")  # join from an odds source later
+    df["source"] = "barttorvik"
+    df["game_id"] = [f"{season}-{i:06d}" for i in range(len(df))]
+    return df.sort_values(["date", "home"]).reset_index(drop=True)
+
+
+def load_seasons(years, db_path, refetch=False) -> pd.DataFrame:
+    from ingest.warehouse import write_games
+
+    frames = []
+    for y in years:
+        path = RAW_DIR / f"super_sked_{y}.csv"
+        if refetch or not path.exists():
+            path = fetch_raw("super_sked", y)
+        g = normalize_games(path, y)
+        print(f"{y}: {len(g):,} D1 games  {g['date'].min().date()} .. {g['date'].max().date()}  "
+              f"neutral {g['neutral'].mean():.1%}")
+        frames.append(g)
+    games = pd.concat(frames, ignore_index=True)
+    write_games(games, db_path)
+    print(f"wrote {len(games):,} games to {db_path}")
+    return games
+
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "inspect":
+        year = int(sys.argv[2])
+        inspect_raw(fetch_raw("super_sked", year))
+    elif len(sys.argv) >= 3 and sys.argv[1] == "load":
+        args = sys.argv[2:]
+        db = "data/warehouse.duckdb"
+        if "--db" in args:
+            i = args.index("--db")
+            db = args[i + 1]
+            args = args[:i] + args[i + 2:]
+        refetch = "--refetch" in args  # past seasons are cached in data/raw; current season needs refetch
+        load_seasons([int(a) for a in args if a != "--refetch"], db, refetch)
+    else:
+        print("usage: python -m ingest.barttorvik inspect <year>\n"
+              "       python -m ingest.barttorvik load <year> [<year> ...] [--db PATH] [--refetch]")

@@ -1,0 +1,36 @@
+# Free daily odds logging (The Odds API free tier). Spreads only = 1 credit per run.
+# 6 runs/day x ~31 days = ~186 credits/month. Season months only (Nov-Apr).
+# Setup: repo Settings -> Secrets and variables -> Actions -> New secret ODDS_API_KEY.
+# GitHub may start scheduled runs a few minutes late; that only makes a line slightly staler.
+name: log-lines
+on:
+  schedule:
+    - cron: "7 16 * 11,12,1,2,3,4 *"   # 11:07 ET (12:07 in summer time)
+    - cron: "7 19 * 11,12,1,2,3,4 *"   # 14:07 ET
+    - cron: "37 22 * 11,12,1,2,3,4 *"  # 17:37 ET
+    - cron: "47 23 * 11,12,1,2,3,4 *"  # 18:47 ET, just before the 7pm tip cluster
+    - cron: "37 1 * 11,12,1,2,3,4 *"   # 20:37 ET
+    - cron: "37 3 * 11,12,1,2,3,4 *"   # 22:37 ET, late West Coast tips
+  workflow_dispatch: {}                # "Run workflow" button for a manual test
+permissions:
+  contents: write
+concurrency: log-lines
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas duckdb
+      - run: python -m ingest.odds live --csv-dir data/live
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - run: |
+          git config user.name "odds-logger"
+          git config user.email "odds-logger@users.noreply.github.com"
+          git add data/live
+          git diff --cached --quiet || git commit -m "log lines $(date -u +%F-%H%M)"
+          git push
