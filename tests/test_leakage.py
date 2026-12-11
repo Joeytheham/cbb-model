@@ -37,3 +37,51 @@ def test_a_games_own_score_never_enters_its_features():
     changed = build_features(g2).set_index("game_id")
     gid = g.loc[500, "game_id"]
     np.testing.assert_allclose(base.loc[gid, COLS].values.astype(float), changed.loc[gid, COLS].values.astype(float))
+
+
+# ---- box-score features (features/boxscore.py) ----
+from features.boxscore import GROUPS, build_box_features  # noqa: E402
+from ingest.synthetic import add_synthetic_box  # noqa: E402
+
+BOX_COLS = ["pred_tempo", "box_n_h", "box_n_a"] + [c for grp in GROUPS.values() for c in grp]
+STAT_COLS = [f"{s}_{k}" for s in ("a", "h") for k in ("fgm", "fga", "tpm", "tpa", "ftm", "fta", "oreb", "dreb",
+                                                      "tov", "pts")] + ["poss"]
+
+
+def _box_games():
+    return add_synthetic_box(_games())
+
+
+def test_future_box_scores_do_not_change_past_box_features():
+    g = _box_games()
+    base = build_box_features(g).set_index("game_id")
+    cutoff = pd.to_datetime(g["date"]).quantile(0.7)
+    late = pd.to_datetime(g["date"]) >= cutoff
+    g2 = g.copy()
+    rng = np.random.default_rng(1)
+    for c in STAT_COLS:
+        g2.loc[late, c] = g2.loc[late, c] * rng.uniform(0.5, 1.5, late.sum())
+    changed = build_box_features(g2).set_index("game_id")
+    early_ids = g.loc[pd.to_datetime(g["date"]) <= cutoff, "game_id"]
+    np.testing.assert_allclose(base.loc[early_ids, BOX_COLS].values, changed.loc[early_ids, BOX_COLS].values)
+    # sanity: the perturbation does reach games after the cutoff day
+    later_ids = g.loc[pd.to_datetime(g["date"]) > cutoff, "game_id"]
+    assert not np.allclose(base.loc[later_ids, BOX_COLS].values, changed.loc[later_ids, BOX_COLS].values)
+
+
+def test_a_games_own_box_score_never_enters_its_box_features():
+    g = _box_games()
+    base = build_box_features(g).set_index("game_id")
+    g2 = g.copy()
+    g2.loc[500, STAT_COLS] = g2.loc[500, STAT_COLS] * 2
+    changed = build_box_features(g2).set_index("game_id")
+    gid = g.loc[500, "game_id"]
+    np.testing.assert_allclose(base.loc[gid, BOX_COLS].values.astype(float),
+                               changed.loc[gid, BOX_COLS].values.astype(float))
+
+
+def test_missing_box_score_is_skipped_not_counted():
+    g = _box_games()
+    g.loc[g.index[:50], "poss"] = np.nan
+    f = build_box_features(g)
+    assert f[[c for grp in GROUPS.values() for c in grp]].notna().all().all()

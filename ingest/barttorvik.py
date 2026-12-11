@@ -14,6 +14,7 @@ Also note: Barttorvik gives game RESULTS; it does not give betting lines.
 Closing spreads must come from a separate odds source (the ingest/odds.py
 step in the project plan) and be joined on date + teams.
 """
+import ast
 import sys
 import urllib.request
 from pathlib import Path
@@ -43,6 +44,38 @@ COLMAP = {
 }
 
 
+BOX_COL = 50  # Python-literal list, layout documented in CLAUDE.md ("Box scores")
+BOX_STATS = ["fgm", "fga", "tpm", "tpa", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl", "blk", "tov", "pf", "pts"]
+BOX_COLUMNS = [f"{side}_{s}" for side in ("a", "h") for s in BOX_STATS] + ["poss", "minutes"]
+
+
+def parse_box(cell, away: str, home: str, away_score, home_score) -> list:
+    """One raw box-score cell -> values for BOX_COLUMNS (a_* = away = team1). NaNs if unusable.
+
+    Unusable: missing/unparseable, team names that don't match the game row, or points that don't
+    reconcile (2*FGM + 3PM + FTM == PTS == final score). ~0.2% of D1 games fail that check.
+    """
+    nan = [float("nan")] * len(BOX_COLUMNS)
+    if not isinstance(cell, str) or not cell.startswith("["):
+        return nan
+    try:
+        b = ast.literal_eval(cell)
+        if len(b) < 35 or b[2] != away or b[3] != home:
+            return nan
+        a_vals = [float(v) for v in b[4:19]]
+        h_vals = [float(v) for v in b[19:34]]
+        poss, minutes = float(b[34]), float(b[1])
+    except (ValueError, SyntaxError, TypeError):
+        return nan
+    for vals, score in ((a_vals, away_score), (h_vals, home_score)):
+        fgm, tpm, ftm, pts = vals[0], vals[2], vals[4], vals[14]
+        if not (2 * fgm + tpm + ftm == pts == score):
+            return nan
+    if not (poss > 0 and minutes > 0):
+        return nan
+    return a_vals + h_vals + [poss, minutes]
+
+
 def fetch_raw(kind: str, year: int) -> Path:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     url = URLS[kind].format(year=year)
@@ -60,7 +93,8 @@ def inspect_raw(path: Path, rows: int = 5) -> None:
         print(df)
 
 
-def normalize_games(path: Path, season: int, colmap: dict = None, d1_only: bool = True) -> pd.DataFrame:
+def normalize_games(path: Path, season: int, colmap: dict = None, d1_only: bool = True,
+                    box: bool = True) -> pd.DataFrame:
     colmap = colmap or COLMAP
     unset = [k for k, v in colmap.items() if v is None]
     if unset:
@@ -82,6 +116,10 @@ def normalize_games(path: Path, season: int, colmap: dict = None, d1_only: bool 
     if d1_only:  # non-D1 opponents have rank 0; their 70-point blowouts distort ratings
         d1 = (pd.to_numeric(pick("away_rank")) > 0) & (pd.to_numeric(pick("home_rank")) > 0)
         df = df[d1.values]
+    if box and BOX_COL in raw.columns:
+        boxes = [parse_box(c, a, h, as_, hs) for c, a, h, as_, hs in zip(
+            raw.loc[df.index, BOX_COL], df["away"], df["home"], df["away_score"], df["home_score"])]
+        df = pd.concat([df, pd.DataFrame(boxes, index=df.index, columns=BOX_COLUMNS)], axis=1)
     df = df.dropna(subset=["home_score", "away_score"]).copy()  # unplayed games have no score
     df["season"] = season
     df["closing_spread"] = float("nan")  # join from an odds source later
@@ -100,7 +138,7 @@ def load_seasons(years, db_path, refetch=False) -> pd.DataFrame:
             path = fetch_raw("super_sked", y)
         g = normalize_games(path, y)
         print(f"{y}: {len(g):,} D1 games  {g['date'].min().date()} .. {g['date'].max().date()}  "
-              f"neutral {g['neutral'].mean():.1%}")
+              f"neutral {g['neutral'].mean():.1%}  box scores {g['poss'].notna().mean():.1%}")
         frames.append(g)
     games = pd.concat(frames, ignore_index=True)
     write_games(games, db_path)

@@ -6,7 +6,7 @@ backtests walk-forward against closing spreads.
 ## Status
 - Results: `ingest/barttorvik.py` VERIFIED against real data (2026-12-11). Seasons 2022-2027 load
   (30,148 D1 games; non-D1 opponents dropped). `python -m ingest.barttorvik load 2022 ... 2027`
-  (add `--refetch` to refresh the in-progress season). Real-data model MAE: 9.13 points (2024-2027 test games).
+  (add `--refetch` to refresh the in-progress season). Real-data model MAE: 9.07 points (2024-2027 test games) with box-score features (9.13 without).
 - Odds: built and tested only against a FAKE odds API; no live call yet.
 - `ingest/odds.py` follows the Odds API v4 docs (endpoint, response shape, 10 credits per region per market).
   It has NOT been run against a live key. Do one small pull first (see below).
@@ -28,6 +28,7 @@ backtests walk-forward against closing spreads.
     python -m pytest -q tests                # leakage guards, must pass
     python run_baseline.py --synthetic       # pipeline self-test (meaningless for profit)
     python run_baseline.py --db data/warehouse.duckdb   # real data, once ingested
+    python run_baseline.py --ablate          # add box-score feature groups one at a time (MAE check)
 
 ## Rules this project follows
 1. Features for a game use only games from earlier dates (same-day games do not see each other).

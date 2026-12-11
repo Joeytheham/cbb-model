@@ -39,3 +39,27 @@ def make_synthetic(n_teams=150, seasons=(2021, 2022, 2023, 2024, 2025), games_pe
                 )
             )
     return pd.DataFrame(rows)
+
+
+def add_synthetic_box(games: pd.DataFrame, seed=11) -> pd.DataFrame:
+    """Fake box scores consistent with each game's score (2*FGM + 3PM + FTM == PTS). SYNTHETIC."""
+    rng = np.random.default_rng(seed)
+    g = games.copy()
+    n = len(g)
+    g["poss"] = rng.normal(68, 4, n).round(1)
+    g["minutes"] = 200.0
+    for side, col in (("a", "away_score"), ("h", "home_score")):
+        pts = g[col].clip(lower=30).astype(int).values
+        g[col] = pts
+        tpm = rng.integers(4, 11, n)
+        ftm = rng.integers(6, 18, n)
+        ftm = ftm + ((pts - tpm - ftm) % 2)  # make the remaining points even
+        fgm = (pts - tpm - ftm) // 2
+        vals = dict(fgm=fgm, fga=fgm + rng.integers(25, 35, n), tpm=tpm, tpa=tpm + rng.integers(10, 18, n),
+                    ftm=ftm, fta=ftm + rng.integers(2, 8, n), oreb=rng.integers(5, 15, n),
+                    dreb=rng.integers(18, 30, n), ast=rng.integers(8, 18, n), stl=rng.integers(3, 10, n),
+                    blk=rng.integers(1, 6, n), tov=rng.integers(8, 16, n), pf=rng.integers(12, 22, n), pts=pts)
+        vals["reb"] = vals["oreb"] + vals["dreb"]
+        for k, v in vals.items():
+            g[f"{side}_{k}"] = v.astype(float)
+    return g

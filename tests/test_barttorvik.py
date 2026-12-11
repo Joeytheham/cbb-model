@@ -26,3 +26,17 @@ def test_columns_and_d1_filter(tmp_path):
     assert g[g.away == "Arizona"].iloc[0].neutral
     assert str(idaho.date.date()) == "2025-11-03"
     assert len(normalize_games(p, 2026, d1_only=False)) == 3
+
+
+def test_parse_box_real_row():
+    """Real 2026 cell (N.C. Central at N.C. State, 66-114). team1 = away."""
+    from ingest.barttorvik import BOX_COLUMNS, parse_box
+    cell = ("['11/3/25', 200.0, 'North Carolina Central', 'N.C. State', 21.0, 48.0, 5.0, 18.0, 19.0, 28.0, 7.0, "
+            "17.0, 24.0, 9.0, 8.0, 2.0, 18.0, 19.0, 66.0, 37.0, 64.0, 19.0, 40.0, 21.0, 30.0, 14.0, 26.0, 40.0, "
+            "27.0, 13.0, 1.0, 9.0, 21.0, 114.0, 72.775, '', 'N.C. State', 'North Carolina Central']")
+    v = dict(zip(BOX_COLUMNS, parse_box(cell, "North Carolina Central", "N.C. State", 66, 114)))
+    assert v["a_pts"] == 66 and v["h_pts"] == 114 and v["a_fga"] == 48 and v["h_tpm"] == 19
+    assert v["poss"] == 72.775 and v["minutes"] == 200
+    import math
+    assert math.isnan(parse_box(cell, "North Carolina Central", "N.C. State", 66, 113)[0])  # score mismatch
+    assert math.isnan(parse_box(cell, "N.C. State", "North Carolina Central", 114, 66)[0])  # sides swapped
