@@ -28,6 +28,7 @@ from features.ratings import build_features, features_from_state
 from ingest.live_lines import book_lines, consensus, line_history, open_lines, fetch_current, logged_snapshots, schedule, todays_games
 from ingest.warehouse import read_games
 from models.baseline import FEATURES, explain, make_model
+from models.narrative import analyst_notes
 
 DB = "data/warehouse.duckdb"
 st.set_page_config(page_title="CBB model", layout="wide")
@@ -234,8 +235,13 @@ def show_reason(g, r):
     lean = home if gap > 0 else away
     oh, oa = (g["odds_away"], g["odds_home"]) if g["flipped"] else (g["odds_home"], g["odds_away"])
     st.markdown(f"Check the news: [{away}]({news_url(oa)}) · [{home}]({news_url(oh)})")
-    st.write(f"The model is **{abs(gap):.1f} points more favorable to {lean}** than the market. "
-             f"Below is how the model builds its number for {home} (points toward each team).")
+    st.write(f"The model is **{abs(gap):.1f} points more favorable to {lean}** than the market.")
+    notes_plain = analyst_notes(r, parts, home, away)
+    if notes_plain:
+        st.markdown("**Analyst breakdown** (biggest factors first)")
+        for n in notes_plain:
+            st.markdown("- " + n)
+    st.caption(f"Full point-by-point table (points toward each team in the model's number for {home}):")
     rows = [(k, v) for k, v in parts.items()] + [("Baseline (average home result in training data)", const)]
     tbl = pd.DataFrame({
         "factor": [k for k, _ in rows],
@@ -254,8 +260,9 @@ def show_reason(g, r):
         notes.append(f"Only {n_min} games played by one team this season, so its rating is still shaky.")
     if int(r["rest_h"]) != int(r["rest_a"]):
         notes.append(f"Rest: {home} {int(r['rest_h'])} days, {away} {int(r['rest_a'])} days (capped at 7).")
-    notes.append("The model does not know about injuries, suspensions, lineup changes, travel or motivation. "
-                 "The market does, so a big gap is often explained by news the model can't see.")
+    notes.append("The model only sees an absence after a player has already missed games. It does not know about "
+                 "new injuries, suspensions, lineup changes, travel or motivation. The market does, so a big gap is "
+                 "often explained by news the model can't see.")
     for n in notes:
         st.markdown("- " + n)
 
