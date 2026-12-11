@@ -30,6 +30,12 @@ backtests walk-forward against closing spreads.
     python run_baseline.py --db data/warehouse.duckdb   # real data, once ingested
     python run_baseline.py --ablate          # add box-score feature groups one at a time (MAE check)
 
+## Local web page (Streamlit, runs only on your computer)
+    streamlit run app.py      # opens http://localhost:8501
+Tabs: Matchup (predict any two teams with today's ratings), Team ratings (rating before each game),
+Backtest (walk-forward MAE by season, every prediction). Matchup ratings include all played games,
+so use it for upcoming games only; judge past games in the Backtest tab.
+
 ## Rules this project follows
 1. Features for a game use only games from earlier dates (same-day games do not see each other).
 2. Never use a downloaded current-day rating snapshot in a backtest; it contains the future.

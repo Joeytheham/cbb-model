@@ -9,6 +9,7 @@ walk-forward against closing spreads. See README.md for commands.
 - `ingest/names.py`: maps odds-provider names to results-source names. Fuzzy matches are suggestions only.
 - `ingest/warehouse.py`: DuckDB tables. HOME spread convention (-5.5 = home favored). Naive UTC timestamps.
 - `features/ratings.py`, `models/baseline.py`, `backtest/walkforward.py`: features, model, evaluation.
+- `app.py`: local Streamlit explorer (`streamlit run app.py`): matchup, team ratings, backtest tabs.
 - `features/boxscore.py`: as-of-date opponent-adjusted tempo + Four Factors ratings from box scores (step 2b).
 
 ## Plan
