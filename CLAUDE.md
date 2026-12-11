@@ -28,7 +28,10 @@ walk-forward against closing spreads. See README.md for commands.
 1. Verify the pipeline (tests + synthetic run). DONE 2026-12-11: 10 tests pass.
 2. Real results. DONE 2026-12-11: 2022-2027 loaded, 30,148 D1 games. Model MAE 9.13 on real games; no lines yet.
 2b. Box-score features. DONE 2026-12-11: MAE 9.13 -> 9.07 (16 tests pass). Re-run `load` to get box columns.
-2c. NEXT SESSION: player data (see "Player data" below). Then step 3 is on the back burner (user's call, costs money).
+2c. IN PROGRESS: player data (see "Player data" below). DONE: `python -m ingest.player_data fetch|inspect <year>`
+caches logs to data/raw/player_games_{year}.json.gz (gitignored; app/logger will need them later). Live download
+verified 2026-12-11 from the Claude environment (2027: 37,018 rows, 53 values each); it was blocked only in the
+Copilot environment. NEXT: verify column meanings against box scores, then the features below.
 3. LATER. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
 4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.
 5. Live paper trading. LOGGER BUILT 2026-12-11: `.github/workflows/log-lines.yml` runs
@@ -51,7 +54,7 @@ Height/experience: not in this file; would need a per-season historical source (
 
 ## Player data (found 2026-12-11, not yet used; barttorvik.com now allowed in this environment)
 - `https://barttorvik.com/{year}_all_advgames.json.gz`: static gzip JSON, a list with ONE ROW PER PLAYER PER GAME.
-  Exists for 2022-2027 (2027 = 37,018 rows on 2026-12-11, ~4 MB; 2026 ~11 MB). Row is a list of ~52 values,
+  Exists for 2022-2027 (2027 = 37,018 rows on 2026-12-11, ~4 MB; 2026 ~11 MB). Row is a list of 53 values,
   NO HEADER. Apparent (UNVERIFIED) fields: [0] date YYYYMMDD, [5] opponent, [6] matchup key, [45] 'H'/'A',
   [46] team, [47] player name, [49] class, [50] player id, [51] season; numbers in between look like minutes,
   usage, ORtg, BPM parts. Verify every field against our box scores before use (Rules: never guess columns).
