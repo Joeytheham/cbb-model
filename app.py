@@ -8,6 +8,7 @@ Matchup tab: uses ratings as of today, i.e. after every game in the database. Th
 predicting future games but must never be used to judge past games (it contains their results).
 """
 import math
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -25,6 +26,10 @@ st.set_page_config(page_title="CBB model", layout="wide")
 
 @st.cache_data(show_spinner="Loading games...")
 def load_games(db: str) -> pd.DataFrame:
+    if not Path(db).exists():  # e.g. on Streamlit Community Cloud: build from the season files in data/raw
+        from ingest.barttorvik import load_seasons
+        years = sorted(int(p.stem.rsplit("_", 1)[1]) for p in Path("data/raw").glob("super_sked_*.csv"))
+        load_seasons(years, db)
     try:
         return read_games(db, "games_lines")
     except Exception:
