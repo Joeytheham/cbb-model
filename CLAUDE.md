@@ -13,7 +13,8 @@ walk-forward against closing spreads. See README.md for commands.
   claude/upbeat-mendel-2gdt07): today's matchups (click matchup = why panel via models.baseline.explain,
   click books = per-book lines), matchup, team ratings, backtest tabs. Spreads always shown signed (-9.5, +8.5).
 - `ingest/live_lines.py`: today's lines (live Odds API call if ODDS_API_KEY in env/Streamlit secrets, else newest
-  data/live CSV), consensus home spread, home/neutral from the unplayed rows of super_sked.
+  data/live CSVs + in-memory live fetches), PRE-GAME snapshots only (feed carries in-game lines), consensus home
+  spread, line history (open/move columns, movement chart), home/neutral from the unplayed rows of super_sked.
 - `features/boxscore.py`: as-of-date opponent-adjusted tempo + Four Factors ratings from box scores (step 2b).
 - Speed: build_features/build_box_features(return_state=True) + features_from_state/box_features_from_state score
   new games from saved end-of-history ratings (no replay). Tests prove identical output to a full replay.

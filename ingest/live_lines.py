@@ -28,8 +28,14 @@ def logged_snapshots(csv_dir="data/live") -> pd.DataFrame:
     return read_live_csvs(csv_dir)
 
 
+def pregame(snaps: pd.DataFrame) -> pd.DataFrame:
+    """Only snapshots taken before tip-off (the live feed also carries in-game lines)."""
+    return snaps[pd.to_datetime(snaps["snapshot_ts"]) < pd.to_datetime(snaps["commence_time"])]
+
+
 def consensus(snaps: pd.DataFrame) -> pd.DataFrame:
-    """Latest snapshot per event; median home spread across books."""
+    """Latest PRE-GAME snapshot per event; median home spread across books."""
+    snaps = pregame(snaps)
     s = snaps[(snaps["market"] == "spreads") & (snaps["outcome"] == snaps["home_team"])].dropna(subset=["point"])
     if s.empty:
         return pd.DataFrame(columns=["event_id", "commence_time", "home_team", "away_team", "home_spread",
@@ -89,7 +95,8 @@ def todays_games(lines: pd.DataFrame, day, canon_teams, overrides: dict, sched: 
 
 
 def book_lines(snaps: pd.DataFrame, game) -> pd.DataFrame:
-    """Every book's spread for one game (latest snapshot), in our home/away orientation."""
+    """Every book's spread for one game (latest pre-game snapshot), in our home/away orientation."""
+    snaps = pregame(snaps)
     s = snaps[(snaps["event_id"] == game["event_id"]) & (snaps["market"] == "spreads")]
     s = s[s["snapshot_ts"] == s["snapshot_ts"].max()]
     home_name = game["odds_away"] if game["flipped"] else game["odds_home"]
@@ -98,3 +105,24 @@ def book_lines(snaps: pd.DataFrame, game) -> pd.DataFrame:
     out = pd.DataFrame({"home_line": h["point"], "home_price": h["price"],
                         "away_line": a["point"], "away_price": a["price"]}).dropna(subset=["home_line"])
     return out.reset_index().sort_values("home_line")
+
+
+def line_history(snaps: pd.DataFrame, game) -> pd.DataFrame:
+    """Median home spread (our orientation) at every pre-game snapshot of one game, oldest first."""
+    snaps = pregame(snaps)
+    s = snaps[(snaps["event_id"] == game["event_id"]) & (snaps["market"] == "spreads")]
+    home_name = game["odds_away"] if game["flipped"] else game["odds_home"]
+    s = s[s["outcome"] == home_name].dropna(subset=["point"])
+    h = (s.groupby("snapshot_ts").agg(home_line=("point", "median"), n_books=("book", "nunique"))
+         .reset_index().sort_values("snapshot_ts"))
+    h["time_et"] = pd.to_datetime(h["snapshot_ts"]).dt.tz_localize("UTC").dt.tz_convert(ET)
+    return h
+
+
+def open_lines(snaps: pd.DataFrame, games: pd.DataFrame) -> pd.Series:
+    """First logged median home spread per game (our orientation), aligned to games' index."""
+    first = []
+    for _, g in games.iterrows():
+        h = line_history(snaps, g)
+        first.append(h["home_line"].iloc[0] if len(h) else float("nan"))
+    return pd.Series(first, index=games.index)

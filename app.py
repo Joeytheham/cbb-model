@@ -21,7 +21,7 @@ import streamlit as st
 from backtest.walkforward import walk_forward
 from features.boxscore import box_features_from_state, build_box_features
 from features.ratings import build_features, features_from_state
-from ingest.live_lines import book_lines, consensus, fetch_current, logged_snapshots, schedule, todays_games
+from ingest.live_lines import book_lines, consensus, line_history, open_lines, fetch_current, logged_snapshots, schedule, todays_games
 from ingest.warehouse import read_games
 from models.baseline import FEATURES, explain, make_model
 
@@ -101,6 +101,16 @@ def odds_key():
     return k or os.environ.get("ODDS_API_KEY")
 
 
+def fetched_history() -> list:
+    return _fetched_store()
+
+
+@st.cache_resource
+def _fetched_store() -> list:
+    """Live fetches kept in memory for everyone until the app restarts (adds points to line history)."""
+    return []
+
+
 @st.cache_data(ttl=900, show_spinner="Fetching live lines (1 Odds API credit)...")
 def live_snapshot(_key: str, nonce: int):
     """Cached 15 min for everyone, so reloading the page does not spend credits."""
@@ -137,6 +147,25 @@ def show_books(snaps, g):
     st.caption(f"Median {g['home']} {fmt_line(g['mkt_home_spread'])}. Best number for {g['home']}: "
                f"{fmt_line(best_h)} ({', '.join(b.loc[b['home_line'] == best_h, 'book'])}); for {g['away']}: "
                f"{fmt_line(best_a)} ({', '.join(b.loc[b['away_line'] == best_a, 'book'])}). Prices in parentheses.")
+
+
+def show_movement(snaps, g, r):
+    home = g["home"]
+    h = line_history(snaps, g)
+    st.markdown(f"#### Line movement: {g['away']} {'vs' if g['neutral'] else 'at'} {home} (spread for {home})")
+    if len(h) < 2:
+        st.info("Only one snapshot so far. The logger adds one ~6 times a day; each live fetch adds one too.")
+    chart = h.set_index(h["time_et"].dt.tz_localize(None))[["home_line"]].rename(columns={"home_line": "market (median)"})
+    chart["model"] = -r["pred_margin"]
+    st.line_chart(chart)
+    st.dataframe(pd.DataFrame({"time (ET)": h["time_et"].dt.strftime("%m-%d %H:%M"),
+                               f"{home} spread": h["home_line"].map(fmt_line), "books": h["n_books"]}),
+                 width="stretch", hide_index=True)
+    mv = h["home_line"].iloc[-1] - h["home_line"].iloc[0]
+    if abs(mv) >= 0.05:
+        toward = home if mv < 0 else g["away"]
+        st.caption(f"Moved {abs(mv):.1f} points toward {toward} since the first snapshot. Movement toward the side "
+                   "the model likes is a good sign for the model; movement away often means news it can't see.")
 
 
 def show_reason(g, r):
@@ -205,17 +234,24 @@ with tab_today:
     c1, c2 = st.columns([1, 3])
     if key:
         if c1.button("Fetch live lines"):
-            st.session_state["live"] = live_snapshot(key, int(datetime.now().timestamp() // 900))
+            fetched = live_snapshot(key, int(datetime.now().timestamp() // 900))
+            st.session_state["live"] = fetched
+            hist = fetched_history()
+            if not any(f[0]["snapshot_ts"].iloc[0] == fetched[0]["snapshot_ts"].iloc[0] for f in hist if len(f[0])):
+                hist.append(fetched)
         c2.caption("Each fetch uses 1 Odds API credit (free plan: 500/month; the GitHub logger uses ~186). "
                    "Results are reused for 15 minutes.")
     else:
         c2.caption("No ODDS_API_KEY set, so this shows the newest lines the GitHub logger saved in data/live/. "
                    "Add the key in the app's Secrets to fetch live lines.")
+    # logged snapshots + every live fetch since the app started = the day's line history
+    snaps = pd.concat([logged_snapshots()] + [f[0] for f in fetched_history()], ignore_index=True)
+    snaps = snaps.drop_duplicates(["snapshot_ts", "event_id", "book", "outcome"])
     if "live" in st.session_state:
-        snaps, left = st.session_state["live"]
+        left = st.session_state["live"][1]
         src = f"live fetch, credits left: {left:.0f}" if left is not None else "live fetch"
     else:
-        snaps, src = logged_snapshots(), "logged lines in data/live/"
+        src = "logged lines in data/live/"
     lines = consensus(snaps)
     ov = pd.read_csv("data/team_overrides.csv") if Path("data/team_overrides.csv").exists() else None
     overrides = dict(zip(ov["odds_name"], ov["canonical"])) if ov is not None else {}
@@ -236,11 +272,14 @@ with tab_today:
             ok["n_h"], ok["n_a"] = p["n_h"].values, p["n_a"].values
             ok["difference"] = ok["model_spread"] - ok["mkt_home_spread"]
             ok["model_side"] = np.where(ok["difference"] < 0, ok["home"], ok["away"])
+            ok["open_line"] = open_lines(snaps, ok).values
+            ok["move"] = ok["mkt_home_spread"] - ok["open_line"]
             min_diff = st.slider("Only show games where |difference| is at least", 0.0, 10.0, 0.0, 0.5)
             view = ok[ok["difference"].abs() >= min_diff].sort_values("difference", key=abs, ascending=False)
             view = view.reset_index(drop=True)
             out = pd.DataFrame({
-                "tip (ET)": view["tip_et"].dt.strftime("%H:%M"),
+                "tip (ET)": view["tip_et"].dt.strftime("%H:%M") + np.where(
+                    view["tip_et"] <= pd.Timestamp.now(tz="America/New_York"), " (started)", ""),
                 "matchup": np.where(view["neutral"], view["away"] + " vs " + view["home"],
                                     view["away"] + " at " + view["home"]),
                 "site": np.where(view["neutral"], "neutral", "home: " + view["home"]),
@@ -248,6 +287,8 @@ with tab_today:
                 "model spread (home)": view["model_spread"].map(fmt_line),
                 "difference": view["difference"].map(lambda d: f"{d:+.1f}"),
                 "model leans": view["model_side"],
+                "open": view["open_line"].map(lambda x: "" if pd.isna(x) else fmt_line(x)),
+                "move": view["move"].map(lambda x: "" if pd.isna(x) else ("0.0" if abs(x) < 0.05 else f"{x:+.1f}")),
                 "books": view["n_books"].astype(int).astype(str) + " books",
                 "away news": [news_url(n) for n in np.where(view["flipped"], view["odds_home"], view["odds_away"])],
                 "home news": [news_url(n) for n in np.where(view["flipped"], view["odds_away"], view["odds_home"])],
@@ -255,7 +296,7 @@ with tab_today:
             })
             out.loc[~view["sched_found"].values, "site"] = "home: " + view["home"] + " (not in schedule; assumed home)"
             st.caption("Click a **matchup** to see why the model differs from the market, a **books** cell to "
-                       "see every sportsbook's line, or **news** for the last 3 days of news on that team.")
+                       "see every sportsbook's line, **news** for the last 3 days of news on that team, or **open/move** for the line's movement today.")
             ev = st.dataframe(out, width="stretch", hide_index=True, on_select="rerun",
                               selection_mode="single-cell", key="today_table",
                               column_config={"away news": st.column_config.LinkColumn("away news", display_text="news"),
@@ -271,6 +312,8 @@ with tab_today:
                 g = view.iloc[row_i]
                 if col == "books":
                     show_books(snaps, g)
+                elif col in ("open", "move"):
+                    show_movement(snaps, g, p[p["home"].eq(g["home"]) & p["away"].eq(g["away"])].iloc[0])
                 elif col in ("matchup", "model leans", "model spread (home)", "difference", "market spread (home)"):
                     show_reason(g, p[p["home"].eq(g["home"]) & p["away"].eq(g["away"])].iloc[0])
         if not bad.empty:

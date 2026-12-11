@@ -35,3 +35,12 @@ def test_schedule_orientation_flips_spread_and_sets_neutral():
     r = g.iloc[0]
     assert (r.home, r.away, r.neutral, r.sched_found) == ("North Carolina", "Duke", True, True)
     assert r.mkt_home_spread == 4.0  # Duke -4 becomes North Carolina +4
+
+
+def test_in_game_snapshots_are_ignored():
+    s = _snaps()
+    live = s[s["snapshot_ts"] == s["snapshot_ts"].max()].copy()
+    live["snapshot_ts"] = pd.Timestamp("2026-12-12 01:00")  # after the 00:00 UTC tip
+    live["point"] = live["point"] * 5
+    c = consensus(pd.concat([s, live]))
+    assert c.loc[0, "home_spread"] == -4.0
