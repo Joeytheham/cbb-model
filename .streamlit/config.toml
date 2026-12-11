@@ -1,0 +1,3 @@
+[server]
+# rerun open pages automatically when app code changes (instead of a "Source file changed" prompt)
+runOnSave = true

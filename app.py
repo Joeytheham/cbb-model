@@ -220,6 +220,23 @@ preds = backtest(feat)
 preds["error"] = preds["pred_margin"] - preds["margin"]
 resid_sd = float(preds["error"].std())
 
+def data_stamp() -> float:
+    """Newest modification time of the logged lines and results files."""
+    files = list(Path("data/live").glob("*.csv")) + list(Path("data/raw").glob("super_sked_*.csv"))
+    return max((f.stat().st_mtime for f in files), default=0.0)
+
+
+@st.fragment(run_every="2m")
+def watch_for_new_data():
+    """Every 2 minutes, check if the logger pushed new lines/results; if so, rerun the whole page."""
+    stamp = data_stamp()
+    seen = st.session_state.setdefault("data_stamp", stamp)
+    if stamp > seen:
+        st.session_state["data_stamp"] = stamp
+        st.rerun(scope="app")
+
+
+watch_for_new_data()
 st.title("College basketball margin model")
 st.caption(f"{len(games):,} games, {games['date'].min():%Y-%m-%d} to {games['date'].max():%Y-%m-%d}. "
            "Margins are HOME minus AWAY points.")
