@@ -86,7 +86,14 @@ def predict_games(games: pd.DataFrame, matchups, model, cols, day=None) -> pd.Da
 
 
 def predict_matchup(games, home, away, neutral, model, cols) -> pd.Series:
-    return predict_games(games, [(home, away, neutral)], model, cols).iloc[0]
+    return predict_cached(((home, away, bool(neutral)),), None).iloc[0]
+
+
+@st.cache_data(show_spinner="Scoring games (rebuilding every rating up to today, can take ~30 s)...", max_entries=50)
+def predict_cached(matchups: tuple, day):
+    """Cached so moving a slider or switching tabs does not replay 30,000 games again."""
+    model, cols = full_model(feat)
+    return predict_games(games, list(matchups), model, cols, day)
 
 
 def odds_key():
@@ -157,7 +164,7 @@ with tab_today:
         bad = tg[tg["home"].isna() | tg["away"].isna()]
         if not ok.empty:
             model, cols = full_model(feat)
-            p = predict_games(games, list(zip(ok["home"], ok["away"], ok["neutral"])), model, cols, day)
+            p = predict_cached(tuple(zip(ok["home"], ok["away"], ok["neutral"].astype(bool))), day)
             ok = ok.reset_index(drop=True)
             ok["model_spread"] = -p["pred_margin"].values
             ok["n_h"], ok["n_a"] = p["n_h"].values, p["n_a"].values
