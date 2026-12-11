@@ -15,6 +15,8 @@ walk-forward against closing spreads. See README.md for commands.
 - `ingest/live_lines.py`: today's lines (live Odds API call if ODDS_API_KEY in env/Streamlit secrets, else newest
   data/live CSV), consensus home spread, home/neutral from the unplayed rows of super_sked.
 - `features/boxscore.py`: as-of-date opponent-adjusted tempo + Four Factors ratings from box scores (step 2b).
+- Speed: build_features/build_box_features(return_state=True) + features_from_state/box_features_from_state score
+  new games from saved end-of-history ratings (no replay). Tests prove identical output to a full replay.
 
 ## Plan
 1. Verify the pipeline (tests + synthetic run). DONE 2026-12-11: 10 tests pass.

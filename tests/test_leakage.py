@@ -85,3 +85,34 @@ def test_missing_box_score_is_skipped_not_counted():
     g.loc[g.index[:50], "poss"] = np.nan
     f = build_box_features(g)
     assert f[[c for grp in GROUPS.values() for c in grp]].notna().all().all()
+
+
+# ---- saved end-of-history state must give the same features as a full replay ----
+from features.boxscore import box_features_from_state  # noqa: E402
+from features.ratings import features_from_state  # noqa: E402
+
+
+def _check_state_matches_replay(g, day):
+    before = g[pd.to_datetime(g["date"]) < day]
+    on_day = g[pd.to_datetime(g["date"]) == day]
+    full = build_features(g).set_index("game_id")
+    _, st_r = build_features(before, return_state=True)
+    fast = features_from_state(st_r, on_day[["game_id", "season", "date", "home", "away", "neutral"]]).set_index("game_id")
+    np.testing.assert_allclose(full.loc[fast.index, COLS + ["raw_margin_conf"]].values.astype(float),
+                               fast[COLS + ["raw_margin_conf"]].values.astype(float))
+    full_b = build_box_features(g).set_index("game_id")
+    _, st_b = build_box_features(before, return_state=True)
+    fast_b = box_features_from_state(st_b, on_day).set_index("game_id")
+    np.testing.assert_allclose(full_b.loc[fast_b.index, BOX_COLS].values.astype(float),
+                               fast_b[BOX_COLS].values.astype(float))
+
+
+def test_state_matches_replay_mid_season():
+    g = _box_games()
+    _check_state_matches_replay(g, pd.to_datetime(g["date"]).sort_values().iloc[len(g) // 2])
+
+
+def test_state_matches_replay_on_new_season_opening_day():
+    g = _box_games()
+    first_2024 = pd.to_datetime(g.loc[g["season"] == 2024, "date"]).min()
+    _check_state_matches_replay(g, first_2024)

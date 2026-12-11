@@ -19,8 +19,8 @@ import pandas as pd
 import streamlit as st
 
 from backtest.walkforward import walk_forward
-from features.boxscore import build_box_features
-from features.ratings import build_features
+from features.boxscore import box_features_from_state, build_box_features
+from features.ratings import build_features, features_from_state
 from ingest.live_lines import book_lines, consensus, fetch_current, logged_snapshots, schedule, todays_games
 from ingest.warehouse import read_games
 from models.baseline import FEATURES, explain, make_model
@@ -41,16 +41,16 @@ def load_games(db: str) -> pd.DataFrame:
         return read_games(db)
 
 
-def featurize(games: pd.DataFrame) -> pd.DataFrame:
-    feat = build_features(games)
-    if "poss" in games.columns:
-        feat = feat.merge(build_box_features(games), on="game_id", how="left")
-    return feat
-
-
-@st.cache_data(show_spinner="Building leakage-safe features...")
-def features_for(games: pd.DataFrame) -> pd.DataFrame:
-    return featurize(games)
+@st.cache_resource(show_spinner="Building leakage-safe ratings for every game (once per app start)...")
+def ratings_bundle(_games: pd.DataFrame, n_games: int):
+    """Features for every played game plus the end-of-history ratings, so new games are scored from the
+    saved ratings instead of replaying all games again. n_games is only the cache key."""
+    feat, st_r = build_features(_games, return_state=True)
+    st_b = None
+    if "poss" in _games.columns:
+        box, st_b = build_box_features(_games, return_state=True)
+        feat = feat.merge(box, on="game_id", how="left")
+    return feat, st_r, st_b
 
 
 @st.cache_data(show_spinner="Running walk-forward backtest...")
@@ -66,31 +66,27 @@ def full_model(feat: pd.DataFrame):
 
 
 def predict_games(games: pd.DataFrame, matchups, model, cols, day=None) -> pd.DataFrame:
-    """Append unplayed games (home, away, neutral) on `day` (default: the day after the last game).
-    All of them share one date, so they see every real game before it and never each other."""
+    """Score unplayed games (home, away, neutral) on `day` (default: the day after the last game) from the
+    saved end-of-history ratings. They all share one date, so they never see each other."""
     last = games.sort_values("date").iloc[-1]
     when = pd.to_datetime(last["date"]) + pd.Timedelta(days=1)
     if day is not None:
         when = max(when, pd.Timestamp(day))
-    rows = []
-    for i, (home, away, neutral) in enumerate(matchups):
-        row = {c: np.nan for c in games.columns}
-        row.update(game_id=f"whatif-{i}", season=last["season"], date=when, home=home, away=away,
-                   neutral=bool(neutral), home_score=0, away_score=0, poss=np.nan)
-        rows.append(row)
-    f = featurize(pd.concat([games, pd.DataFrame(rows)], ignore_index=True))
-    f = f[f["game_id"].str.startswith("whatif-")].copy()
-    f["order"] = f["game_id"].str.split("-").str[1].astype(int)
-    f = f.sort_values("order").reset_index(drop=True)
+    new = pd.DataFrame([dict(game_id=f"whatif-{i}", season=last["season"], date=when, home=h, away=a,
+                             neutral=bool(nt)) for i, (h, a, nt) in enumerate(matchups)])
+    _, st_r, st_b = ratings_bundle(games, len(games))
+    f = features_from_state(st_r, new)
+    if st_b is not None:
+        f = f.merge(box_features_from_state(st_b, new), on="game_id", how="left")
     f["pred_margin"] = model.predict(f[cols].astype(float))
-    return f
+    return f.reset_index(drop=True)
 
 
 def predict_matchup(games, home, away, neutral, model, cols) -> pd.Series:
     return predict_cached(((home, away, bool(neutral)),), None).iloc[0]
 
 
-@st.cache_data(show_spinner="Scoring games (rebuilding every rating up to today, can take ~30 s)...", max_entries=50)
+@st.cache_data(show_spinner=False, max_entries=200)
 def predict_cached(matchups: tuple, day):
     """Cached so moving a slider or switching tabs does not replay 30,000 games again."""
     model, cols = full_model(feat)
@@ -186,7 +182,7 @@ except Exception as e:
     st.error(f"Could not read {DB}: {e}\n\nBuild it first: `python -m ingest.barttorvik load 2022 2023 2024 2025 2026 2027`")
     st.stop()
 
-feat = features_for(games)
+feat = ratings_bundle(games, len(games))[0]
 preds = backtest(feat)
 preds["error"] = preds["pred_margin"] - preds["margin"]
 resid_sd = float(preds["error"].std())

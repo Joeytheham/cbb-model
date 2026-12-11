@@ -46,7 +46,8 @@ def build_box_features(
     k0: float = 0.30,
     k_floor: float = 0.05,
     tau: float = 8.0,
-) -> pd.DataFrame:
+    return_state: bool = False,
+):
     """Return one row per game_id with pregame box-score features."""
     need = {"game_id", "season", "date", "home", "away", "neutral", "poss", "minutes", "a_pts", "h_pts"}
     missing = need - set(games.columns)
@@ -85,16 +86,7 @@ def build_box_features(
         # 1) features from prior information only
         preds = []
         for r in day.itertuples(index=False):
-            h, a = r.home, r.away
-            hf = 0 if r.neutral else 1
-            ph = {s: mu[s] + o[s][h] + d[s][a] + hf * hb[s] for s in STATS}
-            pa = {s: mu[s] + o[s][a] + d[s][h] - hf * hb[s] for s in STATS}
-            pt = mu["tempo"] + pace[h] + pace[a]
-            row = dict(game_id=r.game_id, pred_tempo=pt, box_n_h=n[h], box_n_a=n[a])
-            row["box_margin"] = pt * (ph["eff"] - pa["eff"]) / 100
-            row["tempo_x_margin"] = (pt - mu["tempo"]) * (ph["eff"] - pa["eff"]) / 100
-            for s in STATS[1:]:
-                row[f"{s}_diff"] = ph[s] - pa[s]
+            row, ph, pa, pt = _box_row(o, d, pace, n, mu, hb, r)
             feats.append(row)
             preds.append((r, ph, pa, pt))
 
@@ -133,7 +125,49 @@ def build_box_features(
             n[r.home] += 1
             n[r.away] += 1
 
-    f = pd.DataFrame(feats)
+    f = _fill(pd.DataFrame(feats))
+    if return_state:
+        return f, dict(o=o, d=d, pace=pace, n=n, sums=sums, cnt=cnt, hsum=hsum, hcnt=hcnt,
+                       current_season=current_season, carry=carry)
+    return f
+
+
+def _box_row(o, d, pace, n, mu, hb, r):
+    h, a = r.home, r.away
+    hf = 0 if r.neutral else 1
+    ph = {s: mu[s] + o[s][h] + d[s][a] + hf * hb[s] for s in STATS}
+    pa = {s: mu[s] + o[s][a] + d[s][h] - hf * hb[s] for s in STATS}
+    pt = mu["tempo"] + pace[h] + pace[a]
+    row = dict(game_id=r.game_id, pred_tempo=pt, box_n_h=n[h], box_n_a=n[a])
+    row["box_margin"] = pt * (ph["eff"] - pa["eff"]) / 100
+    row["tempo_x_margin"] = (pt - mu["tempo"]) * (ph["eff"] - pa["eff"]) / 100
+    for s in STATS[1:]:
+        row[f"{s}_diff"] = ph[s] - pa[s]
+    return row, ph, pa, pt
+
+
+def _fill(f: pd.DataFrame) -> pd.DataFrame:
     cols = [c for grp in GROUPS.values() for c in grp]
     f[cols] = f[cols].fillna(0.0)  # only the very first date lacks a league mean
     return f
+
+
+def box_features_from_state(state: dict, new: pd.DataFrame) -> pd.DataFrame:
+    """Box features for unplayed games on ONE date after every game in `state`
+    (from build_box_features(..., return_state=True)). Same numbers as a full replay."""
+    if pd.to_datetime(new["date"]).nunique() != 1:
+        raise ValueError("box_features_from_state takes games from a single date")
+    o = {s: defaultdict(float, state["o"][s]) for s in STATS}
+    d = {s: defaultdict(float, state["d"][s]) for s in STATS}
+    pace, n = defaultdict(float, state["pace"]), defaultdict(int, state["n"])
+    if new["season"].iloc[0] != state["current_season"]:
+        for t in list(n):
+            pace[t] *= state["carry"]
+            for s in STATS:
+                o[s][t] *= state["carry"]
+                d[s][t] *= state["carry"]
+            n[t] = 0
+    sums, cnt, hsum, hcnt = state["sums"], state["cnt"], state["hsum"], state["hcnt"]
+    mu = {s: (sums[s] / cnt if cnt else np.nan) for s in sums}
+    hb = {s: (hsum[s] / hcnt / 2 if hcnt else 0.0) for s in STATS}
+    return _fill(pd.DataFrame([_box_row(o, d, pace, n, mu, hb, r)[0] for r in new.itertuples(index=False)]))
