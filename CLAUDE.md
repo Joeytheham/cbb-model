@@ -20,6 +20,7 @@ walk-forward against closing spreads. See README.md for commands.
   started games scored with season_model), ATS vs last logged pre-game line (CI, ROI, model vs market MAE).
   Older walk-forward backtest in an expander. Results refresh: `python -m ingest.barttorvik refresh` (keeps old file
   if the download looks wrong), run by log-lines.yml on every run (6x/day).
+- `features/prior.py`: prior_diff_early (in FEATURES). `features/players.py`: continuity experiment, not used.
 - `features/boxscore.py`: as-of-date opponent-adjusted tempo + Four Factors ratings from box scores (step 2b).
 - Speed: build_features/build_box_features(return_state=True) + features_from_state/box_features_from_state score
   new games from saved end-of-history ratings (no replay). Tests prove identical output to a full replay.
@@ -32,7 +33,10 @@ walk-forward against closing spreads. See README.md for commands.
 caches logs to data/raw/player_games_{year}.json.gz (gitignored; app/logger will need them later). Live download
 verified 2026-12-11 from the Claude environment (2027: 37,018 rows, 53 values each); it was blocked only in the
 Copilot environment. Columns VERIFIED 2026-12-11 (`PLAYER_COLS` in ingest/player_data.py, `to_frame`; pinned test).
-NEXT: features 3-5 below (returning minutes first), one group at a time.
+Returning minutes (features/players.py, roster continuity as-of date) TESTED 2026-12-11: no measurable gain -> not used.
+Found instead: features/prior.py `prior_diff_early` (last season's final rating, fading over ~10 games). KEPT:
+MAE 9.07 -> 9.02 overall; select -0.043 / confirm -0.065 (CIs exclude 0); first-10-game MAE 10.08 -> 9.84.
+NEXT (optional): recent absences (item 4 below), incoming-transfer production, height/experience.
 3. LATER. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
 4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.
 5. Live paper trading. LOGGER BUILT 2026-12-11: `.github/workflows/log-lines.yml` runs

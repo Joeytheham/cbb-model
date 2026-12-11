@@ -9,7 +9,10 @@ BASE_FEATURES = ["raw_margin", "raw_margin_conf", "home_flag", "rest_diff"]
 # 2026-12-11 ablation (select 2024-25 / confirm 2026-27 MAE): base 9.069/9.240 -> 9.015/9.158.
 # "eff" (box_margin) was dropped: no gain over raw_margin. tempo gain was tiny (0.003).
 BOX_FEATURES = ["tempo_x_margin", "efg_diff", "tov_diff", "orb_diff", "ftr_diff", "tpar_diff"]
-FEATURES = BASE_FEATURES + BOX_FEATURES
+# 2026-12-11 (step 2c): last season's rating as an early-season input. Select -0.043 (CI -0.060..-0.027),
+# confirm -0.065 (CI -0.095..-0.035). Roster continuity (features/players.py) added nothing beyond it: not used.
+PRIOR_FEATURES = ["prior_diff_early"]
+FEATURES = BASE_FEATURES + BOX_FEATURES + PRIOR_FEATURES
 
 
 def make_model(alpha: float = 10.0):
@@ -27,6 +30,7 @@ FEATURE_GROUPS = {
     "Offensive rebounding matchup": ["orb_diff"],
     "Free throw rate matchup": ["ftr_diff"],
     "3-point attempt rate": ["tpar_diff"],
+    "Last season's rating (fades after ~10 games)": ["prior_diff_early"],
 }
 
 

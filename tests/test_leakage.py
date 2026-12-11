@@ -116,3 +116,18 @@ def test_state_matches_replay_on_new_season_opening_day():
     g = _box_games()
     first_2024 = pd.to_datetime(g.loc[g["season"] == 2024, "date"]).min()
     _check_state_matches_replay(g, first_2024)
+
+
+def test_prior_feature_only_uses_previous_seasons():
+    from features.prior import add_prior, prior_table
+    g = _box_games()
+    f = build_features(g)
+    base = add_prior(f, prior_table(f)).set_index("game_id")
+    g2 = g.copy()
+    late = g2["season"] == 2024
+    g2.loc[late, "home_score"] = g2.loc[late, "home_score"] + 30
+    f2 = build_features(g2)
+    changed = add_prior(f2, prior_table(f2)).set_index("game_id")
+    ids = g.loc[late, "game_id"]
+    # 2024's prior comes from 2023 only, so altering 2024 results must not change it
+    np.testing.assert_allclose(base.loc[ids, ["prior_h", "prior_a"]].values, changed.loc[ids, ["prior_h", "prior_a"]].values)

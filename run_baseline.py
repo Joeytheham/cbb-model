@@ -10,10 +10,11 @@ import numpy as np
 
 from backtest.walkforward import evaluate, walk_forward
 from features.boxscore import GROUPS, build_box_features
+from features.prior import add_prior, prior_table
 from features.ratings import build_features
 from ingest.synthetic import add_synthetic_box, make_synthetic
 from ingest.warehouse import read_games, write_games
-from models.baseline import BASE_FEATURES, FEATURES
+from models.baseline import BASE_FEATURES, FEATURES, PRIOR_FEATURES
 
 
 def ablate(feat, select_seasons, confirm_seasons):
@@ -29,7 +30,7 @@ def ablate(feat, select_seasons, confirm_seasons):
     print(f"select seasons {select_seasons}, confirm seasons {confirm_seasons}")
     print(f"{'step':<28}{'select MAE':>11}{'confirm MAE':>13}")
     print(f"{'baseline':<28}{best_sel:>11.3f}{best_conf:>13.3f}")
-    for name, cols in GROUPS.items():
+    for name, cols in list(GROUPS.items()) + [("prior", PRIOR_FEATURES)]:
         sel, conf = mae(kept + cols)
         keep = sel < best_sel
         print(f"{'+ ' + name:<28}{sel:>11.3f}{conf:>13.3f}  {'KEEP' if keep else 'drop'}")
@@ -62,6 +63,7 @@ def main():
     features = BASE_FEATURES
     if "poss" in games.columns:
         feat = feat.merge(build_box_features(games), on="game_id", how="left")
+        feat = add_prior(feat, prior_table(feat))
         features = FEATURES
     else:
         print("No box-score columns: re-run `python -m ingest.barttorvik load ...`. Using base features.\n")
