@@ -28,10 +28,9 @@ jobs:
       - run: python -m ingest.odds live --csv-dir data/live
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-      # once a day (first run, 11:07 ET) and on manual runs: refresh this season's results so the
-      # app's Performance history can score yesterday's games. Free; no API credits.
-      - if: github.event.schedule == '7 16 * 11,12,1,2,3,4 *' || github.event_name == 'workflow_dispatch'
-        run: python -m ingest.barttorvik refresh
+      # every run: refresh this season's results so the app's Performance history scores finished
+      # games the same day. Free; no API credits. Keeps the old file if the download looks wrong.
+      - run: python -m ingest.barttorvik refresh
         continue-on-error: true
       - run: |
           git config user.name "odds-logger"

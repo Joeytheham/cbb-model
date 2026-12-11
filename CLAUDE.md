@@ -18,7 +18,7 @@ walk-forward against closing spreads. See README.md for commands.
 - `backtest/performance.py` + app "Performance history" tab: live record from TRACK_START 2026-12-11 (first game
   Denver at UTSA): winners, ATS vs last logged pre-game line (CI, ROI, model vs market MAE), line-moved-toward-model.
   Older walk-forward backtest in an expander. Results refresh: `python -m ingest.barttorvik refresh` (keeps old file
-  if the download looks wrong), run daily by log-lines.yml on its first (11:07 ET) run.
+  if the download looks wrong), run by log-lines.yml on every run (6x/day).
 - `features/boxscore.py`: as-of-date opponent-adjusted tempo + Four Factors ratings from box scores (step 2b).
 - Speed: build_features/build_box_features(return_state=True) + features_from_state/box_features_from_state score
   new games from saved end-of-history ratings (no replay). Tests prove identical output to a full replay.
