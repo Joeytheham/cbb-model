@@ -7,6 +7,7 @@ backtests walk-forward against closing spreads.
 - Results: `ingest/barttorvik.py` VERIFIED against real data (2026-12-11). Seasons 2022-2027 load
   (30,148 D1 games; non-D1 opponents dropped). `python -m ingest.barttorvik load 2022 ... 2027`
   Recent-absence feature table: `python -m features.absences build 2022 ... 2027` (writes data/absences.csv)
+  Roster/transfer prior: `python -m features.transfers build 2022 ... 2027` (data/player_priors.csv, data/rosters.csv)
   (add `--refetch` to refresh the in-progress season). Real-data model MAE: 9.02 points (2024-2027 test games) with box-score + prior-season features (9.13 base).
 - Odds: built and tested only against a FAKE odds API; no live call yet.
 - `ingest/odds.py` follows the Odds API v4 docs (endpoint, response shape, 10 credits per region per market).

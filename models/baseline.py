@@ -15,7 +15,11 @@ PRIOR_FEATURES = ["prior_diff_early"]
 # 2026-12-11 (step 2c item 4): recent absences, minutes-weighted, last 3 games vs season availability
 # (features/absences.py). Select -0.014 (CI -0.024..-0.005), confirm -0.010 (CI -0.023..+0.005).
 ABSENCE_FEATURES = ["abs_diff"]
-FEATURES = BASE_FEATURES + BOX_FEATURES + PRIOR_FEATURES + ABSENCE_FEATURES
+# 2026-12-11 (step 2c): roster-based prior incl. incoming transfers (features/transfers.py): last season's
+# old-team rating, individual production and newcomer share of this season's minutes-weighted roster.
+# Select -0.056 (CI -0.083..-0.033), confirm -0.016 (CI -0.048..+0.019); biggest in a team's first 10 games.
+ROSTER_FEATURES = ["rost_old_diff", "rost_indiv_diff", "rost_new_diff"]
+FEATURES = BASE_FEATURES + BOX_FEATURES + PRIOR_FEATURES + ABSENCE_FEATURES + ROSTER_FEATURES
 
 
 def make_model(alpha: float = 10.0):
@@ -34,6 +38,7 @@ FEATURE_GROUPS = {
     "Free throw rate matchup": ["ftr_diff"],
     "3-point attempt rate": ["tpar_diff"],
     "Last season's rating (fades after ~10 games)": ["prior_diff_early"],
+    "This season's players: last season's teams (incl. transfers) and production": ROSTER_FEATURES,
     "Recent absences (regular players missing the last 3 games, or back)": ["abs_diff"],
 }
 

@@ -23,6 +23,9 @@ walk-forward against closing spreads. See README.md for commands.
 - `features/prior.py`: prior_diff_early (in FEATURES). `features/players.py`: continuity experiment, not used.
 - `features/absences.py`: abs_diff (in FEATURES), recent absences from player logs. Per-team table committed as
   data/absences.csv (app can't see the gitignored logs); log-lines.yml runs `python -m features.absences refresh`.
+- `features/transfers.py`: rost_old/indiv/new_diff (in FEATURES), roster prior incl. incoming transfers. Committed
+  data/player_priors.csv + data/rosters.csv; logger runs `python -m features.transfers refresh`. NEW SEASON: run
+  `python -m features.transfers build <year>` locally once (needs the warehouse), else refresh stops with a message.
 - `features/boxscore.py`: as-of-date opponent-adjusted tempo + Four Factors ratings from box scores (step 2b).
 - Speed: build_features/build_box_features(return_state=True) + features_from_state/box_features_from_state score
   new games from saved end-of-history ratings (no replay). Tests prove identical output to a full replay.
@@ -42,7 +45,11 @@ Recent absences (item 4) KEPT 2026-12-11: abs_diff = minutes-weighted (season av
 games), home - away. Select -0.014 (CI -0.024..-0.005), confirm -0.010 (CI -0.023..+0.005); all 9 variants tried
 helped in both periods. Coef -1.6 pts per 40 missing minutes. Overall test MAE 9.02 -> 9.00 (35 tests pass).
 Team-games with < 190 logged minutes (partial logs, ~0.1%) are skipped.
-NEXT (optional): incoming-transfer production, height/experience.
+Incoming-transfer production KEPT 2026-12-11 (features/transfers.py): roster (as-of minutes) valued by last
+season: old team's final rating, Game Score/40 vs teammates (shrunk), newcomer share. Select -0.056 (CI
+-0.083..-0.033), confirm -0.016 (CI -0.048..+0.019); 2024 -0.056, 2025 -0.057, 2026 -0.020, 2027 (718 early
+games) +0.016. Mostly first-10-game gains. Test MAE 9.00 -> 8.96 (37 tests pass). player logs 2021 also cached.
+NEXT (optional): height/experience.
 3. LATER. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
 4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.
 5. Live paper trading. LOGGER BUILT 2026-12-11: `.github/workflows/log-lines.yml` runs
