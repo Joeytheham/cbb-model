@@ -28,7 +28,8 @@ walk-forward against closing spreads. See README.md for commands.
 1. Verify the pipeline (tests + synthetic run). DONE 2026-12-11: 10 tests pass.
 2. Real results. DONE 2026-12-11: 2022-2027 loaded, 30,148 D1 games. Model MAE 9.13 on real games; no lines yet.
 2b. Box-score features. DONE 2026-12-11: MAE 9.13 -> 9.07 (16 tests pass). Re-run `load` to get box columns.
-3. NEXT. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
+2c. NEXT SESSION: player data (see "Player data" below). Then step 3 is on the back burner (user's call, costs money).
+3. LATER. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
 4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.
 5. Live paper trading. LOGGER BUILT 2026-12-11: `.github/workflows/log-lines.yml` runs
    `python -m ingest.odds live` (spreads, 1 free-tier credit) 6x/day into data/live/YYYY-MM-DD.csv;
@@ -47,6 +48,22 @@ defense. Add features one group at a time; keep a group only if out-of-sample MA
 Ablation (`python run_baseline.py --ablate`, select 2024-25 / confirm 2026-27): base MAE 9.069/9.240 ->
 9.015/9.158 with tempo, four_factors, tpar kept; eff dropped. Full test MAE 9.13 -> 9.07. Tempo gain is noise-sized.
 Height/experience: not in this file; would need a per-season historical source (unverified).
+
+## Player data (found 2026-12-11, not yet used; barttorvik.com now allowed in this environment)
+- `https://barttorvik.com/{year}_all_advgames.json.gz`: static gzip JSON, a list with ONE ROW PER PLAYER PER GAME.
+  Exists for 2022-2027 (2027 = 37,018 rows on 2026-12-11, ~4 MB; 2026 ~11 MB). Row is a list of ~52 values,
+  NO HEADER. Apparent (UNVERIFIED) fields: [0] date YYYYMMDD, [5] opponent, [6] matchup key, [45] 'H'/'A',
+  [46] team, [47] player name, [49] class, [50] player id, [51] season; numbers in between look like minutes,
+  usage, ORtg, BPM parts. Verify every field against our box scores before use (Rules: never guess columns).
+- `https://barttorvik.com/getadvstats.php?year={year}&csv=1`: player season stats, 78 cols, no header, incl.
+  height ("6-7"), class, position, hometown, birth date, player id. 2027 downloaded fine (5,091 players);
+  2022 and 2026 returned a "Human Verification" page (bot check). Do not hammer it; prefer deriving from game logs.
+  The current-season file is a live snapshot: NEVER use it in a backtest. Prior-season finals are fine as priors.
+- Plan for step 2c, one group at a time with `--ablate`-style out-of-sample MAE checks:
+  1. Download game logs once per season into data/raw/ (cache, like super_sked). 2. Pin down column meanings.
+  3. Returning minutes/production from the prior season (fixes early-season MAE: 9.72 in 2026-27 vs ~9.0).
+  4. Recent absences: top-minutes players missing the team's last games (as-of earlier dates only).
+  5. Maybe roster height/experience. Keep a group only if out-of-sample MAE improves.
 
 ## Rules (do not break)
 - Features use only games from EARLIER dates. Same-day games never see each other. `tests/test_leakage.py` must pass.
