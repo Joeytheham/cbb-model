@@ -51,7 +51,7 @@ season: old team's final rating, Game Score/40 vs teammates (shrunk), newcomer s
 games) +0.016. Mostly first-10-game gains. Test MAE 9.00 -> 8.96 (37 tests pass). player logs 2021 also cached.
 Experience TESTED 2026-12-11, NOT USED: minutes-weighted roster class (logs col 50, Fr=1..Sr=4; one class per
 player-season, clean), plain and early-fading: every variant |dMAE| < 0.001, CIs include 0 (rost_new/prior cover it).
-Height: needs getadvstats (bot check for past years); the download attempt was blocked in this environment.
+Height: getadvstats 2026 retried 2026-12-11 -> "Human Verification" page again (2107 bytes). No historical height source; dropped.
 3. LATER. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
 4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.
 5. Live paper trading. LOGGER BUILT 2026-12-11: `.github/workflows/log-lines.yml` runs
