@@ -1,6 +1,8 @@
 data/*.duckdb
 data/*.duckdb.wal
 data/team_review.csv
+data/raw/player_games_*.json.gz
+.venv/
 __pycache__/
 .pytest_cache/
 *.zip

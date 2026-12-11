@@ -28,7 +28,8 @@ walk-forward against closing spreads. See README.md for commands.
 1. Verify the pipeline (tests + synthetic run). DONE 2026-12-11: 10 tests pass.
 2. Real results. DONE 2026-12-11: 2022-2027 loaded, 30,148 D1 games. Model MAE 9.13 on real games; no lines yet.
 2b. Box-score features. DONE 2026-12-11: MAE 9.13 -> 9.07 (16 tests pass). Re-run `load` to get box columns.
-2c. NEXT SESSION: player data (see "Player data" below). Then step 3 is on the back burner (user's call, costs money).
+2c. IN PROGRESS: player data cache/inspection (see "Player data" below). Cache/inspection CLI and tests added 2026-12-11;
+the live Barttorvik download is currently blocked by DNS in this environment. Column meanings remain unverified.
 3. LATER. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
 4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.
 5. Live paper trading. LOGGER BUILT 2026-12-11: `.github/workflows/log-lines.yml` runs
