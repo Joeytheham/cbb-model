@@ -40,7 +40,8 @@ Found instead: features/prior.py `prior_diff_early` (last season's final rating,
 MAE 9.07 -> 9.02 overall; select -0.043 / confirm -0.065 (CIs exclude 0); first-10-game MAE 10.08 -> 9.84.
 Recent absences (item 4) KEPT 2026-12-11: abs_diff = minutes-weighted (season availability - presence in last 3
 games), home - away. Select -0.014 (CI -0.024..-0.005), confirm -0.010 (CI -0.023..+0.005); all 9 variants tried
-helped in both periods. Coef -1.6 pts per 40 missing minutes. Overall test MAE 9.02 -> 9.00 (34 tests pass).
+helped in both periods. Coef -1.6 pts per 40 missing minutes. Overall test MAE 9.02 -> 9.00 (35 tests pass).
+Team-games with < 190 logged minutes (partial logs, ~0.1%) are skipped.
 NEXT (optional): incoming-transfer production, height/experience.
 3. LATER. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
 4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.

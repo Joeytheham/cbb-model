@@ -8,7 +8,8 @@ D = pd.to_datetime(["2026-11-01", "2026-11-03", "2026-11-05", "2026-11-07", "202
 
 
 def logs(star_dates):
-    rows = [(d, 2027, "A", "bench", 10.0) for d in D]
+    # "bench" plays every game and fills the star's 30 minutes when he is out (full 200-minute games)
+    rows = [(d, 2027, "A", "bench", 170.0 if d in set(star_dates) else 200.0) for d in D]
     rows += [(d, 2027, "A", "star", 30.0) for d in star_dates]
     return pd.DataFrame(rows, columns=["date", "season", "team", "player_id", "minutes"])
 
@@ -33,3 +34,12 @@ def test_no_same_day_or_future_leakage():
     alt = add_absences(games(), team_absences(logs(list(D[:3]) + [D[3], D[4]])))
     assert full["abs_h"].iloc[3] == alt["abs_h"].iloc[3]
     assert (full["abs_h"].iloc[:4].values == alt["abs_h"].iloc[:4].values).all()
+
+
+def test_partial_log_skipped():
+    # game 4's log is missing the bench player and the star: under 190 minutes, so it must be ignored
+    lg = logs(D)
+    lg = lg[~((lg["date"] == D[3]))]
+    lg = pd.concat([lg, pd.DataFrame([(D[3], 2027, "A", "x", 5.0)], columns=lg.columns)])
+    t = team_absences(lg)
+    assert D[3] not in set(t["last_date"])

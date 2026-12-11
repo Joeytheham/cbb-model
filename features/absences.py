@@ -8,6 +8,8 @@ using that game and the team's earlier games only:
   pres_j  = share of the team's last K=3 games he played in
   abs     = sum_j mpg_j * (avail_j - pres_j) / 40   (starter-equivalents; + = missing more than usual,
                                                        - = players who had missed games are back)
+Team-games with under MIN_TEAM_MINUTES logged minutes (0.12% of them: partial logs, which would make players
+who did play look absent) are skipped; the next game then uses the team's last complete game.
 A game on date d gets each team's value from its last logged game on a date STRICTLY before d.
 Feature: abs_diff = abs_home - abs_away (0 for a team with no earlier logged game this season).
 
@@ -26,12 +28,15 @@ import numpy as np
 import pandas as pd
 
 K = 3
+MIN_TEAM_MINUTES = 190  # a full game is 200 (5 x 40); rounding gives ~199-201
 FEATURE = "abs_diff"
 TABLE_PATH = Path(__file__).resolve().parent.parent / "data" / "absences.csv"
 
 
 def team_absences(logs: pd.DataFrame, k: int = K) -> pd.DataFrame:
     """season, team, last_date, abs: the value valid for the team's NEXT game after last_date."""
+    tot = logs.groupby(["season", "team", "date"])["minutes"].transform("sum")
+    logs = logs[tot >= MIN_TEAM_MINUTES]
     out = []
     for (s, t), g in logs.groupby(["season", "team"]):
         m = g.pivot_table(index="date", columns="player_id", values="minutes", aggfunc="sum").fillna(0.0)
