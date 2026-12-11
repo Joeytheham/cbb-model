@@ -1,7 +1,14 @@
-"""Barttorvik player game-log cache and inspection helpers.
+"""Barttorvik player game-log cache, inspection, and VERIFIED column names.
 
-The raw game-log file has no header and its column meanings are unverified.
-This module intentionally does not guess or use any columns for features.
+The raw file has no header. Only the columns in PLAYER_COLS are named; each was verified 2026-12-11:
+- counting stats: summed over a team's players they equal our super_sked box score in 100% of
+  team-games (2026: 11,484; 2027: 3,428). FGM = 2PM + 3PM and FGA = 2PA + 3PA also match 100%.
+- oreb/dreb/tov: player-credited only. The box score adds team rebounds/turnovers, so the player sum
+  is never higher than the box (100%) and equals it in ~20% (rebounds) / ~55% (turnovers) of games.
+- minutes: team sum equals the game's minutes (200, +25 per OT) in 99.3-99.7% (rounding).
+- team/opponent: 100% exact matches with our team names. venue: H/A/N.
+- player_id: stable across seasons (98.2% same name for ids in 2026 and 2027; classes advance Fr->So etc.).
+Every other column (rates such as usage/ORtg/BPM parts, col 49) is UNVERIFIED: do not use it.
 """
 import gzip
 import io
@@ -13,6 +20,13 @@ from pathlib import Path
 
 RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 PLAYER_GAMES_URL = "https://barttorvik.com/{year}_all_advgames.json.gz"
+
+PLAYER_COLS = {
+    "date": 0, "opponent": 5, "minutes": 8,
+    "fg2m": 23, "fg2a": 24, "fg3m": 25, "fg3a": 26, "ftm": 27, "fta": 28, "pts": 33,
+    "oreb": 34, "dreb": 35, "ast": 36, "tov": 37, "stl": 38, "blk": 39, "pf": 42,
+    "venue": 46, "team": 47, "player": 48, "cls": 50, "player_id": 51, "season": 52,
+}
 
 
 def fetch_player_games(year: int, refetch: bool = False) -> Path:
@@ -55,6 +69,15 @@ def read_player_games(path: Path) -> list:
     if rows and not isinstance(rows[0], list):
         raise RuntimeError("player game-log rows must be lists")
     return rows
+
+
+def to_frame(rows: list):
+    """Named DataFrame with only the verified columns (see PLAYER_COLS)."""
+    import pandas as pd
+
+    df = pd.DataFrame([[r[i] for i in PLAYER_COLS.values()] for r in rows], columns=list(PLAYER_COLS))
+    df["date"] = pd.to_datetime(df["date"], format="%Y%m%d")
+    return df
 
 
 def inspect_player_games(path: Path, rows: int = 5) -> None:

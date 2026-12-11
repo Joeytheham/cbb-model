@@ -31,7 +31,8 @@ walk-forward against closing spreads. See README.md for commands.
 2c. IN PROGRESS: player data (see "Player data" below). DONE: `python -m ingest.player_data fetch|inspect <year>`
 caches logs to data/raw/player_games_{year}.json.gz (gitignored; app/logger will need them later). Live download
 verified 2026-12-11 from the Claude environment (2027: 37,018 rows, 53 values each); it was blocked only in the
-Copilot environment. NEXT: verify column meanings against box scores, then the features below.
+Copilot environment. Columns VERIFIED 2026-12-11 (`PLAYER_COLS` in ingest/player_data.py, `to_frame`; pinned test).
+NEXT: features 3-5 below (returning minutes first), one group at a time.
 3. LATER. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
 4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.
 5. Live paper trading. LOGGER BUILT 2026-12-11: `.github/workflows/log-lines.yml` runs
@@ -55,9 +56,11 @@ Height/experience: not in this file; would need a per-season historical source (
 ## Player data (found 2026-12-11, not yet used; barttorvik.com now allowed in this environment)
 - `https://barttorvik.com/{year}_all_advgames.json.gz`: static gzip JSON, a list with ONE ROW PER PLAYER PER GAME.
   Exists for 2022-2027 (2027 = 37,018 rows on 2026-12-11, ~4 MB; 2026 ~11 MB). Row is a list of 53 values,
-  NO HEADER. Apparent (UNVERIFIED) fields: [0] date YYYYMMDD, [5] opponent, [6] matchup key, [45] 'H'/'A',
-  [46] team, [47] player name, [49] class, [50] player id, [51] season; numbers in between look like minutes,
-  usage, ORtg, BPM parts. Verify every field against our box scores before use (Rules: never guess columns).
+  NO HEADER. VERIFIED (2026 + 2027 vs box scores, see ingest/player_data.py docstring): 0 date, 5 opponent,
+  8 minutes, 23/24 2PM/2PA, 25/26 3PM/3PA, 27/28 FTM/FTA, 33 PTS, 34 OREB, 35 DREB, 36 AST, 37 TOV, 38 STL,
+  39 BLK, 42 PF (34/35/37 player-credited only; box adds team reb/TO), 46 venue H/A/N, 47 team (our names),
+  48 player name, 50 class, 51 player id (stable across seasons), 52 season. Everything else UNVERIFIED.
+  2026->2027: 2,887 players in both seasons, 52.5% of them changed team (transfers).
 - `https://barttorvik.com/getadvstats.php?year={year}&csv=1`: player season stats, 78 cols, no header, incl.
   height ("6-7"), class, position, hometown, birth date, player id. 2027 downloaded fine (5,091 players);
   2022 and 2026 returned a "Human Verification" page (bot check). Do not hammer it; prefer deriving from game logs.
