@@ -11,11 +11,12 @@ import numpy as np
 from backtest.walkforward import evaluate, walk_forward
 from features.absences import add_absences, load_table
 from features.boxscore import GROUPS, build_box_features
+from features import transfers
 from features.prior import add_prior, prior_table
 from features.ratings import build_features
 from ingest.synthetic import add_synthetic_box, make_synthetic
 from ingest.warehouse import read_games, write_games
-from models.baseline import ABSENCE_FEATURES, BASE_FEATURES, FEATURES, PRIOR_FEATURES
+from models.baseline import ABSENCE_FEATURES, BASE_FEATURES, FEATURES, PRIOR_FEATURES, ROSTER_FEATURES
 
 
 def ablate(feat, select_seasons, confirm_seasons):
@@ -31,7 +32,7 @@ def ablate(feat, select_seasons, confirm_seasons):
     print(f"select seasons {select_seasons}, confirm seasons {confirm_seasons}")
     print(f"{'step':<28}{'select MAE':>11}{'confirm MAE':>13}")
     print(f"{'baseline':<28}{best_sel:>11.3f}{best_conf:>13.3f}")
-    for name, cols in list(GROUPS.items()) + [("prior", PRIOR_FEATURES), ("absences", ABSENCE_FEATURES)]:
+    for name, cols in list(GROUPS.items()) + [("prior", PRIOR_FEATURES), ("absences", ABSENCE_FEATURES), ("roster", ROSTER_FEATURES)]:
         if not all(c in feat.columns for c in cols):
             continue
         sel, conf = mae(kept + cols)
@@ -74,6 +75,12 @@ def main():
             features = [c for c in FEATURES if c not in ABSENCE_FEATURES]
         else:
             feat = add_absences(feat, absences)
+        rosters = transfers.load_table()
+        if rosters is None or a.synthetic:
+            print("No data/rosters.csv (python -m features.transfers build ...): skipping rost_*.\n")
+            features = [c for c in features if c not in ROSTER_FEATURES]
+        else:
+            feat = transfers.add_roster(feat, rosters)
     else:
         print("No box-score columns: re-run `python -m ingest.barttorvik load ...`. Using base features.\n")
 

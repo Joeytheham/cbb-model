@@ -36,9 +36,12 @@ jobs:
       # data/absences.csv, which the app reads. Keeps the old table if the download fails.
       - run: python -m features.absences refresh
         continue-on-error: true
+      # roster prior (rost_*): this season's rosters from the logs just downloaded + data/player_priors.csv
+      - run: python -m features.transfers refresh
+        continue-on-error: true
       - run: |
           git config user.name "odds-logger"
           git config user.email "odds-logger@users.noreply.github.com"
-          git add data/live data/raw data/absences.csv
+          git add data/live data/raw data/absences.csv data/rosters.csv
           git diff --cached --quiet || git commit -m "log lines $(date -u +%F-%H%M)"
           git push
