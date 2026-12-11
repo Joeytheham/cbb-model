@@ -32,9 +32,13 @@ jobs:
       # games the same day. Free; no API credits. Keeps the old file if the download looks wrong.
       - run: python -m ingest.barttorvik refresh
         continue-on-error: true
+      # recent absences (abs_diff): re-download this season's player logs (~4 MB, free) and update
+      # data/absences.csv, which the app reads. Keeps the old table if the download fails.
+      - run: python -m features.absences refresh
+        continue-on-error: true
       - run: |
           git config user.name "odds-logger"
           git config user.email "odds-logger@users.noreply.github.com"
-          git add data/live data/raw
+          git add data/live data/raw data/absences.csv
           git diff --cached --quiet || git commit -m "log lines $(date -u +%F-%H%M)"
           git push

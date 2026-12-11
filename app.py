@@ -20,6 +20,7 @@ import streamlit as st
 
 from backtest import performance as perf
 from backtest.walkforward import BREAKEVEN, walk_forward
+from features.absences import add_absences, load_table
 from features.boxscore import box_features_from_state, build_box_features
 from features.prior import add_prior, prior_table
 from features.ratings import build_features, features_from_state
@@ -56,6 +57,9 @@ def ratings_bundle(_games: pd.DataFrame, n_games: int):
         box, st_b = build_box_features(_games, return_state=True)
         feat = feat.merge(box, on="game_id", how="left")
     feat = add_prior(feat, prior_table(feat))
+    absences = load_table()  # data/absences.csv; without it abs_diff is simply not a column (not used)
+    if absences is not None:
+        feat = add_absences(feat, absences)
     return feat, st_r, st_b
 
 
@@ -121,6 +125,8 @@ def predict_games(games: pd.DataFrame, matchups, model, cols, day=None) -> pd.Da
     if st_b is not None:
         f = f.merge(box_features_from_state(st_b, new), on="game_id", how="left")
     f = add_prior(f, prior_table(ratings_bundle(games, len(games))[0]))
+    if "abs_diff" in cols:
+        f = add_absences(f, load_table())
     f["pred_margin"] = model.predict(f[cols].astype(float))
     return f.reset_index(drop=True)
 
