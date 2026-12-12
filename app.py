@@ -591,14 +591,14 @@ def record_box(title: str, r: dict, small: bool = False) -> str:
 
 def edge_boxes(j: pd.DataFrame) -> None:
     """ATS record vs the last logged pre-game line, by how far the model differed from that line."""
-    tiers = [("5+ pts differential", 5.0, np.inf), ("3+ pts differential", 3.0, np.inf),
-             ("2+ pts differential", 2.0, np.inf), ("Under 2 pts", 0.0, 2.0)]
+    tiers = [("5+ pts differential", 5.0, np.inf), ("3-5 pts differential", 3.0, 5.0),
+             ("2-3 pts differential", 2.0, 3.0), ("Under 2 pts", 0.0, 2.0)]
     cols = st.columns([1, 1, 1, 0.8])
     for col, (title, lo, hi) in zip(cols, tiers):
         r = perf.ats(j, lo, hi) if not j.empty else dict(w=0, l=0, push=0, pct=np.nan, lo=np.nan, hi=np.nan)
-        col.markdown(record_box(title, r, small=hi < np.inf), unsafe_allow_html=True)
+        col.markdown(record_box(title, r, small=lo == 0), unsafe_allow_html=True)
     r0 = perf.ats(j) if not j.empty else None
-    note = "Against the spread vs the last pre-game line the logger saved (W-L-push, -110). Tiers overlap: 5+ is also in 3+ and 2+."
+    note = "Against the spread vs the last pre-game line the logger saved (W-L-push, -110). Each game counts in one box only (3-5 means at least 3 and under 5)."
     if r0 and r0["w"] + r0["l"]:
         note += (f" Break-even {BREAKEVEN:.1%}. On these {r0['bets']} games the model misses by {r0['model_mae']:.2f} pts "
                  f"vs the market's {r0['market_mae']:.2f}; small samples are mostly luck.")
