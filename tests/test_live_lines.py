@@ -44,3 +44,19 @@ def test_in_game_snapshots_are_ignored():
     live["point"] = live["point"] * 5
     c = consensus(pd.concat([s, live]))
     assert c.loc[0, "home_spread"] == -4.0
+
+
+def test_prefix_guess_not_in_schedule_is_left_unmapped():
+    # "Florida Int'l Golden Panthers" prefix-matches "Florida"; FIU vs Xavier is not Florida vs Xavier.
+    rows = [("2026-12-11 14:00", "e2", "2026-12-12 00:00", "Xavier Musketeers", "Florida Int'l Golden Panthers",
+             "a", "spreads", "Xavier Musketeers", -110, -23.5)]
+    df = pd.DataFrame(rows, columns=["snapshot_ts", "event_id", "commence_time", "home_team", "away_team", "book",
+                                     "market", "outcome", "price", "point"])
+    for c in ("snapshot_ts", "commence_time"):
+        df[c] = pd.to_datetime(df[c])
+    sched = pd.DataFrame({"date": [date(2026, 12, 11)], "home": ["Xavier"], "away": ["FIU"], "neutral": [False]})
+    g = todays_games(consensus(df), date(2026, 12, 11), ["Xavier", "Florida", "FIU"], {}, sched)
+    assert pd.isna(g.iloc[0].away) and not g.iloc[0].sched_found  # never scored as Xavier vs Florida
+    g = todays_games(consensus(df), date(2026, 12, 11), ["Xavier", "Florida", "FIU"],
+                     {"Florida Int'l Golden Panthers": "FIU"}, sched)
+    assert (g.iloc[0].away, g.iloc[0].sched_found) == ("FIU", True)

@@ -73,6 +73,7 @@ def todays_games(lines: pd.DataFrame, day, canon_teams, overrides: dict, sched: 
         return g
     mp = build_mapping(pd.concat([g["home_team"], g["away_team"]]).unique(), canon_teams, overrides)
     m = dict(zip(mp["odds_name"], mp["canonical"]))
+    guessed = set(mp.loc[mp["match_type"] == "prefix", "odds_name"])
     g["home"], g["away"] = g["home_team"].map(m), g["away_team"].map(m)
     g["mkt_home_spread"] = g["home_spread"]
     g["flipped"] = False
@@ -88,6 +89,14 @@ def todays_games(lines: pd.DataFrame, day, canon_teams, overrides: dict, sched: 
             g.at[i, "flipped"] = True
             neutral.append(same[(r.away, r.home)]), found.append(True)
         else:
+            # Both names mapped but no such scheduled game: a prefix guess is probably wrong ("Florida Int'l
+            # Golden Panthers" -> "Florida"). Unmap the guessed names so the app warns instead of scoring
+            # the wrong matchup; data/team_overrides.csv fixes it for good.
+            if pd.notna(r.home) and pd.notna(r.away):
+                if r.home_team in guessed:
+                    g.at[i, "home"] = None
+                if r.away_team in guessed:
+                    g.at[i, "away"] = None
             neutral.append(False), found.append(False)
     g["neutral"], g["sched_found"] = neutral, found
     g = g.rename(columns={"home_team": "odds_home", "away_team": "odds_away"})
