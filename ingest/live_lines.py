@@ -1,6 +1,6 @@
 """Today's lines for the app's "Analyze today's matchups" view.
 
-Lines come from The Odds API (current odds, spreads only = 1 credit per call) when ODDS_API_KEY
+Lines come from The Odds API (current odds, 1 credit per market per call) when ODDS_API_KEY
 is set, otherwise from the newest CSV the free GitHub logger wrote to data/live/.
 Home/away and neutral site come from Barttorvik's schedule (the unplayed rows of super_sked),
 because the odds feed does not say whether a game is on a neutral court.
@@ -16,10 +16,10 @@ from ingest.odds import OddsClient, flatten, read_live_csvs
 ET = "America/New_York"
 
 
-def fetch_current(api_key: str):
-    """One live call (1 credit). Returns (snapshot rows, credits remaining or None)."""
+def fetch_current(api_key: str, markets: str = "spreads"):
+    """One live call (1 credit per market). Returns (snapshot rows, credits remaining or None)."""
     client = OddsClient(api_key=api_key)
-    payload, _ = client.current("spreads")
+    payload, _ = client.current(markets)
     now = pd.Timestamp.now(tz="UTC").tz_localize(None).floor("min")
     return flatten(payload, now), client.remaining
 
@@ -125,4 +125,52 @@ def open_lines(snaps: pd.DataFrame, games: pd.DataFrame) -> pd.Series:
     for _, g in games.iterrows():
         h = line_history(snaps, g)
         first.append(h["home_line"].iloc[0] if len(h) else float("nan"))
+    return pd.Series(first, index=games.index)
+
+
+# ------------------------------------------------------------------ totals (over/under), same shapes
+def totals_consensus(snaps: pd.DataFrame) -> pd.DataFrame:
+    """Latest PRE-GAME snapshot per event; median total (the Over's point) across books.
+    Same columns as consensus(), with home_spread = NaN and the line in `total`, so todays_games() works."""
+    snaps = pregame(snaps)
+    s = snaps[(snaps["market"] == "totals") & (snaps["outcome"].str.lower() == "over")].dropna(subset=["point"])
+    if s.empty:
+        return pd.DataFrame(columns=["event_id", "commence_time", "home_team", "away_team", "home_spread",
+                                     "total", "n_books", "snapshot_ts"])
+    s = s[s["snapshot_ts"] == s.groupby("event_id")["snapshot_ts"].transform("max")]
+    out = (s.groupby(["event_id", "commence_time", "home_team", "away_team"], as_index=False)
+           .agg(total=("point", "median"), n_books=("book", "nunique"), snapshot_ts=("snapshot_ts", "max")))
+    out["home_spread"] = float("nan")
+    out["tip_et"] = pd.to_datetime(out["commence_time"]).dt.tz_localize("UTC").dt.tz_convert(ET)
+    return out
+
+
+def book_totals(snaps: pd.DataFrame, game) -> pd.DataFrame:
+    """Every book's total for one game (latest pre-game snapshot): line, over price, under price."""
+    snaps = pregame(snaps)
+    s = snaps[(snaps["event_id"] == game["event_id"]) & (snaps["market"] == "totals")]
+    s = s[s["snapshot_ts"] == s["snapshot_ts"].max()]
+    o = s[s["outcome"].str.lower() == "over"].set_index("book")
+    u = s[s["outcome"].str.lower() == "under"].set_index("book")
+    out = pd.DataFrame({"line": o["point"], "over_price": o["price"], "under_price": u["price"]}).dropna(subset=["line"])
+    return out.reset_index().sort_values("line")
+
+
+def total_history(snaps: pd.DataFrame, game) -> pd.DataFrame:
+    """Median total at every pre-game snapshot of one game, oldest first (column `line`)."""
+    snaps = pregame(snaps)
+    s = snaps[(snaps["event_id"] == game["event_id"]) & (snaps["market"] == "totals")
+              & (snaps["outcome"].str.lower() == "over")].dropna(subset=["point"])
+    h = (s.groupby("snapshot_ts").agg(line=("point", "median"), n_books=("book", "nunique"))
+         .reset_index().sort_values("snapshot_ts"))
+    h["time_et"] = pd.to_datetime(h["snapshot_ts"]).dt.tz_localize("UTC").dt.tz_convert(ET)
+    return h
+
+
+def open_totals(snaps: pd.DataFrame, games: pd.DataFrame) -> pd.Series:
+    """First logged median total per game, aligned to games' index."""
+    first = []
+    for _, g in games.iterrows():
+        h = total_history(snaps, g)
+        first.append(h["line"].iloc[0] if len(h) else float("nan"))
     return pd.Series(first, index=games.index)

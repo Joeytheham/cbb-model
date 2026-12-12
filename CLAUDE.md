@@ -11,7 +11,9 @@ walk-forward against closing spreads. See README.md for commands.
 - `features/ratings.py`, `models/baseline.py`, `backtest/walkforward.py`: features, model, evaluation.
 - `app.py`: Streamlit explorer (`streamlit run app.py`; deployed on Streamlit Community Cloud from main;
   the logger commits to main, so the app sees new snapshots): today's matchups (click matchup = why panel via models.baseline.explain,
-  click books = per-book lines), matchup, team ratings, backtest tabs. Spreads always shown signed (-9.5, +8.5).
+  click books = per-book lines), matchup, team ratings, backtest tabs. Tabs: "Spreads" (today's matchups) and
+  "Totals" (same table/clicks for over/unders: market total, model total via models/totals.py explain_total,
+  books, movement; own "Fetch live totals" button = 1 credit, totals only). Spreads always shown signed (-9.5, +8.5).
   Why panel starts with a plain-language "Analyst breakdown" (models/narrative.py, one sentence per factor >= 0.3 pts).
 - `ingest/live_lines.py`: today's lines (live Odds API call if ODDS_API_KEY in env/Streamlit secrets, else newest
   data/live CSVs + in-memory live fetches), PRE-GAME snapshots only (feed carries in-game lines), consensus home
@@ -68,6 +70,8 @@ Height: getadvstats 2026 retried 2026-12-11 -> "Human Verification" page again (
    Logger now pulls spreads,totals (2 credits/run, ~372/month of 500 free); app live fetch still spreads-only.
    compute_closing already builds closing_total. NEXT: totals prior (last season's tempo/total, early games),
    then totals picks + CLV in performance.py once a few weeks of logged totals exist.
+   APP 2026-12-11: Totals tab (see Layout). Fixed predict_games date unit (a date after the last result
+   crashed the absences/transfers merges in both tabs). 42 tests pass.
 
 ## Box scores (used since 2026-12-11, step 2b)
 super_sked col 50 is a Python-literal list: [date, minutes, team1, team2, then team1 FGM, FGA, 3PM, 3PA,

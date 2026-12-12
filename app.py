@@ -25,10 +25,12 @@ from features import transfers
 from features.boxscore import box_features_from_state, build_box_features
 from features.prior import add_prior, prior_table
 from features.ratings import build_features, features_from_state
-from ingest.live_lines import book_lines, consensus, line_history, open_lines, fetch_current, logged_snapshots, schedule, todays_games
+from ingest.live_lines import (book_lines, book_totals, consensus, line_history, open_lines, open_totals, fetch_current,
+                               logged_snapshots, schedule, todays_games, total_history, totals_consensus)
 from ingest.warehouse import read_games
 from models.baseline import FEATURES, explain, make_model
 from models.narrative import analyst_notes
+from models.totals import TOTAL_FEATURES, explain_total, make_totals_model, total_notes
 
 DB = "data/warehouse.duckdb"
 st.set_page_config(page_title="CBB model", layout="wide")
@@ -80,6 +82,13 @@ def full_model(feat: pd.DataFrame):
     return make_model().fit(train[cols], train["margin"]), cols
 
 
+@st.cache_resource(show_spinner="Training the totals model on all finished games...")
+def full_totals_model(feat: pd.DataFrame):
+    cols = [c for c in TOTAL_FEATURES if c in feat.columns]
+    train = feat[(feat[["n_h", "n_a"]].min(axis=1) >= 3) & feat["total"].notna()]
+    return make_totals_model().fit(train[cols], train["total"]), cols
+
+
 @st.cache_resource(show_spinner=False)
 def season_model(feat: pd.DataFrame):
     """Model trained only on seasons before the current one: the same model walk_forward uses for this
@@ -122,7 +131,7 @@ def predict_games(games: pd.DataFrame, matchups, model, cols, day=None) -> pd.Da
     last = games.sort_values("date").iloc[-1]
     when = pd.to_datetime(last["date"]) + pd.Timedelta(days=1)
     if day is not None:
-        when = max(when, pd.Timestamp(day))
+        when = max(when, pd.Timestamp(day).as_unit(when.unit))  # same unit, or later merges fail
     new = pd.DataFrame([dict(game_id=f"whatif-{i}", season=last["season"], date=when, home=h, away=a,
                              neutral=bool(nt)) for i, (h, a, nt) in enumerate(matchups)])
     _, st_r, st_b = ratings_bundle(games, len(games))
@@ -146,7 +155,10 @@ def predict_matchup(games, home, away, neutral, model, cols) -> pd.Series:
 def predict_cached(matchups: tuple, day):
     """Cached so moving a slider or switching tabs does not replay 30,000 games again."""
     model, cols = full_model(feat)
-    return predict_games(games, list(matchups), model, cols, day)
+    p = predict_games(games, list(matchups), model, cols, day)
+    tmodel, tcols = full_totals_model(feat)
+    p["pred_total"] = tmodel.predict(p[tcols].astype(float))
+    return p
 
 
 def odds_key():
@@ -168,9 +180,9 @@ def _fetched_store() -> list:
 
 
 @st.cache_data(ttl=900, show_spinner="Fetching live lines (1 Odds API credit)...")
-def live_snapshot(_key: str, nonce: int):
-    """Cached 15 min for everyone, so reloading the page does not spend credits."""
-    return fetch_current(_key)
+def live_snapshot(_key: str, nonce: int, markets: str = "spreads"):
+    """Cached 15 min for everyone, so reloading the page does not spend credits. 1 credit per market."""
+    return fetch_current(_key, markets)
 
 
 def fmt_line(x) -> str:
@@ -267,6 +279,73 @@ def show_reason(g, r):
         st.markdown("- " + n)
 
 
+def show_total_books(snaps, g):
+    st.markdown(f"#### Totals by book: {g['away']} {'vs' if g['neutral'] else 'at'} {g['home']}")
+    b = book_totals(snaps, g)
+    if b.empty:
+        st.info("No per-book totals in this snapshot.")
+        return
+    st.dataframe(pd.DataFrame({"book": b["book"], "total": b["line"].map(lambda x: f"{x:.1f}"),
+                               "over": b["over_price"].map(fmt_price), "under": b["under_price"].map(fmt_price)}),
+                 width="stretch", hide_index=True)
+    lo, hi = b["line"].min(), b["line"].max()
+    st.caption(f"Median {g['mkt_total']:.1f}. Best number for the Over: {lo:.1f} "
+               f"({', '.join(b.loc[b['line'] == lo, 'book'])}); for the Under: {hi:.1f} "
+               f"({', '.join(b.loc[b['line'] == hi, 'book'])}).")
+
+
+def show_total_movement(snaps, g, r):
+    h = total_history(snaps, g)
+    st.markdown(f"#### Total movement: {g['away']} {'vs' if g['neutral'] else 'at'} {g['home']}")
+    if len(h) < 2:
+        st.info("Only one snapshot so far. The logger adds one ~6 times a day; each live fetch adds one too.")
+    chart = h.set_index(h["time_et"].dt.tz_localize(None))[["line"]].rename(columns={"line": "market (median)"})
+    chart["model"] = r["pred_total"]
+    st.line_chart(chart)
+    st.dataframe(pd.DataFrame({"time (ET)": h["time_et"].dt.strftime("%m-%d %H:%M"),
+                               "total": h["line"].map(lambda x: f"{x:.1f}"), "books": h["n_books"]}),
+                 width="stretch", hide_index=True)
+    mv = h["line"].iloc[-1] - h["line"].iloc[0]
+    if abs(mv) >= 0.05:
+        st.caption(f"Moved {abs(mv):.1f} points {'up (toward the Over)' if mv > 0 else 'down (toward the Under)'} "
+                   "since the first snapshot. Movement toward the model's side is a good sign for the model; "
+                   "movement away often means news it can't see.")
+
+
+def show_total_reason(g, r):
+    model, cols = full_totals_model(feat)
+    parts, const = explain_total(model, cols, r)
+    home, away = g["home"], g["away"]
+    pt, mkt = r["pred_total"], g["mkt_total"]
+    gap = pt - mkt
+    st.markdown(f"#### Why the model says {pt:.1f} (market {mkt:.1f})")
+    oh, oa = (g["odds_away"], g["odds_home"]) if g["flipped"] else (g["odds_home"], g["odds_away"])
+    st.markdown(f"Check the news: [{away}]({news_url(oa)}) · [{home}]({news_url(oh)})")
+    st.write(f"The model is **{abs(gap):.1f} points {'higher' if gap > 0 else 'lower'}** than the market "
+             f"(leans **{'Over' if gap > 0 else 'Under'}**).")
+    notes = total_notes(parts, r)
+    if notes:
+        st.markdown("**Analyst breakdown** (biggest factors first, vs an average game)")
+        for n in notes:
+            st.markdown("- " + n)
+    rows = [("Baseline (average total in training data)", const)] + list(parts.items())
+    st.dataframe(pd.DataFrame({"factor": [k for k, _ in rows],
+                               "points": [f"{v:.1f}" if k.startswith("Baseline") else f"{v:+.1f}" for k, v in rows]}),
+                 width="stretch", hide_index=True)
+    st.caption(f"These add up to {pt:.1f}. The ratings alone (predicted points for each team, before the "
+               f"model's weighting) say {r['raw_total']:.1f}. Scoring ratings and box-score efficiency overlap, "
+               "so their split between rows matters less than their sum.")
+    extra = [f"Ratings: {home} offense {r['off_h']:+.1f}, defense {r['def_h']:+.1f}; {away} offense "
+             f"{r['off_a']:+.1f}, defense {r['def_a']:+.1f} (points vs average; defense + means allows more)."]
+    n_min = int(min(r["n_h"], r["n_a"]))
+    if n_min < 8:
+        extra.append(f"Only {n_min} games played by one team this season, so its ratings are still shaky.")
+    extra.append("The model does not know about new injuries, lineup changes, travel, altitude, referees or "
+                 "motivation. The market does, so a big gap is often explained by news the model can't see.")
+    for n in extra:
+        st.markdown("- " + n)
+
+
 try:
     games = load_games(DB, max((f.stat().st_mtime for f in Path("data/raw").glob("super_sked_*.csv")), default=0.0))
 except Exception as e:
@@ -299,15 +378,15 @@ st.title("College basketball margin model")
 st.caption(f"{len(games):,} games, {games['date'].min():%Y-%m-%d} to {games['date'].max():%Y-%m-%d}. "
            "Margins are HOME minus AWAY points.")
 
-tab_today, tab_perf, tab_match, tab_team, tab_bt = st.tabs(
-    ["Analyze today's matchups", "Performance history", "Matchup", "Team ratings", "Backtest"])
+tab_today, tab_totals, tab_perf, tab_match, tab_team, tab_bt = st.tabs(
+    ["Spreads", "Totals", "Performance history", "Matchup", "Team ratings", "Backtest"])
 
 latest_season = games["season"].max()
 teams = sorted(set(games.loc[games["season"] == latest_season, "home"])
                | set(games.loc[games["season"] == latest_season, "away"]))
 
 with tab_today:
-    st.subheader("Analyze today's matchups")
+    st.subheader("Spreads: today's matchups")
     today_et = datetime.now(ZoneInfo("America/New_York")).date()
     day = st.date_input("Date (Eastern)", today_et)
     key = odds_key()
@@ -319,14 +398,14 @@ with tab_today:
             hist = fetched_history()
             if not any(f[0]["snapshot_ts"].iloc[0] == fetched[0]["snapshot_ts"].iloc[0] for f in hist if len(f[0])):
                 hist.append(fetched)
-        c2.caption("Each fetch uses 1 Odds API credit (free plan: 500/month; the GitHub logger uses ~186). "
+        c2.caption("Each fetch uses 1 Odds API credit (free plan: 500/month; the GitHub logger uses ~372). "
                    "Results are reused for 15 minutes.")
     else:
         c2.caption("No ODDS_API_KEY set, so this shows the newest lines the GitHub logger saved in data/live/. "
                    "Add the key in the app's Secrets to fetch live lines.")
     # logged snapshots + every live fetch since the app started = the day's line history
     snaps = pd.concat([logged_snapshots()] + [f[0] for f in fetched_history()], ignore_index=True)
-    snaps = snaps.drop_duplicates(["snapshot_ts", "event_id", "book", "outcome"])
+    snaps = snaps.drop_duplicates(["snapshot_ts", "event_id", "book", "market", "outcome"])
     if "live" in st.session_state:
         left = st.session_state["live"][1]
         src = f"live fetch, credits left: {left:.0f}" if left is not None else "live fetch"
@@ -396,6 +475,101 @@ with tab_today:
                     show_movement(snaps, g, p[p["home"].eq(g["home"]) & p["away"].eq(g["away"])].iloc[0])
                 elif col in ("matchup", "model leans", "model spread (home)", "difference", "market spread (home)"):
                     show_reason(g, p[p["home"].eq(g["home"]) & p["away"].eq(g["away"])].iloc[0])
+        if not bad.empty:
+            st.warning("Could not match these odds-feed team names; add them to data/team_overrides.csv: "
+                       + ", ".join(sorted(set(bad.loc[bad["home"].isna(), "odds_home"]) | set(bad.loc[bad["away"].isna(), "odds_away"]))))
+
+with tab_totals:
+    st.subheader("Totals: today's over/unders")
+    today_et = datetime.now(ZoneInfo("America/New_York")).date()
+    tday = st.date_input("Date (Eastern)", today_et, key="totals_day")
+    key = odds_key()
+    c1, c2 = st.columns([1, 3])
+    if key:
+        if c1.button("Fetch live totals"):
+            fetched = live_snapshot(key, int(datetime.now().timestamp() // 900), "totals")
+            st.session_state["live_totals"] = fetched
+            hist = fetched_history()
+            if not any(f[0]["snapshot_ts"].iloc[0] == fetched[0]["snapshot_ts"].iloc[0]
+                       and set(f[0]["market"]) == set(fetched[0]["market"]) for f in hist if len(f[0])):
+                hist.append(fetched)
+        c2.caption("Each fetch uses 1 Odds API credit (totals only; free plan: 500/month; the GitHub logger "
+                   "uses ~372). Results are reused for 15 minutes.")
+    else:
+        c2.caption("No ODDS_API_KEY set, so this shows the newest totals the GitHub logger saved in data/live/.")
+    tsnaps = pd.concat([logged_snapshots()] + [f[0] for f in fetched_history()], ignore_index=True)
+    tsnaps = tsnaps.drop_duplicates(["snapshot_ts", "event_id", "book", "market", "outcome"])
+    if "live_totals" in st.session_state:
+        left = st.session_state["live_totals"][1]
+        tsrc = f"live fetch, credits left: {left:.0f}" if left is not None else "live fetch"
+    else:
+        tsrc = "logged lines in data/live/"
+    tlines = totals_consensus(tsnaps)
+    ov = pd.read_csv("data/team_overrides.csv") if Path("data/team_overrides.csv").exists() else None
+    overrides = dict(zip(ov["odds_name"], ov["canonical"])) if ov is not None else {}
+    all_teams = sorted(set(games["home"]) | set(games["away"]))
+    ttg = todays_games(tlines, tday, all_teams, overrides, schedule()) if not tlines.empty else pd.DataFrame()
+    if ttg.empty:
+        st.info(f"No totals for {tday} in the {tsrc}. The logger starts saving totals once this change is on "
+                "main; until then use Fetch live totals, or another date.")
+    else:
+        st.caption(f"Lines: {tsrc}, snapshot {ttg['snapshot_ts'].max():%Y-%m-%d %H:%M} UTC. "
+                   "Market total = median across books (home + away points).")
+        ok = ttg.dropna(subset=["home", "away"])
+        bad = ttg[ttg["home"].isna() | ttg["away"].isna()]
+        if not ok.empty:
+            p = predict_cached(tuple(zip(ok["home"], ok["away"], ok["neutral"].astype(bool))), tday)
+            ok = ok.reset_index(drop=True)
+            ok["mkt_total"] = ok["total"]
+            ok["model_total"] = p["pred_total"].values
+            ok["n_h"], ok["n_a"] = p["n_h"].values, p["n_a"].values
+            ok["difference"] = ok["model_total"] - ok["mkt_total"]
+            ok["model_side"] = np.where(ok["difference"] > 0, "Over", "Under")
+            ok["open_line"] = open_totals(tsnaps, ok).values
+            ok["move"] = ok["mkt_total"] - ok["open_line"]
+            min_diff = st.slider("Only show games where |difference| is at least", 0.0, 15.0, 0.0, 0.5,
+                                 key="totals_min_diff")
+            view = ok[ok["difference"].abs() >= min_diff].sort_values("difference", key=abs, ascending=False)
+            view = view.reset_index(drop=True)
+            out = pd.DataFrame({
+                "tip (ET)": view["tip_et"].dt.strftime("%H:%M") + np.where(
+                    view["tip_et"] <= pd.Timestamp.now(tz="America/New_York"), " (started)", ""),
+                "matchup": np.where(view["neutral"], view["away"] + " vs " + view["home"],
+                                    view["away"] + " at " + view["home"]),
+                "site": np.where(view["neutral"], "neutral", "home: " + view["home"]),
+                "market total": view["mkt_total"].map(lambda x: f"{x:.1f}"),
+                "model total": view["model_total"].map(lambda x: f"{x:.1f}"),
+                "difference": view["difference"].map(lambda d: f"{d:+.1f}"),
+                "model leans": view["model_side"],
+                "open": view["open_line"].map(lambda x: "" if pd.isna(x) else f"{x:.1f}"),
+                "move": view["move"].map(lambda x: "" if pd.isna(x) else ("0.0" if abs(x) < 0.05 else f"{x:+.1f}")),
+                "books": view["n_books"].astype(int).astype(str) + " books",
+                "away news": [news_url(n) for n in np.where(view["flipped"], view["odds_home"], view["odds_away"])],
+                "home news": [news_url(n) for n in np.where(view["flipped"], view["odds_away"], view["odds_home"])],
+                "games played (home/away)": view["n_h"].astype(int).astype(str) + " / " + view["n_a"].astype(int).astype(str),
+            })
+            out.loc[~view["sched_found"].values, "site"] = "home: " + view["home"] + " (not in schedule; assumed home)"
+            st.caption("Click a **matchup** to see why the model differs from the market, a **books** cell to "
+                       "see every sportsbook's total, **news** for the last 3 days of news on that team, or "
+                       "**open/move** for the total's movement today.")
+            ev = st.dataframe(out, width="stretch", hide_index=True, on_select="rerun",
+                              selection_mode="single-cell", key="totals_table",
+                              column_config={"away news": st.column_config.LinkColumn("away news", display_text="news"),
+                                             "home news": st.column_config.LinkColumn("home news", display_text="news")})
+            st.caption("difference = model total - market total. Positive: model leans Over; negative: Under. "
+                       "Walk-forward MAE vs actual totals is 13.2 points (`python run_totals.py`), but the model "
+                       "has NOT been tested against totals lines yet, so these differences are not proven edges.")
+            cells = ev.selection.cells if ev is not None else []
+            if cells:
+                row_i, col = cells[0]
+                g = view.iloc[row_i]
+                r = p[p["home"].eq(g["home"]) & p["away"].eq(g["away"])].iloc[0]
+                if col == "books":
+                    show_total_books(tsnaps, g)
+                elif col in ("open", "move"):
+                    show_total_movement(tsnaps, g, r)
+                elif col in ("matchup", "model leans", "model total", "difference", "market total"):
+                    show_total_reason(g, r)
         if not bad.empty:
             st.warning("Could not match these odds-feed team names; add them to data/team_overrides.csv: "
                        + ", ".join(sorted(set(bad.loc[bad["home"].isna(), "odds_home"]) | set(bad.loc[bad["away"].isna(), "odds_away"]))))
