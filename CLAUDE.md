@@ -54,6 +54,10 @@ season: old team's final rating, Game Score/40 vs teammates (shrunk), newcomer s
 games) +0.016. Mostly first-10-game gains. Test MAE 9.00 -> 8.96 (37 tests pass). player logs 2021 also cached.
 Experience TESTED 2026-12-11, NOT USED: minutes-weighted roster class (logs col 50, Fr=1..Sr=4; one class per
 player-season, clean), plain and early-fading: every variant |dMAE| < 0.001, CIs include 0 (rost_new/prior cover it).
+Last-season weight by games played CHECKED 2026-12-12 (walk-forward 2024-27): dropping prior_diff_early costs
++0.20 MAE in games 0-4, +0.03 in 5-9, ~0 after 10; dropping all last-year team info (carry=0 + no prior) costs
++0.97 / +0.08 / +0.03 / ~0.01. Kept as is. IDEA FOR LATER (user, before next November): use last year only when
+BOTH teams return >= 40% of last season's minutes; test vs current with player logs (barttorvik.com was blocked).
 Height: getadvstats 2026 retried 2026-12-11 -> "Human Verification" page again (2107 bytes). No historical height source; dropped.
 3. LATER. Odds (needs ODDS_API_KEY + paid plan for history; host api.the-odds-api.com): `estimate`, then a tiny `pull` (`--max-credits 300`), then a season; `attach`; review team names.
 4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.
