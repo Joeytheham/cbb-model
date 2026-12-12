@@ -433,8 +433,19 @@ with tab_today:
             ok["model_side"] = np.where(ok["difference"] < 0, ok["home"], ok["away"])
             ok["open_line"] = open_lines(snaps, ok).values
             ok["move"] = ok["mkt_home_spread"] - ok["open_line"]
-            min_diff = st.slider("Only show games where |difference| is at least", 0.0, 10.0, 0.0, 0.5)
-            view = ok[ok["difference"].abs() >= min_diff].sort_values("difference", key=abs, ascending=False)
+            # points the line moved toward the model's side since the first logged line (home spread falling
+            # = market moving toward home). >= 0.5 counts as a real move.
+            ok["toward"] = np.where(ok["difference"] < 0, -ok["move"], ok["move"])
+            n_tow = int((ok["toward"] >= 0.5).sum())
+            st.markdown(f"**🟢 {n_tow} game(s) with the line moving toward the model** (green rows) · "
+                        f"🔴 {int((ok['toward'] <= -0.5).sum())} moving against")
+            f1, f2 = st.columns([1, 2])
+            only_tow = f1.toggle("Only lines moving toward the model", value=False)
+            min_diff = f2.slider("Only show games where |difference| is at least", 0.0, 10.0, 0.0, 0.5)
+            view = ok[ok["difference"].abs() >= min_diff]
+            if only_tow:
+                view = view[view["toward"] >= 0.5]
+            view = view.sort_values("difference", key=abs, ascending=False)
             view = view.reset_index(drop=True)
             out = pd.DataFrame({
                 "tip (ET)": view["tip_et"].dt.strftime("%H:%M") + np.where(
@@ -446,6 +457,8 @@ with tab_today:
                 "model spread (home)": view["model_spread"].map(fmt_line),
                 "difference": view["difference"].map(lambda d: f"{d:+.1f}"),
                 "model leans": view["model_side"],
+                "line vs model": [("" if pd.isna(t) else "🟢 toward +%.1f" % t if t >= 0.5 else
+                                   "🔴 against %.1f" % t if t <= -0.5 else "⚪ flat") for t in view["toward"]],
                 "open": view["open_line"].map(lambda x: "" if pd.isna(x) else fmt_line(x)),
                 "move": view["move"].map(lambda x: "" if pd.isna(x) else ("0.0" if abs(x) < 0.05 else f"{x:+.1f}")),
                 "books": view["n_books"].astype(int).astype(str) + " books",
@@ -456,7 +469,15 @@ with tab_today:
             out.loc[~view["sched_found"].values, "site"] = "home: " + view["home"] + " (not in schedule; assumed home)"
             st.caption("Click a **matchup** to see why the model differs from the market, a **books** cell to "
                        "see every sportsbook's line, **news** for the last 3 days of news on that team, or **open/move** for the line's movement today.")
-            ev = st.dataframe(out, width="stretch", hide_index=True, on_select="rerun",
+            tow = view["toward"].to_numpy()
+
+            def _tint(row):
+                t = tow[row.name]
+                c = ("background-color: rgba(30,123,52,0.16)" if t >= 0.5 else
+                     "background-color: rgba(179,38,30,0.08)" if t <= -0.5 else "")
+                return [c] * len(row)
+
+            ev = st.dataframe(out.style.apply(_tint, axis=1), width="stretch", hide_index=True, on_select="rerun",
                               selection_mode="single-cell", key="today_table",
                               column_config={"away news": st.column_config.LinkColumn("away news", display_text="news"),
                                              "home news": st.column_config.LinkColumn("home news", display_text="news")})
@@ -471,7 +492,7 @@ with tab_today:
                 g = view.iloc[row_i]
                 if col == "books":
                     show_books(snaps, g)
-                elif col in ("open", "move"):
+                elif col in ("open", "move", "line vs model"):
                     show_movement(snaps, g, p[p["home"].eq(g["home"]) & p["away"].eq(g["away"])].iloc[0])
                 elif col in ("matchup", "model leans", "model spread (home)", "difference", "market spread (home)"):
                     show_reason(g, p[p["home"].eq(g["home"]) & p["away"].eq(g["away"])].iloc[0])
@@ -541,6 +562,8 @@ with tab_totals:
                 "model total": view["model_total"].map(lambda x: f"{x:.1f}"),
                 "difference": view["difference"].map(lambda d: f"{d:+.1f}"),
                 "model leans": view["model_side"],
+                "line vs model": [("" if pd.isna(t) else "🟢 toward +%.1f" % t if t >= 0.5 else
+                                   "🔴 against %.1f" % t if t <= -0.5 else "⚪ flat") for t in view["toward"]],
                 "open": view["open_line"].map(lambda x: "" if pd.isna(x) else f"{x:.1f}"),
                 "move": view["move"].map(lambda x: "" if pd.isna(x) else ("0.0" if abs(x) < 0.05 else f"{x:+.1f}")),
                 "books": view["n_books"].astype(int).astype(str) + " books",
@@ -552,7 +575,15 @@ with tab_totals:
             st.caption("Click a **matchup** to see why the model differs from the market, a **books** cell to "
                        "see every sportsbook's total, **news** for the last 3 days of news on that team, or "
                        "**open/move** for the total's movement today.")
-            ev = st.dataframe(out, width="stretch", hide_index=True, on_select="rerun",
+            tow = view["toward"].to_numpy()
+
+            def _tint(row):
+                t = tow[row.name]
+                c = ("background-color: rgba(30,123,52,0.16)" if t >= 0.5 else
+                     "background-color: rgba(179,38,30,0.08)" if t <= -0.5 else "")
+                return [c] * len(row)
+
+            ev = st.dataframe(out.style.apply(_tint, axis=1), width="stretch", hide_index=True, on_select="rerun",
                               selection_mode="single-cell", key="totals_table",
                               column_config={"away news": st.column_config.LinkColumn("away news", display_text="news"),
                                              "home news": st.column_config.LinkColumn("home news", display_text="news")})
@@ -566,7 +597,7 @@ with tab_totals:
                 r = p[p["home"].eq(g["home"]) & p["away"].eq(g["away"])].iloc[0]
                 if col == "books":
                     show_total_books(tsnaps, g)
-                elif col in ("open", "move"):
+                elif col in ("open", "move", "line vs model"):
                     show_total_movement(tsnaps, g, r)
                 elif col in ("matchup", "model leans", "model total", "difference", "market total"):
                     show_total_reason(g, r)
