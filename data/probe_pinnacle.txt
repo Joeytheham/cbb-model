@@ -1,1 +1,0 @@
-2026-12-12 18:01:00 logged 91 events, 1514 rows -> /tmp/probe/2026-12-12.csv; this call cost 1 credit(s); credits remaining: 485; books: betmgm,betonlineag,betrivers,bovada,draftkings,fanduel,lowvig,mybookieag,pinnacle

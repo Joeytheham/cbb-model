@@ -25,7 +25,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas duckdb
-      - run: python -m ingest.odds live --markets spreads,totals --csv-dir data/live
+      # named books instead of regions=us: 9 books (<= 10) bill like one region, verified 2026-12-12 (1 credit
+      # per market, Pinnacle included). Pinnacle = sharp reference line for sharp-move tracking.
+      - run: >
+          python -m ingest.odds live --markets spreads,totals --csv-dir data/live
+          --bookmakers draftkings,fanduel,betmgm,betrivers,bovada,betonlineag,lowvig,mybookieag,pinnacle
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       # every run: refresh this season's results so the app's Performance history scores finished

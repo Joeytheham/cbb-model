@@ -63,7 +63,8 @@ Height: getadvstats 2026 retried 2026-12-11 -> "Human Verification" page again (
 4. Real backtest: `python run_baseline.py --db data/warehouse.duckdb`. Judge by market MAE, CI, ROI.
 5. Live paper trading. LOGGER BUILT 2026-12-11: `.github/workflows/log-lines.yml` runs
    `python -m ingest.odds live` (spreads, 1 free-tier credit) 6x/day into data/live/YYYY-MM-DD.csv;
-   `attach` reads those CSVs. Needs the repo on GitHub with secret ODDS_API_KEY. Then: daily model
+   `attach` reads those CSVs. 2026-12-12: logger asks for 9 named books incl. PINNACLE (`--bookmakers`),
+   verified same cost (1 credit/market). NEXT: sharp-move flag (Pinnacle/LowVig move before rec books). Needs the repo on GitHub with secret ODDS_API_KEY. Then: daily model
    picks into the `bets` ledger (paper=True) and closing line value tracking.
 
 6. Totals (full-game over/unders). MODEL BUILT 2026-12-11: `python run_totals.py [--ablate]`, models/totals.py.
