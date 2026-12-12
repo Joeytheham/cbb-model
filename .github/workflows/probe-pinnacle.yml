@@ -1,0 +1,32 @@
+# One-off check: does asking for the US books + Pinnacle by name cost the same 1 credit per market
+# as regions=us? Spreads only = expected cost 1 credit. Runs once when this file is pushed (or by hand),
+# writes the one-line result to data/probe_pinnacle.txt. Delete this workflow after the check.
+name: probe-pinnacle
+on:
+  push:
+    paths: [".github/workflows/probe-pinnacle.yml"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: log-lines
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas duckdb
+      - run: >
+          python -m ingest.odds live --markets spreads --csv-dir /tmp/probe
+          --bookmakers draftkings,fanduel,betmgm,betrivers,bovada,betonlineag,lowvig,mybookieag,pinnacle
+          | tee data/probe_pinnacle.txt
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - run: |
+          git config user.name "odds-logger"
+          git config user.email "odds-logger@users.noreply.github.com"
+          git add data/probe_pinnacle.txt
+          git commit -m "probe pinnacle result" && git pull --rebase && git push

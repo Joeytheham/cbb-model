@@ -54,16 +54,19 @@ def _utc(x) -> pd.Timestamp:
 
 # ----------------------------------------------------------------- API client
 class OddsClient:
-    def __init__(self, api_key=None, regions="us"):
+    def __init__(self, api_key=None, regions="us", bookmakers=None):
+        """bookmakers: comma-separated book keys sent INSTEAD of regions (the API bills every group of
+        up to 10 books like one region, so 'us books + pinnacle' should cost the same as regions=us)."""
         self.api_key = api_key or os.environ.get("ODDS_API_KEY")
         if not self.api_key:
             raise RuntimeError("Set the ODDS_API_KEY environment variable.")
         self.regions = regions
+        self.bookmakers = bookmakers
         self.remaining = None
 
     def _get(self, path, params):
-        q = dict(params, apiKey=self.api_key, regions=self.regions,
-                 oddsFormat="american", dateFormat="iso")
+        where = dict(bookmakers=self.bookmakers) if self.bookmakers else dict(regions=self.regions)
+        q = dict(params, apiKey=self.api_key, oddsFormat="american", dateFormat="iso", **where)
         url = f"{BASE}{path}?{urllib.parse.urlencode(q)}"
         try:
             with urllib.request.urlopen(url, timeout=60) as r:
@@ -220,8 +223,10 @@ def log_current_csv(client, csv_dir, markets="spreads") -> int:
     os.makedirs(csv_dir, exist_ok=True)
     path = os.path.join(csv_dir, f"{now.date()}.csv")
     df.to_csv(path, mode="a", header=not os.path.exists(path), index=False)
-    left = headers.get("x-requests-remaining", "?")
-    print(f"{now} logged {len(payload)} events, {len(df)} rows -> {path}; credits remaining: {left}")
+    left, last = headers.get("x-requests-remaining", "?"), headers.get("x-requests-last", "?")
+    books = ",".join(sorted(df["book"].unique())) if len(df) else "-"
+    print(f"{now} logged {len(payload)} events, {len(df)} rows -> {path}; this call cost {last} credit(s); "
+          f"credits remaining: {left}; books: {books}")
     return len(payload)
 
 
@@ -339,6 +344,8 @@ def main():
             p.add_argument("--max-snaps", type=int, default=8)
         if name == "live":
             p.add_argument("--markets", default="spreads")  # 1 credit per call on the free tier
+            p.add_argument("--bookmakers", default=None,
+                           help="book keys instead of --regions us (<= 10 books bill like one region)")
         if name in ("live", "attach"):
             p.add_argument("--csv-dir", default="data/live",
                            help="live: write CSVs here instead of the DB; attach: also read them")
@@ -361,9 +368,9 @@ def main():
     elif a.cmd == "live":
         if a.to_db:
             con = warehouse.connect(a.db)
-            print(f"logged {log_current(con, OddsClient(), a.markets)} events")
+            print(f"logged {log_current(con, OddsClient(bookmakers=a.bookmakers), a.markets)} events")
         else:
-            log_current_csv(OddsClient(), a.csv_dir, a.markets)
+            log_current_csv(OddsClient(bookmakers=a.bookmakers), a.csv_dir, a.markets)
     elif a.cmd == "attach":
         con = warehouse.connect(a.db)
         snaps = con.execute("SELECT * FROM odds_snapshots").df()
