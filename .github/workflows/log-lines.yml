@@ -1,5 +1,5 @@
-# Free daily odds logging (The Odds API free tier). Spreads only = 1 credit per run.
-# 6 runs/day x ~31 days = ~186 credits/month. Season months only (Nov-Apr).
+# Free daily odds logging (The Odds API free tier). Spreads + totals = 2 credits per run.
+# 6 runs/day x ~31 days = ~372 credits/month (free tier = 500). Season months only (Nov-Apr).
 # Setup: repo Settings -> Secrets and variables -> Actions -> New secret ODDS_API_KEY.
 # GitHub may start scheduled runs a few minutes late; that only makes a line slightly staler.
 name: log-lines
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas duckdb
-      - run: python -m ingest.odds live --csv-dir data/live
+      - run: python -m ingest.odds live --markets spreads,totals --csv-dir data/live
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       # every run: refresh this season's results so the app's Performance history scores finished

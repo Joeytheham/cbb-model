@@ -23,8 +23,11 @@ def wilson(wins: int, n: int, z: float = 1.96):
 
 
 def walk_forward(feat: pd.DataFrame, min_train_seasons: int = 2, min_games: int = 5, alpha: float = 10.0,
-                 features=None):
+                 features=None, target: str = "margin", make=None):
+    """target: "margin" (pred_margin) or "total" (pred_total, home + away points, models/totals.py)."""
     features = list(features or FEATURES)
+    make = make or make_model
+    pred_col = f"pred_{target}"
     seasons = sorted(feat["season"].unique())
     parts = []
     for i in range(min_train_seasons, len(seasons)):
@@ -33,8 +36,8 @@ def walk_forward(feat: pd.DataFrame, min_train_seasons: int = 2, min_games: int 
         test = feat[(feat["season"] == test_s) & (feat[["n_h", "n_a"]].min(axis=1) >= min_games)].copy()
         if train.empty or test.empty:
             continue
-        model = make_model(alpha).fit(train[features], train["margin"])
-        test["pred_margin"] = model.predict(test[features])
+        model = make(alpha).fit(train[features], train[target])
+        test[pred_col] = model.predict(test[features])
         parts.append(test)
     if not parts:
         raise RuntimeError("Not enough seasons for walk-forward testing.")

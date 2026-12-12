@@ -95,7 +95,7 @@ def _game_row(off, dfn, n_season, last_played, mu, hca, today, r):
     row = dict(
         game_id=r.game_id, off_h=off[h], def_h=dfn[h], off_a=off[a], def_a=dfn[a],
         n_h=n_season[h], n_a=n_season[a], rest_h=rest_h, rest_a=rest_a,
-        home_flag=hf, raw_margin=pred_h - pred_a,
+        home_flag=hf, raw_margin=pred_h - pred_a, raw_total=pred_h + pred_a,
     )
     return row, pred_h, pred_a
 
@@ -105,6 +105,8 @@ def _derived(out: pd.DataFrame) -> pd.DataFrame:
     out["rest_diff"] = out["rest_h"] - out["rest_a"]
     out["conf"] = np.minimum(1.0, np.minimum(out["n_h"], out["n_a"]) / 10.0)
     out["raw_margin_conf"] = out["raw_margin"] * out["conf"]
+    out["total"] = out["home_score"] + out["away_score"]
+    out["raw_total_conf"] = out["raw_total"] * out["conf"]
     return out
 
 
