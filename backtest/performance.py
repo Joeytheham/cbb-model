@@ -74,12 +74,13 @@ def join_lines(p: pd.DataFrame, lines: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([same, flipped], ignore_index=True).drop(columns="d")
 
 
-def ats(j: pd.DataFrame, min_edge: float = 0.0) -> dict:
-    """Against the closing logged line at -110. Model bets the side its margin favors vs the line."""
+def ats(j: pd.DataFrame, min_edge: float = 0.0, max_edge: float = np.inf) -> dict:
+    """Against the closing logged line at -110. Model bets the side its margin favors vs the line.
+    Only games where the model differs from the line by min_edge <= |edge| < max_edge count."""
     j = j.dropna(subset=["close_spread", "margin"])
     mkt = -j["close_spread"]
     edge = j["pred_margin"] - mkt
-    j = j[edge.abs() >= max(min_edge, 1e-9)]
+    j = j[(edge.abs() >= max(min_edge, 1e-9)) & (edge.abs() < max_edge)]
     edge = edge.loc[j.index]
     diff = j["margin"] - (-j["close_spread"])  # >0: home covered
     win = np.where(edge > 0, diff > 0, diff < 0)

@@ -576,12 +576,46 @@ with tab_totals:
 
 TRACK_START = pd.Timestamp("2026-12-11")  # live tracking began with Denver at UTSA
 
+def record_box(title: str, r: dict, small: bool = False) -> str:
+    """One colored record box: green above .500, red below, grey at .500 or with no bets."""
+    w, l, pu = r["w"], r["l"], r["push"]
+    bg, fg = (("#e6f4ea", "#1e7b34") if w > l else ("#fdecea", "#b3261e") if w < l else ("#f1f3f4", "#5f6368"))
+    rec = f"{w}-{l}" + (f"-{pu}" if pu else "")
+    pct = "no bets yet" if np.isnan(r["pct"]) else f"{r['pct']:.1%} · 95% CI {r['lo']:.0%}-{r['hi']:.0%}"
+    size = "2.2rem" if small else "3rem"
+    return (f'<div style="background:{bg};color:{fg};border-radius:12px;padding:14px 16px;text-align:center;'
+            f'border:1px solid {fg}33"><div style="font-size:0.95rem;font-weight:600">{title}</div>'
+            f'<div style="font-size:{size};font-weight:800;line-height:1.15;margin:4px 0">{rec}</div>'
+            f'<div style="font-size:0.8rem;opacity:0.85">{pct}</div></div>')
+
+
+def edge_boxes(j: pd.DataFrame) -> None:
+    """ATS record vs the last logged pre-game line, by how far the model differed from that line."""
+    tiers = [("5+ pts differential", 5.0, np.inf), ("3+ pts differential", 3.0, np.inf),
+             ("2+ pts differential", 2.0, np.inf), ("Under 2 pts", 0.0, 2.0)]
+    cols = st.columns([1, 1, 1, 0.8])
+    for col, (title, lo, hi) in zip(cols, tiers):
+        r = perf.ats(j, lo, hi) if not j.empty else dict(w=0, l=0, push=0, pct=np.nan, lo=np.nan, hi=np.nan)
+        col.markdown(record_box(title, r, small=hi < np.inf), unsafe_allow_html=True)
+    r0 = perf.ats(j) if not j.empty else None
+    note = "Against the spread vs the last pre-game line the logger saved (W-L-push, -110). Tiers overlap: 5+ is also in 3+ and 2+."
+    if r0 and r0["w"] + r0["l"]:
+        note += (f" Break-even {BREAKEVEN:.1%}. On these {r0['bets']} games the model misses by {r0['model_mae']:.2f} pts "
+                 f"vs the market's {r0['market_mae']:.2f}; small samples are mostly luck.")
+    st.caption(note)
+
+
 with tab_perf:
     st.subheader("Performance history")
     st.caption("Live record since 2026-12-11 (first game: Denver at UTSA). Each pick uses ratings from earlier "
                "dates only and a model trained only on earlier seasons, compared with the last pre-game line "
                "the logger saved. Games count once their final scores are loaded (results refresh daily).")
     live = preds[pd.to_datetime(preds["date"]) >= TRACK_START]
+    ov2 = pd.read_csv("data/team_overrides.csv") if Path("data/team_overrides.csv").exists() else None
+    lines_all = perf.logged_lines(logged_snapshots(), sorted(set(games["home"]) | set(games["away"])),
+                                  dict(zip(ov2["odds_name"], ov2["canonical"])) if ov2 is not None else {})
+    j = perf.join_lines(live, lines_all)
+    edge_boxes(j)
     if live.empty:
         st.info("No finished games since tracking started yet. Today's games (starting with Denver at UTSA) "
                 "show up here after tomorrow morning's results refresh.")
@@ -594,10 +628,6 @@ with tab_perf:
         st.caption(f"Winner % 95% CI: {su['lo']:.1%} to {su['hi']:.1%}. Picking winners is the easy part; "
                    "the spread record below is what matters for betting.")
     st.markdown("#### Beating the closing line (CLV)")
-    ov2 = pd.read_csv("data/team_overrides.csv") if Path("data/team_overrides.csv").exists() else None
-    lines_all = perf.logged_lines(logged_snapshots(), sorted(set(games["home"]) | set(games["away"])),
-                                  dict(zip(ov2["odds_name"], ov2["canonical"])) if ov2 is not None else {})
-    j = perf.join_lines(live, lines_all)
     cg = clv_games(lines_all, j)
     c0 = perf.clv(cg)
     if c0["bets"] == 0 and cg.empty:
