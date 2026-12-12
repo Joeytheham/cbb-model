@@ -25,6 +25,13 @@ GROUPS = {
     "four_factors": ["efg_diff", "tov_diff", "orb_diff", "ftr_diff"],
     "tpar": ["tpar_diff"],
 }
+# totals-model groups (models/totals.py, run_totals.py --ablate); not used by the margin model
+TOTAL_GROUPS = {
+    "box_total": ["box_total"],
+    "tempo": ["tempo_dev"],
+    "four_factors_sum": ["efg_sum", "tov_sum", "orb_sum", "ftr_sum"],
+    "tpar_sum": ["tpar_sum"],
+}
 
 
 def _side_stats(r, x: str, y: str, tempo_poss: float) -> dict:
@@ -141,13 +148,16 @@ def _box_row(o, d, pace, n, mu, hb, r):
     row = dict(game_id=r.game_id, pred_tempo=pt, box_n_h=n[h], box_n_a=n[a])
     row["box_margin"] = pt * (ph["eff"] - pa["eff"]) / 100
     row["tempo_x_margin"] = (pt - mu["tempo"]) * (ph["eff"] - pa["eff"]) / 100
+    row["box_total"] = pt * (ph["eff"] + pa["eff"]) / 100
+    row["tempo_dev"] = pt - mu["tempo"]
     for s in STATS[1:]:
         row[f"{s}_diff"] = ph[s] - pa[s]
+        row[f"{s}_sum"] = ph[s] + pa[s] - 2 * mu[s]
     return row, ph, pa, pt
 
 
 def _fill(f: pd.DataFrame) -> pd.DataFrame:
-    cols = [c for grp in GROUPS.values() for c in grp]
+    cols = [c for grp in list(GROUPS.values()) + list(TOTAL_GROUPS.values()) for c in grp]
     f[cols] = f[cols].fillna(0.0)  # only the very first date lacks a league mean
     return f
 

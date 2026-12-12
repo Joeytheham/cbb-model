@@ -60,6 +60,15 @@ Height: getadvstats 2026 retried 2026-12-11 -> "Human Verification" page again (
    `attach` reads those CSVs. Needs the repo on GitHub with secret ODDS_API_KEY. Then: daily model
    picks into the `bets` ledger (paper=True) and closing line value tracking.
 
+6. Totals (full-game over/unders). MODEL BUILT 2026-12-11: `python run_totals.py [--ablate]`, models/totals.py.
+   raw_total = predicted home + away points from the same ratings; box groups in boxscore.TOTAL_GROUPS
+   (box_total, tempo_dev, four-factor sums, tpar_sum). Ablation select 2024-25 / confirm 2026-27: base 13.120/13.740
+   -> 12.999/13.520; tempo biggest (-0.083 / -0.138, CIs exclude 0); four_factors_sum and tpar_sum noise-sized.
+   Test MAE 13.19 (season-average hindsight 14.86). No historical totals lines: accuracy only.
+   Logger now pulls spreads,totals (2 credits/run, ~372/month of 500 free); app live fetch still spreads-only.
+   compute_closing already builds closing_total. NEXT: totals prior (last season's tempo/total, early games),
+   then totals picks + CLV in performance.py once a few weeks of logged totals exist.
+
 ## Box scores (used since 2026-12-11, step 2b)
 super_sked col 50 is a Python-literal list: [date, minutes, team1, team2, then team1 FGM, FGA, 3PM, 3PA,
 FTM, FTA, OREB, DREB, REB, AST, STL, BLK, TO, PF, PTS (idx 4-18), then team2 same 15 stats (idx 19-33),

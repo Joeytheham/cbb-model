@@ -31,6 +31,7 @@ backtests walk-forward against closing spreads.
     python run_baseline.py --synthetic       # pipeline self-test (meaningless for profit)
     python run_baseline.py --db data/warehouse.duckdb   # real data, once ingested
     python run_baseline.py --ablate          # add box-score feature groups one at a time (MAE check)
+    python run_totals.py [--ablate]          # full-game totals (over/under) model, MAE vs actual totals
 
 ## Local web page (Streamlit, runs only on your computer)
     streamlit run app.py      # opens http://localhost:8501

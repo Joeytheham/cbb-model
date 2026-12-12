@@ -5,7 +5,7 @@ import pandas as pd
 from features.ratings import build_features
 from ingest.synthetic import make_synthetic
 
-COLS = ["off_h", "def_h", "off_a", "def_a", "n_h", "n_a", "rest_h", "rest_a", "raw_margin"]
+COLS = ["off_h", "def_h", "off_a", "def_a", "n_h", "n_a", "rest_h", "rest_a", "raw_margin", "raw_total"]
 
 
 def _games():
@@ -40,10 +40,10 @@ def test_a_games_own_score_never_enters_its_features():
 
 
 # ---- box-score features (features/boxscore.py) ----
-from features.boxscore import GROUPS, build_box_features  # noqa: E402
+from features.boxscore import GROUPS, TOTAL_GROUPS, build_box_features  # noqa: E402
 from ingest.synthetic import add_synthetic_box  # noqa: E402
 
-BOX_COLS = ["pred_tempo", "box_n_h", "box_n_a"] + [c for grp in GROUPS.values() for c in grp]
+BOX_COLS = ["pred_tempo", "box_n_h", "box_n_a"] + [c for grp in list(GROUPS.values()) + list(TOTAL_GROUPS.values()) for c in grp]
 STAT_COLS = [f"{s}_{k}" for s in ("a", "h") for k in ("fgm", "fga", "tpm", "tpa", "ftm", "fta", "oreb", "dreb",
                                                       "tov", "pts")] + ["poss"]
 
