@@ -548,6 +548,9 @@ with tab_totals:
             ok["model_side"] = np.where(ok["difference"] > 0, "Over", "Under")
             ok["open_line"] = open_totals(tsnaps, ok).values
             ok["move"] = ok["mkt_total"] - ok["open_line"]
+            # points the total moved toward the model's side since the first logged line (Over: total rising,
+            # Under: total falling). >= 0.5 counts as a real move. NaN when there is no opening line.
+            ok["toward"] = np.where(ok["difference"] > 0, ok["move"], -ok["move"])
             min_diff = st.slider("Only show games where |difference| is at least", 0.0, 15.0, 0.0, 0.5,
                                  key="totals_min_diff")
             view = ok[ok["difference"].abs() >= min_diff].sort_values("difference", key=abs, ascending=False)
