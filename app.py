@@ -24,7 +24,7 @@ from features.absences import add_absences, load_table
 from features import transfers
 from features.boxscore import box_features_from_state, build_box_features
 from features.prior import add_prior, prior_table
-from features.ratings import build_features, features_from_state
+from features.ratings import RATINGS_VERSION, build_features, features_from_state
 from ingest.live_lines import (book_lines, book_totals, consensus, line_history, open_lines, open_totals, fetch_current,
                                logged_snapshots, schedule, todays_games, total_history, totals_consensus)
 from ingest.warehouse import read_games
@@ -52,9 +52,10 @@ def load_games(db: str, raw_stamp: float = 0.0) -> pd.DataFrame:
 
 
 @st.cache_resource(show_spinner="Building leakage-safe ratings for every game (once per app start)...")
-def ratings_bundle(_games: pd.DataFrame, n_games: int):
+def ratings_bundle(_games: pd.DataFrame, n_games: int, version: int = RATINGS_VERSION):
     """Features for every played game plus the end-of-history ratings, so new games are scored from the
-    saved ratings instead of replaying all games again. n_games is only the cache key."""
+    saved ratings instead of replaying all games again. n_games and version are only the cache key: a running
+    app keeps this cache across a redeploy, so a new RATINGS_VERSION forces a rebuild in the new format."""
     feat, st_r = build_features(_games, return_state=True)
     st_b = None
     if "poss" in _games.columns:
@@ -134,11 +135,11 @@ def predict_games(games: pd.DataFrame, matchups, model, cols, day=None) -> pd.Da
         when = max(when, pd.Timestamp(day).as_unit(when.unit))  # same unit, or later merges fail
     new = pd.DataFrame([dict(game_id=f"whatif-{i}", season=last["season"], date=when, home=h, away=a,
                              neutral=bool(nt)) for i, (h, a, nt) in enumerate(matchups)])
-    _, st_r, st_b = ratings_bundle(games, len(games))
+    _, st_r, st_b = ratings_bundle(games, len(games), RATINGS_VERSION)
     f = features_from_state(st_r, new)
     if st_b is not None:
         f = f.merge(box_features_from_state(st_b, new), on="game_id", how="left")
-    f = add_prior(f, prior_table(ratings_bundle(games, len(games))[0]))
+    f = add_prior(f, prior_table(ratings_bundle(games, len(games), RATINGS_VERSION)[0]))
     if "abs_diff" in cols:
         f = add_absences(f, load_table())
     if "rost_old_diff" in cols:
@@ -352,7 +353,7 @@ except Exception as e:
     st.error(f"Could not read {DB}: {e}\n\nBuild it first: `python -m ingest.barttorvik load 2022 2023 2024 2025 2026 2027`")
     st.stop()
 
-feat = ratings_bundle(games, len(games))[0]
+feat = ratings_bundle(games, len(games), RATINGS_VERSION)[0]
 preds = backtest(feat)
 preds["error"] = preds["pred_margin"] - preds["margin"]
 resid_sd = float(preds["error"].std())
