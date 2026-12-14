@@ -5,7 +5,7 @@ import pandas as pd
 from features.ratings import build_features
 from ingest.synthetic import make_synthetic
 
-COLS = ["off_h", "def_h", "off_a", "def_a", "n_h", "n_a", "rest_h", "rest_a", "raw_margin", "raw_total"]
+COLS = ["off_h", "def_h", "off_a", "def_a", "n_h", "n_a", "rest_h", "rest_a", "raw_margin", "raw_total", "elo_margin", "hca_used"]
 
 
 def _games():

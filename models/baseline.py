@@ -1,5 +1,6 @@
 """Baseline margin model: ridge regression on leakage-safe rating features."""
 import numpy as np
+import pandas as pd
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -19,7 +20,10 @@ ABSENCE_FEATURES = ["abs_diff"]
 # old-team rating, individual production and newcomer share of this season's minutes-weighted roster.
 # Select -0.056 (CI -0.083..-0.033), confirm -0.016 (CI -0.048..+0.019); biggest in a team's first 10 games.
 ROSTER_FEATURES = ["rost_old_diff", "rost_indiv_diff", "rost_new_diff"]
-FEATURES = BASE_FEATURES + BOX_FEATURES + PRIOR_FEATURES + ABSENCE_FEATURES + ROSTER_FEATURES
+# 2026-12-14: raw_margin now comes from daily re-solved ratings (features/ratings.py); the old step-by-step
+# margin is kept as elo_margin. Select -0.029 (CI -0.053..-0.005), confirm -0.064 (CI -0.092..-0.035).
+ELO_FEATURES = ["elo_margin"]
+FEATURES = BASE_FEATURES + BOX_FEATURES + PRIOR_FEATURES + ABSENCE_FEATURES + ROSTER_FEATURES + ELO_FEATURES
 
 
 def make_model(alpha: float = 10.0):
@@ -28,7 +32,7 @@ def make_model(alpha: float = 10.0):
 
 # plain-language names for the "why" panel in app.py; contributions are in HOME-margin points
 FEATURE_GROUPS = {
-    "Team strength ratings (points scored/allowed, opponent-adjusted)": ["raw_margin", "raw_margin_conf"],
+    "Team strength ratings (points scored/allowed, opponent-adjusted)": ["raw_margin", "raw_margin_conf", "elo_margin"],
     "Home court": ["home_flag"],
     "Rest days": ["rest_diff"],
     "Pace (faster games magnify the rating gap)": ["tempo_x_margin"],
@@ -51,10 +55,16 @@ def explain(model, cols, x, hca: float = 3.5) -> tuple:
     contrib = dict(zip(cols, w * np.asarray([x[c] for c in cols], dtype=float)))
     const = float(ridge.intercept_ - np.sum(w * scaler.mean_))
     # raw_margin already contains the home-court points (hca when not neutral): move them to "Home court"
+    # (raw_margin uses the fitted home court hca_used; elo_margin uses the fixed hca)
     hf = float(x["home_flag"])
+    h_fit = float(x["hca_used"]) if "hca_used" in x and pd.notna(x["hca_used"]) else hca
     i_raw, i_conf = cols.index("raw_margin"), cols.index("raw_margin_conf")
-    home_part = w[i_raw] * hf * hca + w[i_conf] * hf * hca * float(x["conf"])
+    home_part = w[i_raw] * hf * h_fit + w[i_conf] * hf * h_fit * float(x["conf"])
     contrib["raw_margin"] -= home_part
+    if "elo_margin" in cols:
+        elo_home = w[cols.index("elo_margin")] * hf * hca
+        contrib["elo_margin"] -= elo_home
+        home_part += elo_home
     contrib["home_flag"] = contrib.get("home_flag", 0.0) + home_part
     out = {g: sum(contrib.get(c, 0.0) for c in cs) for g, cs in FEATURE_GROUPS.items() if any(c in cols for c in cs)}
     return out, const
