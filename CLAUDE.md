@@ -9,6 +9,8 @@ walk-forward against closing spreads. See README.md for commands.
 - `ingest/names.py`: maps odds-provider names to results-source names. Fuzzy matches are suggestions only.
 - `ingest/warehouse.py`: DuckDB tables. HOME spread convention (-5.5 = home favored). Naive UTC timestamps.
 - `features/ratings.py`, `models/baseline.py`, `backtest/walkforward.py`: features, model, evaluation.
+  Ratings (since 2026-12-14): off/def/raw_margin/raw_total are re-solved each day by ridge least squares on all
+  earlier games of the season (pulled to carry * last season); the old step-by-step margin is `elo_margin`.
 - `app.py`: Streamlit explorer (`streamlit run app.py`; deployed on Streamlit Community Cloud from main;
   the logger commits to main, so the app sees new snapshots): today's matchups (click matchup = why panel via models.baseline.explain,
   click books = per-book lines), matchup, team ratings, backtest tabs. Tabs: "Spreads" (today's matchups) and
@@ -77,6 +79,14 @@ Height: getadvstats 2026 retried 2026-12-11 -> "Human Verification" page again (
    then totals picks + CLV in performance.py once a few weeks of logged totals exist.
    APP 2026-12-11: Totals tab (see Layout). Fixed predict_games date unit (a date after the last result
    crashed the absences/transfers merges in both tabs). 42 tests pass.
+
+7. Re-solved ratings DONE 2026-12-14 (from the weekly miss review: early-season ratings too compressed).
+   Daily re-solve + elo_margin feature: select -0.029 (CI -0.051..-0.008), confirm -0.064 (CI -0.093..-0.036);
+   better in all 4 seasons (2024 -0.026, 2025 -0.031, 2026 -0.054, 2027 -0.120). Test MAE 8.96 -> 8.93.
+   Totals MAE unchanged within noise (13.199 -> 13.207). Big favorites still beat the model in Nov-Dec
+   (~2.4 pts in 2027); curve terms, Nov-Dec interactions, rolling corrections, carry/k0 changes all TESTED,
+   none helped (see project memory). NOTE: `features.transfers build` now takes priors from solved ratings
+   (committed rosters/player_priors were built from the old ones; untested difference).
 
 ## Box scores (used since 2026-12-11, step 2b)
 super_sked col 50 is a Python-literal list: [date, minutes, team1, team2, then team1 FGM, FGA, 3PM, 3PA,
