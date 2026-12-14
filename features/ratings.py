@@ -24,6 +24,7 @@ import pandas as pd
 # values; the old step-by-step margin stays as the feature elo_margin.
 # Walk-forward test 2024-27 (FEATURES + elo_margin vs before): select 2024-25 -0.029 MAE (CI -0.053..-0.005),
 # confirm 2026-27 -0.064 (CI -0.092..-0.035); better in every season; biggest in a team's first 10 games.
+RATINGS_VERSION = 2  # bump when the saved state's format changes (app.py cache key)
 SOLVE_LAM = 1.0      # pull toward the carried prior, in "games" of evidence per rating
 HCA_WEIGHT = 50.0    # pull of the fitted home-court value toward hca
 MU_PRIOR = 70.0      # league points per team-game before any game of a season (data dominates after day 1)
@@ -209,6 +210,8 @@ def features_from_state(state: dict, new: pd.DataFrame) -> pd.DataFrame:
         raise ValueError("features_from_state takes games from a single date")
     today = pd.Timestamp(day[0])
     off, dfn, n_season = defaultdict(float, state["off"]), defaultdict(float, state["dfn"]), defaultdict(int, state["n_season"])
+    if "solver" not in state:
+        raise ValueError("rating state is from an older version (no 'solver'): rebuild it with build_features")
     solver = state["solver"].copy()
     if new["season"].iloc[0] != state["current_season"]:  # same new-season shrink as build_features
         for t in list(off):
