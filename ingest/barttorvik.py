@@ -154,7 +154,8 @@ def current_season(today=None) -> int:
 
 def refresh(year: int) -> None:
     """Re-download one season's super_sked, keeping the old file unless the new one looks sane
-    (same column count, at least as many rows). Used by the daily GitHub Action."""
+    (same column count, no fewer games with scores, and at most a few rows fewer: the source sometimes drops
+    a cancelled future game). Used by the daily GitHub Action."""
     path = RAW_DIR / f"super_sked_{year}.csv"
     old = pd.read_csv(path, header=None) if path.exists() else None
     backup = path.with_suffix(".bak")
@@ -162,9 +163,12 @@ def refresh(year: int) -> None:
         path.replace(backup)
     try:
         new = pd.read_csv(fetch_raw("super_sked", year), header=None)
-        if old is not None and (new.shape[1] != old.shape[1] or len(new) < len(old)):
-            raise RuntimeError(f"new file looks wrong: {new.shape} vs old {old.shape}")
         played = pd.to_numeric(new[COLMAP["home_score"]], errors="coerce").notna().sum()
+        if old is not None:
+            old_played = pd.to_numeric(old[COLMAP["home_score"]], errors="coerce").notna().sum()
+            if new.shape[1] != old.shape[1] or played < old_played or len(new) < 0.98 * len(old):
+                raise RuntimeError(f"new file looks wrong: {new.shape} ({played} scored) vs old {old.shape} "
+                                   f"({old_played} scored)")
         print(f"refreshed {path}: {len(new):,} rows, {played:,} with scores")
         backup.unlink(missing_ok=True)
     except Exception as e:

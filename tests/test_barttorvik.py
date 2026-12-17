@@ -40,3 +40,38 @@ def test_parse_box_real_row():
     import math
     assert math.isnan(parse_box(cell, "North Carolina Central", "N.C. State", 66, 113)[0])  # score mismatch
     assert math.isnan(parse_box(cell, "N.C. State", "North Carolina Central", 114, 66)[0])  # sides swapped
+
+
+def _refresh_with(monkeypatch, tmp_path, old_rows, new_rows):
+    """Run refresh(2027) with old_rows on disk and new_rows as the 'download'. Returns the file left on disk."""
+    import pytest  # noqa: F401
+    from ingest import barttorvik as b
+    monkeypatch.setattr(b, "RAW_DIR", tmp_path)
+    path = tmp_path / "super_sked_2027.csv"
+    pd.DataFrame(old_rows).to_csv(path, header=False, index=False)
+
+    def fake_fetch(kind, year):
+        pd.DataFrame(new_rows).to_csv(path, header=False, index=False)
+        return path
+    monkeypatch.setattr(b, "fetch_raw", fake_fetch)
+    try:
+        b.refresh(2027)
+    except SystemExit:
+        pass
+    return pd.read_csv(path, header=None)
+
+
+def test_refresh_accepts_a_dropped_future_game(monkeypatch, tmp_path):
+    # 2026-12-15: the source removed 3 unplayed games; the old "never fewer rows" check blocked all results
+    played = [_row(f"k{i}", "12/1/26", "x", "A", "B", 0, 60, 70, 1, 2) for i in range(60)]
+    future = [_row(f"f{i}", "2/1/27", "x", "A", "B", 0, None, None, 1, 2) for i in range(40)]
+    scored_now = [_row("f0", "2/1/27", "x", "A", "B", 0, 55, 66, 1, 2)]
+    out = _refresh_with(monkeypatch, tmp_path, played + future, played + scored_now + future[2:])
+    assert len(out) == 99
+
+
+def test_refresh_rejects_lost_results(monkeypatch, tmp_path):
+    played = [_row(f"k{i}", "12/1/26", "x", "A", "B", 0, 60, 70, 1, 2) for i in range(60)]
+    future = [_row(f"f{i}", "2/1/27", "x", "A", "B", 0, None, None, 1, 2) for i in range(40)]
+    out = _refresh_with(monkeypatch, tmp_path, played + future, played[:-1] + future + future[:1])
+    assert len(out) == 100  # old file kept
