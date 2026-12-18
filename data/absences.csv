@@ -56803,6 +56803,7 @@ season,team,last_date,abs
 2027,Akron,2026-11-24,-0.0643
 2027,Akron,2026-11-25,-0.0657
 2027,Akron,2026-12-02,-0.0616
+2027,Akron,2026-12-16,0.0289
 2027,Alabama,2026-11-03,0.0
 2027,Alabama,2026-11-06,0.0
 2027,Alabama,2026-11-09,0.0
@@ -56814,6 +56815,7 @@ season,team,last_date,abs
 2027,Alabama,2026-12-02,0.1146
 2027,Alabama,2026-12-08,0.2962
 2027,Alabama,2026-12-12,0.4391
+2027,Alabama,2026-12-16,0.5989
 2027,Alabama A&M,2026-11-09,0.0
 2027,Alabama A&M,2026-11-12,0.0
 2027,Alabama A&M,2026-11-15,0.0
@@ -56830,6 +56832,7 @@ season,team,last_date,abs
 2027,Alabama St.,2026-12-07,-0.2366
 2027,Alabama St.,2026-12-08,-0.3115
 2027,Alabama St.,2026-12-13,-0.4456
+2027,Alabama St.,2026-12-16,-0.4069
 2027,Albany,2026-11-05,0.0
 2027,Albany,2026-11-08,0.0
 2027,Albany,2026-11-11,0.0
@@ -56842,6 +56845,7 @@ season,team,last_date,abs
 2027,Albany,2026-12-05,0.0364
 2027,Albany,2026-12-08,0.3079
 2027,Albany,2026-12-12,0.2465
+2027,Albany,2026-12-16,0.2129
 2027,Alcorn St.,2026-11-02,0.0
 2027,Alcorn St.,2026-11-05,0.0
 2027,Alcorn St.,2026-11-10,0.0
@@ -56853,6 +56857,7 @@ season,team,last_date,abs
 2027,Alcorn St.,2026-11-28,0.4274
 2027,Alcorn St.,2026-12-01,0.2861
 2027,Alcorn St.,2026-12-13,0.3711
+2027,Alcorn St.,2026-12-16,0.4284
 2027,American,2026-11-02,0.0
 2027,American,2026-11-06,0.0
 2027,American,2026-11-11,0.0
@@ -56931,6 +56936,7 @@ season,team,last_date,abs
 2027,Arkansas St.,2026-12-03,0.2803
 2027,Arkansas St.,2026-12-06,0.2654
 2027,Arkansas St.,2026-12-12,0.2479
+2027,Arkansas St.,2026-12-16,0.1295
 2027,Army,2026-11-02,0.0
 2027,Army,2026-11-10,0.0
 2027,Army,2026-11-14,0.0
@@ -56981,6 +56987,7 @@ season,team,last_date,abs
 2027,Ball St.,2026-12-02,-0.0628
 2027,Ball St.,2026-12-05,-0.2148
 2027,Ball St.,2026-12-08,-0.023
+2027,Ball St.,2026-12-16,-0.1762
 2027,Baylor,2026-11-02,0.0
 2027,Baylor,2026-11-06,0.0
 2027,Baylor,2026-11-10,0.0
@@ -57002,6 +57009,7 @@ season,team,last_date,abs
 2027,Bellarmine,2026-11-27,0.0637
 2027,Bellarmine,2026-12-02,0.11
 2027,Bellarmine,2026-12-05,0.0969
+2027,Bellarmine,2026-12-16,0.1471
 2027,Belmont,2026-11-02,0.0
 2027,Belmont,2026-11-10,0.0
 2027,Belmont,2026-11-14,0.0
@@ -57041,6 +57049,7 @@ season,team,last_date,abs
 2027,Boise St.,2026-11-29,-0.0703
 2027,Boise St.,2026-12-05,-0.1446
 2027,Boise St.,2026-12-12,-0.4079
+2027,Boise St.,2026-12-16,-0.5964
 2027,Boston College,2026-11-03,0.0
 2027,Boston College,2026-11-06,0.0
 2027,Boston College,2026-11-10,0.0
@@ -57073,6 +57082,7 @@ season,team,last_date,abs
 2027,Bowling Green,2026-11-27,-0.1399
 2027,Bowling Green,2026-12-02,-0.1227
 2027,Bowling Green,2026-12-05,-0.086
+2027,Bowling Green,2026-12-16,0.0603
 2027,Bradley,2026-11-07,0.0
 2027,Bradley,2026-11-10,0.0
 2027,Bradley,2026-11-12,0.0
@@ -57124,6 +57134,7 @@ season,team,last_date,abs
 2027,Buffalo,2026-12-02,0.0942
 2027,Buffalo,2026-12-05,0.0464
 2027,Buffalo,2026-12-12,-0.008
+2027,Buffalo,2026-12-16,-0.0211
 2027,Butler,2026-11-02,0.0
 2027,Butler,2026-11-04,0.0
 2027,Butler,2026-11-08,0.0
@@ -57135,6 +57146,7 @@ season,team,last_date,abs
 2027,Butler,2026-12-02,0.1741
 2027,Butler,2026-12-06,0.1702
 2027,Butler,2026-12-12,0.2041
+2027,Butler,2026-12-16,0.1733
 2027,Cal Baptist,2026-11-03,0.0
 2027,Cal Baptist,2026-11-06,0.0
 2027,Cal Baptist,2026-11-11,0.0
@@ -57215,6 +57227,7 @@ season,team,last_date,abs
 2027,Canisius,2026-12-04,0.2038
 2027,Canisius,2026-12-06,-0.028
 2027,Canisius,2026-12-12,-0.3208
+2027,Canisius,2026-12-16,-0.337
 2027,Central Arkansas,2026-11-02,0.0
 2027,Central Arkansas,2026-11-06,0.0
 2027,Central Arkansas,2026-11-13,0.0
@@ -57263,6 +57276,7 @@ season,team,last_date,abs
 2027,Charleston Southern,2026-11-28,0.1118
 2027,Charleston Southern,2026-12-01,0.1156
 2027,Charleston Southern,2026-12-05,0.0484
+2027,Charleston Southern,2026-12-16,0.0951
 2027,Charlotte,2026-11-02,0.0
 2027,Charlotte,2026-11-05,0.0
 2027,Charlotte,2026-11-09,0.0
@@ -57282,6 +57296,7 @@ season,team,last_date,abs
 2027,Chattanooga,2026-11-24,0.0082
 2027,Chattanooga,2026-11-28,-0.0145
 2027,Chattanooga,2026-12-01,0.0547
+2027,Chattanooga,2026-12-16,0.0857
 2027,Chicago St.,2026-11-02,0.0
 2027,Chicago St.,2026-11-05,0.0
 2027,Chicago St.,2026-11-09,0.0
@@ -57336,6 +57351,7 @@ season,team,last_date,abs
 2027,Coastal Carolina,2026-12-02,-0.0514
 2027,Coastal Carolina,2026-12-05,-0.019
 2027,Coastal Carolina,2026-12-09,0.0028
+2027,Coastal Carolina,2026-12-16,0.0902
 2027,Colgate,2026-11-02,0.0
 2027,Colgate,2026-11-07,0.0
 2027,Colgate,2026-11-11,0.0
@@ -57380,6 +57396,7 @@ season,team,last_date,abs
 2027,Columbia,2026-12-04,0.0041
 2027,Columbia,2026-12-08,0.0183
 2027,Columbia,2026-12-11,0.3242
+2027,Columbia,2026-12-16,0.3067
 2027,Connecticut,2026-11-02,0.0
 2027,Connecticut,2026-11-06,0.0
 2027,Connecticut,2026-11-09,0.0
@@ -57431,6 +57448,7 @@ season,team,last_date,abs
 2027,Dartmouth,2026-11-29,0.0
 2027,Dartmouth,2026-12-02,0.0791
 2027,Dartmouth,2026-12-12,0.1731
+2027,Dartmouth,2026-12-16,0.181
 2027,Davidson,2026-11-02,0.0
 2027,Davidson,2026-11-07,0.0
 2027,Davidson,2026-11-10,0.0
@@ -57633,6 +57651,7 @@ season,team,last_date,abs
 2027,Elon,2026-11-28,-0.174
 2027,Elon,2026-12-03,-0.1143
 2027,Elon,2026-12-12,-0.0913
+2027,Elon,2026-12-16,0.0227
 2027,Evansville,2026-11-07,0.0
 2027,Evansville,2026-11-10,0.0
 2027,Evansville,2026-11-14,0.0
@@ -57652,6 +57671,7 @@ season,team,last_date,abs
 2027,FIU,2026-12-02,-0.0688
 2027,FIU,2026-12-05,-0.063
 2027,FIU,2026-12-12,-0.0739
+2027,FIU,2026-12-16,-0.1724
 2027,Fairfield,2026-11-05,0.0
 2027,Fairfield,2026-11-08,0.0
 2027,Fairfield,2026-11-10,0.0
@@ -57724,6 +57744,7 @@ season,team,last_date,abs
 2027,Florida St.,2026-12-01,0.1978
 2027,Florida St.,2026-12-05,0.3867
 2027,Florida St.,2026-12-12,0.3978
+2027,Florida St.,2026-12-16,0.5241
 2027,Fordham,2026-11-02,0.0
 2027,Fordham,2026-11-05,0.0
 2027,Fordham,2026-11-10,0.0
@@ -57799,6 +57820,7 @@ season,team,last_date,abs
 2027,Georgetown,2026-12-02,0.0661
 2027,Georgetown,2026-12-09,-0.0423
 2027,Georgetown,2026-12-12,-0.0304
+2027,Georgetown,2026-12-16,-0.015
 2027,Georgia,2026-11-02,0.0
 2027,Georgia,2026-11-06,0.0
 2027,Georgia,2026-11-09,0.0
@@ -57810,6 +57832,7 @@ season,team,last_date,abs
 2027,Georgia,2026-12-01,0.156
 2027,Georgia,2026-12-08,0.1986
 2027,Georgia,2026-12-13,-0.0644
+2027,Georgia,2026-12-16,-0.0357
 2027,Georgia Southern,2026-11-02,0.0
 2027,Georgia Southern,2026-11-06,0.0
 2027,Georgia Southern,2026-11-10,0.0
@@ -57822,6 +57845,7 @@ season,team,last_date,abs
 2027,Georgia Southern,2026-12-02,-0.3205
 2027,Georgia Southern,2026-12-09,-0.3604
 2027,Georgia Southern,2026-12-12,-0.3832
+2027,Georgia Southern,2026-12-16,-0.2101
 2027,Georgia St.,2026-11-02,0.0
 2027,Georgia St.,2026-11-05,0.0
 2027,Georgia St.,2026-11-10,0.0
@@ -57833,6 +57857,7 @@ season,team,last_date,abs
 2027,Georgia St.,2026-12-05,-0.414
 2027,Georgia St.,2026-12-09,-0.2135
 2027,Georgia St.,2026-12-12,-0.0434
+2027,Georgia St.,2026-12-16,0.1812
 2027,Georgia Tech,2026-11-03,0.0
 2027,Georgia Tech,2026-11-06,0.0
 2027,Georgia Tech,2026-11-10,0.0
@@ -58123,6 +58148,7 @@ season,team,last_date,abs
 2027,Jacksonville,2026-12-01,0.2778
 2027,Jacksonville,2026-12-05,0.3117
 2027,Jacksonville,2026-12-09,0.2469
+2027,Jacksonville,2026-12-16,0.1751
 2027,Jacksonville St.,2026-11-05,0.0
 2027,Jacksonville St.,2026-11-11,0.0
 2027,Jacksonville St.,2026-11-14,0.0
@@ -58144,6 +58170,7 @@ season,team,last_date,abs
 2027,James Madison,2026-12-03,-0.0229
 2027,James Madison,2026-12-06,0.0044
 2027,James Madison,2026-12-09,0.0083
+2027,James Madison,2026-12-16,0.1675
 2027,Kansas,2026-11-02,0.0
 2027,Kansas,2026-11-06,0.0
 2027,Kansas,2026-11-10,0.0
@@ -58207,6 +58234,7 @@ season,team,last_date,abs
 2027,LIU,2026-12-05,-0.1578
 2027,LIU,2026-12-08,-0.017
 2027,LIU,2026-12-12,-0.0792
+2027,LIU,2026-12-16,0.153
 2027,LSU,2026-11-03,0.0
 2027,LSU,2026-11-06,0.0
 2027,LSU,2026-11-09,0.0
@@ -58296,6 +58324,7 @@ season,team,last_date,abs
 2027,Lipscomb,2026-11-29,0.5228
 2027,Lipscomb,2026-12-02,0.6055
 2027,Lipscomb,2026-12-13,0.9295
+2027,Lipscomb,2026-12-16,0.8105
 2027,Little Rock,2026-11-02,0.0
 2027,Little Rock,2026-11-07,0.0
 2027,Little Rock,2026-11-10,0.0
@@ -58327,6 +58356,7 @@ season,team,last_date,abs
 2027,Longwood,2026-12-02,0.1417
 2027,Longwood,2026-12-06,0.3861
 2027,Longwood,2026-12-12,0.3361
+2027,Longwood,2026-12-16,0.2651
 2027,Louisiana,2026-11-02,0.0
 2027,Louisiana,2026-11-06,0.0
 2027,Louisiana,2026-11-18,0.0
@@ -58335,6 +58365,7 @@ season,team,last_date,abs
 2027,Louisiana,2026-12-02,0.0209
 2027,Louisiana,2026-12-06,0.0772
 2027,Louisiana,2026-12-12,0.2561
+2027,Louisiana,2026-12-16,0.3713
 2027,Louisiana Monroe,2026-11-02,0.0
 2027,Louisiana Monroe,2026-11-09,0.0
 2027,Louisiana Monroe,2026-11-10,0.0
@@ -58346,6 +58377,7 @@ season,team,last_date,abs
 2027,Louisiana Monroe,2026-12-02,-0.0577
 2027,Louisiana Monroe,2026-12-05,0.0702
 2027,Louisiana Monroe,2026-12-12,0.5841
+2027,Louisiana Monroe,2026-12-16,0.7235
 2027,Louisiana Tech,2026-11-02,0.0
 2027,Louisiana Tech,2026-11-09,0.0
 2027,Louisiana Tech,2026-11-14,0.0
@@ -58356,6 +58388,7 @@ season,team,last_date,abs
 2027,Louisiana Tech,2026-12-02,-0.3051
 2027,Louisiana Tech,2026-12-06,-0.0314
 2027,Louisiana Tech,2026-12-12,0.0158
+2027,Louisiana Tech,2026-12-16,0.1687
 2027,Louisville,2026-11-02,0.0
 2027,Louisville,2026-11-07,0.0
 2027,Louisville,2026-11-15,0.0
@@ -58367,6 +58400,7 @@ season,team,last_date,abs
 2027,Louisville,2026-12-01,0.049
 2027,Louisville,2026-12-05,-0.0692
 2027,Louisville,2026-12-12,-0.0696
+2027,Louisville,2026-12-16,-0.0532
 2027,Loyola Chicago,2026-11-02,0.0
 2027,Loyola Chicago,2026-11-05,0.0
 2027,Loyola Chicago,2026-11-11,0.0
@@ -58453,6 +58487,7 @@ season,team,last_date,abs
 2027,Marshall,2026-11-28,-0.0538
 2027,Marshall,2026-12-02,-0.1195
 2027,Marshall,2026-12-05,-0.2644
+2027,Marshall,2026-12-16,-0.1508
 2027,Maryland,2026-11-02,0.0
 2027,Maryland,2026-11-07,0.0
 2027,Maryland,2026-11-13,0.0
@@ -58477,6 +58512,7 @@ season,team,last_date,abs
 2027,Maryland Eastern Shore,2026-12-05,0.0195
 2027,Maryland Eastern Shore,2026-12-10,0.1043
 2027,Maryland Eastern Shore,2026-12-13,0.055
+2027,Maryland Eastern Shore,2026-12-16,0.2406
 2027,Massachusetts,2026-11-02,0.0
 2027,Massachusetts,2026-11-06,0.0
 2027,Massachusetts,2026-11-11,0.0
@@ -58507,6 +58543,7 @@ season,team,last_date,abs
 2027,Memphis,2026-12-02,-0.2987
 2027,Memphis,2026-12-05,-0.1555
 2027,Memphis,2026-12-11,0.0701
+2027,Memphis,2026-12-16,-0.0193
 2027,Mercer,2026-11-05,0.0
 2027,Mercer,2026-11-07,0.0
 2027,Mercer,2026-11-10,0.0
@@ -58529,6 +58566,7 @@ season,team,last_date,abs
 2027,Mercyhurst,2026-12-05,-0.168
 2027,Mercyhurst,2026-12-07,-0.4687
 2027,Mercyhurst,2026-12-12,-0.5419
+2027,Mercyhurst,2026-12-16,-0.584
 2027,Merrimack,2026-11-02,0.0
 2027,Merrimack,2026-11-05,0.0
 2027,Merrimack,2026-11-08,0.0
@@ -58553,6 +58591,7 @@ season,team,last_date,abs
 2027,Miami FL,2026-12-02,0.2243
 2027,Miami FL,2026-12-05,0.0462
 2027,Miami FL,2026-12-12,-0.1545
+2027,Miami FL,2026-12-16,-0.0643
 2027,Miami OH,2026-11-02,0.0
 2027,Miami OH,2026-11-07,0.0
 2027,Miami OH,2026-11-14,0.0
@@ -58561,6 +58600,7 @@ season,team,last_date,abs
 2027,Miami OH,2026-12-02,-0.1949
 2027,Miami OH,2026-12-05,-0.2028
 2027,Miami OH,2026-12-12,-0.1718
+2027,Miami OH,2026-12-16,-0.1289
 2027,Michigan,2026-11-02,0.0
 2027,Michigan,2026-11-06,0.0
 2027,Michigan,2026-11-11,0.0
@@ -58617,6 +58657,7 @@ season,team,last_date,abs
 2027,Minnesota,2026-12-02,-0.1437
 2027,Minnesota,2026-12-08,-0.247
 2027,Minnesota,2026-12-12,-0.3791
+2027,Minnesota,2026-12-16,-0.3843
 2027,Mississippi,2026-11-02,0.0
 2027,Mississippi,2026-11-06,0.0
 2027,Mississippi,2026-11-10,0.0
@@ -58708,6 +58749,7 @@ season,team,last_date,abs
 2027,Morehead St.,2026-12-02,0.2925
 2027,Morehead St.,2026-12-05,0.3787
 2027,Morehead St.,2026-12-15,0.3625
+2027,Morehead St.,2026-12-16,0.2716
 2027,Morgan St.,2026-11-07,0.0
 2027,Morgan St.,2026-11-12,0.0
 2027,Morgan St.,2026-11-14,0.0
@@ -58890,6 +58932,7 @@ season,team,last_date,abs
 2027,Norfolk St.,2026-12-04,0.2601
 2027,Norfolk St.,2026-12-05,0.2512
 2027,Norfolk St.,2026-12-12,0.238
+2027,Norfolk St.,2026-12-16,0.3201
 2027,North Alabama,2026-11-02,0.0
 2027,North Alabama,2026-11-09,0.0
 2027,North Alabama,2026-11-13,0.0
@@ -58961,6 +59004,7 @@ season,team,last_date,abs
 2027,North Florida,2026-11-28,0.0902
 2027,North Florida,2026-12-03,-0.0456
 2027,North Florida,2026-12-12,0.0101
+2027,North Florida,2026-12-16,0.0101
 2027,North Texas,2026-11-05,0.0
 2027,North Texas,2026-11-11,0.0
 2027,North Texas,2026-11-14,0.0
@@ -58971,6 +59015,7 @@ season,team,last_date,abs
 2027,North Texas,2026-12-04,-0.2026
 2027,North Texas,2026-12-06,-0.1201
 2027,North Texas,2026-12-13,-0.1335
+2027,North Texas,2026-12-16,0.2093
 2027,Northeastern,2026-11-02,0.0
 2027,Northeastern,2026-11-06,0.0
 2027,Northeastern,2026-11-10,0.0
@@ -58991,6 +59036,7 @@ season,team,last_date,abs
 2027,Northern Arizona,2026-11-28,0.2381
 2027,Northern Arizona,2026-12-03,0.3519
 2027,Northern Arizona,2026-12-05,0.217
+2027,Northern Arizona,2026-12-16,0.3029
 2027,Northern Colorado,2026-11-06,0.0
 2027,Northern Colorado,2026-11-14,0.0
 2027,Northern Colorado,2026-11-18,0.0
@@ -59043,6 +59089,7 @@ season,team,last_date,abs
 2027,Northwestern,2026-12-01,-0.0593
 2027,Northwestern,2026-12-05,-0.0382
 2027,Northwestern,2026-12-12,-0.0932
+2027,Northwestern,2026-12-16,0.1152
 2027,Northwestern St.,2026-11-02,0.0
 2027,Northwestern St.,2026-11-05,0.0
 2027,Northwestern St.,2026-11-07,0.0
@@ -59077,6 +59124,7 @@ season,team,last_date,abs
 2027,Oakland,2026-12-02,0.1165
 2027,Oakland,2026-12-05,0.1881
 2027,Oakland,2026-12-08,0.3622
+2027,Oakland,2026-12-16,0.4629
 2027,Ohio,2026-11-02,0.0
 2027,Ohio,2026-11-07,0.0
 2027,Ohio,2026-11-13,0.0
@@ -59085,6 +59133,7 @@ season,team,last_date,abs
 2027,Ohio,2026-11-25,-0.0424
 2027,Ohio,2026-12-02,-0.0008
 2027,Ohio,2026-12-05,-0.0606
+2027,Ohio,2026-12-16,-0.0495
 2027,Ohio St.,2026-11-02,0.0
 2027,Ohio St.,2026-11-06,0.0
 2027,Ohio St.,2026-11-09,0.0
@@ -59119,6 +59168,7 @@ season,team,last_date,abs
 2027,Oklahoma St.,2026-12-02,0.1869
 2027,Oklahoma St.,2026-12-05,0.1633
 2027,Oklahoma St.,2026-12-12,0.2559
+2027,Oklahoma St.,2026-12-16,0.3597
 2027,Old Dominion,2026-11-02,0.0
 2027,Old Dominion,2026-11-07,0.0
 2027,Old Dominion,2026-11-11,0.0
@@ -59129,6 +59179,7 @@ season,team,last_date,abs
 2027,Old Dominion,2026-12-01,0.2825
 2027,Old Dominion,2026-12-05,0.266
 2027,Old Dominion,2026-12-12,0.2271
+2027,Old Dominion,2026-12-16,0.2168
 2027,Oral Roberts,2026-11-02,0.0
 2027,Oral Roberts,2026-11-11,0.0
 2027,Oral Roberts,2026-11-17,0.0
@@ -59137,6 +59188,7 @@ season,team,last_date,abs
 2027,Oral Roberts,2026-11-27,0.0127
 2027,Oral Roberts,2026-12-05,-0.1516
 2027,Oral Roberts,2026-12-12,-0.1657
+2027,Oral Roberts,2026-12-16,-0.1438
 2027,Oregon,2026-11-02,0.0
 2027,Oregon,2026-11-06,0.0
 2027,Oregon,2026-11-11,0.0
@@ -59147,6 +59199,7 @@ season,team,last_date,abs
 2027,Oregon,2026-12-01,0.5165
 2027,Oregon,2026-12-05,0.7311
 2027,Oregon,2026-12-12,0.4513
+2027,Oregon,2026-12-16,0.1137
 2027,Oregon St.,2026-11-02,0.0
 2027,Oregon St.,2026-11-06,0.0
 2027,Oregon St.,2026-11-09,0.0
@@ -59191,6 +59244,7 @@ season,team,last_date,abs
 2027,Penn St.,2026-12-01,-0.1787
 2027,Penn St.,2026-12-08,-0.3433
 2027,Penn St.,2026-12-12,-0.5806
+2027,Penn St.,2026-12-16,-0.4965
 2027,Pepperdine,2026-11-02,0.0
 2027,Pepperdine,2026-11-11,0.0
 2027,Pepperdine,2026-11-19,0.0
@@ -59223,6 +59277,7 @@ season,team,last_date,abs
 2027,Portland,2026-12-01,0.2261
 2027,Portland,2026-12-10,0.0474
 2027,Portland,2026-12-13,-0.154
+2027,Portland,2026-12-16,-0.2752
 2027,Portland St.,2026-11-07,0.0
 2027,Portland St.,2026-11-11,0.0
 2027,Portland St.,2026-11-14,0.0
@@ -59308,6 +59363,7 @@ season,team,last_date,abs
 2027,Queens,2026-12-08,-0.3665
 2027,Queens,2026-12-09,-0.3077
 2027,Queens,2026-12-14,-0.2816
+2027,Queens,2026-12-16,-0.3142
 2027,Quinnipiac,2026-11-02,0.0
 2027,Quinnipiac,2026-11-05,0.0
 2027,Quinnipiac,2026-11-08,0.0
@@ -59392,6 +59448,7 @@ season,team,last_date,abs
 2027,Rutgers,2026-12-01,0.0377
 2027,Rutgers,2026-12-09,0.1359
 2027,Rutgers,2026-12-12,0.2671
+2027,Rutgers,2026-12-16,0.2391
 2027,SIU Edwardsville,2026-11-07,0.0
 2027,SIU Edwardsville,2026-11-09,0.0
 2027,SIU Edwardsville,2026-11-13,0.0
@@ -59430,6 +59487,7 @@ season,team,last_date,abs
 2027,Sacred Heart,2026-12-06,0.3153
 2027,Sacred Heart,2026-12-09,0.3783
 2027,Sacred Heart,2026-12-14,0.435
+2027,Sacred Heart,2026-12-16,0.0927
 2027,Saint Joseph's,2026-11-04,0.0
 2027,Saint Joseph's,2026-11-07,0.0
 2027,Saint Joseph's,2026-11-11,0.0
@@ -59439,6 +59497,7 @@ season,team,last_date,abs
 2027,Saint Joseph's,2026-11-28,-0.1221
 2027,Saint Joseph's,2026-12-05,0.1092
 2027,Saint Joseph's,2026-12-08,0.0267
+2027,Saint Joseph's,2026-12-16,-0.0271
 2027,Saint Louis,2026-11-02,0.0
 2027,Saint Louis,2026-11-06,0.0
 2027,Saint Louis,2026-11-10,0.0
@@ -59472,6 +59531,7 @@ season,team,last_date,abs
 2027,Saint Peter's,2026-11-25,-0.0107
 2027,Saint Peter's,2026-12-02,-0.1351
 2027,Saint Peter's,2026-12-06,-0.1189
+2027,Saint Peter's,2026-12-16,-0.2037
 2027,Sam Houston St.,2026-11-03,0.0
 2027,Sam Houston St.,2026-11-11,0.0
 2027,Sam Houston St.,2026-11-13,0.0
@@ -59522,6 +59582,7 @@ season,team,last_date,abs
 2027,San Francisco,2026-12-02,0.5233
 2027,San Francisco,2026-12-05,0.5747
 2027,San Francisco,2026-12-12,0.7303
+2027,San Francisco,2026-12-16,0.9405
 2027,San Jose St.,2026-11-02,0.0
 2027,San Jose St.,2026-11-07,0.0
 2027,San Jose St.,2026-11-12,0.0
@@ -59593,6 +59654,7 @@ season,team,last_date,abs
 2027,South Alabama,2026-11-27,0.5247
 2027,South Alabama,2026-11-28,0.4588
 2027,South Alabama,2026-12-05,0.5088
+2027,South Alabama,2026-12-16,0.4944
 2027,South Carolina,2026-11-03,0.0
 2027,South Carolina,2026-11-08,0.0
 2027,South Carolina,2026-11-11,0.0
@@ -59614,6 +59676,7 @@ season,team,last_date,abs
 2027,South Carolina St.,2026-12-02,0.1281
 2027,South Carolina St.,2026-12-05,0.1645
 2027,South Carolina St.,2026-12-11,0.3611
+2027,South Carolina St.,2026-12-16,0.2246
 2027,South Dakota,2026-11-04,0.0
 2027,South Dakota,2026-11-07,0.0
 2027,South Dakota,2026-11-10,0.0
@@ -59647,6 +59710,7 @@ season,team,last_date,abs
 2027,South Florida,2026-12-02,0.0199
 2027,South Florida,2026-12-09,0.1047
 2027,South Florida,2026-12-12,0.0501
+2027,South Florida,2026-12-16,0.1172
 2027,Southeast Missouri St.,2026-11-02,0.0
 2027,Southeast Missouri St.,2026-11-08,0.0
 2027,Southeast Missouri St.,2026-11-13,0.0
@@ -59677,6 +59741,7 @@ season,team,last_date,abs
 2027,Southern,2026-11-25,-0.0197
 2027,Southern,2026-11-27,0.0239
 2027,Southern,2026-12-05,0.1398
+2027,Southern,2026-12-16,0.0383
 2027,Southern Illinois,2026-11-06,0.0
 2027,Southern Illinois,2026-11-12,0.0
 2027,Southern Illinois,2026-11-17,0.0
@@ -59696,6 +59761,7 @@ season,team,last_date,abs
 2027,Southern Indiana,2026-11-28,-0.0019
 2027,Southern Indiana,2026-12-01,0.1194
 2027,Southern Indiana,2026-12-06,0.2579
+2027,Southern Indiana,2026-12-16,0.3424
 2027,Southern Miss,2026-11-06,0.0
 2027,Southern Miss,2026-11-11,0.0
 2027,Southern Miss,2026-11-13,0.0
@@ -59728,6 +59794,7 @@ season,team,last_date,abs
 2027,St. Bonaventure,2026-12-05,-0.1129
 2027,St. Bonaventure,2026-12-09,-0.0572
 2027,St. Bonaventure,2026-12-12,0.0317
+2027,St. Bonaventure,2026-12-16,0.2133
 2027,St. John's,2026-11-02,0.0
 2027,St. John's,2026-11-08,0.0
 2027,St. John's,2026-11-11,0.0
@@ -59783,6 +59850,7 @@ season,team,last_date,abs
 2027,Stetson,2026-11-24,0.0622
 2027,Stetson,2026-12-05,-0.0134
 2027,Stetson,2026-12-14,0.0734
+2027,Stetson,2026-12-16,0.3571
 2027,Stonehill,2026-11-05,0.0
 2027,Stonehill,2026-11-09,0.0
 2027,Stonehill,2026-11-14,0.0
@@ -59811,6 +59879,7 @@ season,team,last_date,abs
 2027,Syracuse,2026-12-01,0.2336
 2027,Syracuse,2026-12-08,0.3383
 2027,Syracuse,2026-12-12,0.2909
+2027,Syracuse,2026-12-16,0.2256
 2027,TCU,2026-11-02,0.0
 2027,TCU,2026-11-06,0.0
 2027,TCU,2026-11-10,0.0
@@ -59840,6 +59909,7 @@ season,team,last_date,abs
 2027,Temple,2026-12-01,0.1076
 2027,Temple,2026-12-05,-0.0476
 2027,Temple,2026-12-12,-0.1839
+2027,Temple,2026-12-16,0.016
 2027,Tennessee,2026-11-03,0.0
 2027,Tennessee,2026-11-09,0.0
 2027,Tennessee,2026-11-13,0.0
@@ -59851,6 +59921,7 @@ season,team,last_date,abs
 2027,Tennessee,2026-12-01,-0.1368
 2027,Tennessee,2026-12-06,-0.1753
 2027,Tennessee,2026-12-11,-0.3045
+2027,Tennessee,2026-12-16,-0.3605
 2027,Tennessee Martin,2026-11-02,0.0
 2027,Tennessee Martin,2026-11-07,0.0
 2027,Tennessee Martin,2026-11-10,0.0
@@ -59861,6 +59932,7 @@ season,team,last_date,abs
 2027,Tennessee Martin,2026-12-06,0.2112
 2027,Tennessee Martin,2026-12-09,0.174
 2027,Tennessee Martin,2026-12-14,0.0288
+2027,Tennessee Martin,2026-12-16,-0.1188
 2027,Tennessee St.,2026-11-02,0.0
 2027,Tennessee St.,2026-11-13,0.0
 2027,Tennessee St.,2026-11-17,0.0
@@ -59889,6 +59961,7 @@ season,team,last_date,abs
 2027,Texas,2026-12-01,0.1136
 2027,Texas,2026-12-08,0.0852
 2027,Texas,2026-12-12,0.069
+2027,Texas,2026-12-16,0.0555
 2027,Texas A&M,2026-11-03,0.0
 2027,Texas A&M,2026-11-06,0.0
 2027,Texas A&M,2026-11-09,0.0
@@ -59918,6 +59991,7 @@ season,team,last_date,abs
 2027,Texas Southern,2026-11-29,0.1381
 2027,Texas Southern,2026-12-02,0.1226
 2027,Texas Southern,2026-12-12,-0.172
+2027,Texas Southern,2026-12-16,-0.2956
 2027,Texas St.,2026-11-02,0.0
 2027,Texas St.,2026-11-10,0.0
 2027,Texas St.,2026-11-13,0.0
@@ -59931,6 +60005,7 @@ season,team,last_date,abs
 2027,Texas St.,2026-12-05,-0.1124
 2027,Texas St.,2026-12-08,-0.0577
 2027,Texas St.,2026-12-13,0.0415
+2027,Texas St.,2026-12-16,0.0613
 2027,Texas Tech,2026-11-02,0.0
 2027,Texas Tech,2026-11-05,0.0
 2027,Texas Tech,2026-11-10,0.0
@@ -59962,6 +60037,7 @@ season,team,last_date,abs
 2027,Toledo,2026-12-05,0.0968
 2027,Toledo,2026-12-09,0.1693
 2027,Toledo,2026-12-12,0.1529
+2027,Toledo,2026-12-16,0.1392
 2027,Towson,2026-11-02,0.0
 2027,Towson,2026-11-05,0.0
 2027,Towson,2026-11-09,0.0
@@ -59982,6 +60058,7 @@ season,team,last_date,abs
 2027,Troy,2026-11-28,0.1351
 2027,Troy,2026-12-01,0.1694
 2027,Troy,2026-12-05,0.0126
+2027,Troy,2026-12-16,0.3765
 2027,Tulane,2026-11-02,0.0
 2027,Tulane,2026-11-05,0.0
 2027,Tulane,2026-11-10,0.0
@@ -60068,6 +60145,7 @@ season,team,last_date,abs
 2027,UCF,2026-12-01,0.0555
 2027,UCF,2026-12-06,0.1664
 2027,UCF,2026-12-12,0.2837
+2027,UCF,2026-12-16,0.3538
 2027,UCLA,2026-11-02,0.0
 2027,UCLA,2026-11-06,0.0
 2027,UCLA,2026-11-11,0.0
@@ -60125,6 +60203,7 @@ season,team,last_date,abs
 2027,UNC Asheville,2026-11-28,0.1395
 2027,UNC Asheville,2026-12-02,0.0594
 2027,UNC Asheville,2026-12-10,-0.0446
+2027,UNC Asheville,2026-12-16,-0.1875
 2027,UNC Greensboro,2026-11-06,0.0
 2027,UNC Greensboro,2026-11-09,0.0
 2027,UNC Greensboro,2026-11-18,0.0
@@ -60179,6 +60258,7 @@ season,team,last_date,abs
 2027,USC Upstate,2026-12-02,0.0133
 2027,USC Upstate,2026-12-05,0.118
 2027,USC Upstate,2026-12-12,-0.0696
+2027,USC Upstate,2026-12-16,-0.2277
 2027,UT Arlington,2026-11-06,0.0
 2027,UT Arlington,2026-11-08,0.0
 2027,UT Arlington,2026-11-14,0.0
@@ -60227,6 +60307,7 @@ season,team,last_date,abs
 2027,Utah,2026-12-05,-0.0183
 2027,Utah,2026-12-09,0.0942
 2027,Utah,2026-12-13,0.1482
+2027,Utah,2026-12-16,0.1198
 2027,Utah St.,2026-11-02,0.0
 2027,Utah St.,2026-11-07,0.0
 2027,Utah St.,2026-11-10,0.0
@@ -60256,6 +60337,7 @@ season,team,last_date,abs
 2027,Utah Valley,2026-12-03,0.0212
 2027,Utah Valley,2026-12-05,0.1123
 2027,Utah Valley,2026-12-12,0.2392
+2027,Utah Valley,2026-12-16,-0.0474
 2027,VCU,2026-11-02,0.0
 2027,VCU,2026-11-07,0.0
 2027,VCU,2026-11-11,0.0
@@ -60408,6 +60490,7 @@ season,team,last_date,abs
 2027,West Florida,2026-11-29,-0.0411
 2027,West Florida,2026-12-02,-0.0403
 2027,West Florida,2026-12-13,0.1302
+2027,West Florida,2026-12-16,0.3612
 2027,West Georgia,2026-11-02,0.0
 2027,West Georgia,2026-11-05,0.0
 2027,West Georgia,2026-11-11,0.0
@@ -60416,6 +60499,7 @@ season,team,last_date,abs
 2027,West Georgia,2026-11-29,-0.1665
 2027,West Georgia,2026-12-01,0.0073
 2027,West Georgia,2026-12-12,0.0696
+2027,West Georgia,2026-12-16,-0.0188
 2027,West Virginia,2026-11-02,0.0
 2027,West Virginia,2026-11-06,0.0
 2027,West Virginia,2026-11-12,0.0
@@ -60427,6 +60511,7 @@ season,team,last_date,abs
 2027,West Virginia,2026-12-05,0.0044
 2027,West Virginia,2026-12-09,-0.0862
 2027,West Virginia,2026-12-13,0.0928
+2027,West Virginia,2026-12-16,0.2205
 2027,Western Carolina,2026-11-02,0.0
 2027,Western Carolina,2026-11-07,0.0
 2027,Western Carolina,2026-11-14,0.0
@@ -60456,6 +60541,7 @@ season,team,last_date,abs
 2027,Western Kentucky,2026-12-01,0.0331
 2027,Western Kentucky,2026-12-05,-0.0403
 2027,Western Kentucky,2026-12-12,-0.0532
+2027,Western Kentucky,2026-12-16,-0.0493
 2027,Western Michigan,2026-11-02,0.0
 2027,Western Michigan,2026-11-08,0.0
 2027,Western Michigan,2026-11-12,0.0
@@ -60495,6 +60581,7 @@ season,team,last_date,abs
 2027,Winthrop,2026-12-05,-0.0192
 2027,Winthrop,2026-12-12,-0.2158
 2027,Winthrop,2026-12-14,-0.4464
+2027,Winthrop,2026-12-16,-0.3781
 2027,Wisconsin,2026-11-02,0.0
 2027,Wisconsin,2026-11-06,0.0
 2027,Wisconsin,2026-11-10,0.0
@@ -60525,6 +60612,7 @@ season,team,last_date,abs
 2027,Wright St.,2026-11-25,0.5782
 2027,Wright St.,2026-12-03,0.3634
 2027,Wright St.,2026-12-05,0.1855
+2027,Wright St.,2026-12-16,-0.1103
 2027,Wyoming,2026-11-06,0.0
 2027,Wyoming,2026-11-10,0.0
 2027,Wyoming,2026-11-14,0.0
