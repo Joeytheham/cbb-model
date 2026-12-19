@@ -33,10 +33,13 @@ from models.narrative import analyst_notes
 from models.totals import TOTAL_FEATURES, explain_total, make_totals_model, total_notes
 
 DB = "data/warehouse.duckdb"
+# Every cache below keeps only its newest entry (max_entries). The logger commits new results 6x/day and a running
+# app keeps its caches across those updates, so without a cap each refresh added another copy of the games,
+# ratings and models until Streamlit Community Cloud throttled the app for going over its memory limit.
 st.set_page_config(page_title="CBB model", layout="wide")
 
 
-@st.cache_data(show_spinner="Loading games...")
+@st.cache_data(show_spinner="Loading games...", max_entries=1)
 def load_games(db: str, raw_stamp: float = 0.0) -> pd.DataFrame:
     """raw_stamp (newest data/raw mtime) is only a cache key: new results -> reload."""
     raw = list(Path("data/raw").glob("super_sked_*.csv"))
@@ -51,7 +54,7 @@ def load_games(db: str, raw_stamp: float = 0.0) -> pd.DataFrame:
         return read_games(db)
 
 
-@st.cache_resource(show_spinner="Building leakage-safe ratings for every game (once per app start)...")
+@st.cache_resource(show_spinner="Building leakage-safe ratings for every game (once per app start)...", max_entries=1)
 def ratings_bundle(_games: pd.DataFrame, n_games: int, version: int = RATINGS_VERSION):
     """Features for every played game plus the end-of-history ratings, so new games are scored from the
     saved ratings instead of replaying all games again. n_games and version are only the cache key: a running
@@ -71,26 +74,26 @@ def ratings_bundle(_games: pd.DataFrame, n_games: int, version: int = RATINGS_VE
     return feat, st_r, st_b
 
 
-@st.cache_data(show_spinner="Running walk-forward backtest...")
+@st.cache_data(show_spinner="Running walk-forward backtest...", max_entries=1)
 def backtest(feat: pd.DataFrame) -> pd.DataFrame:
     return walk_forward(feat, features=[c for c in FEATURES if c in feat.columns])
 
 
-@st.cache_resource(show_spinner="Training on all finished games...")
+@st.cache_resource(show_spinner="Training on all finished games...", max_entries=1)
 def full_model(feat: pd.DataFrame):
     cols = [c for c in FEATURES if c in feat.columns]
     train = feat[feat[["n_h", "n_a"]].min(axis=1) >= 3]
     return make_model().fit(train[cols], train["margin"]), cols
 
 
-@st.cache_resource(show_spinner="Training the totals model on all finished games...")
+@st.cache_resource(show_spinner="Training the totals model on all finished games...", max_entries=1)
 def full_totals_model(feat: pd.DataFrame):
     cols = [c for c in TOTAL_FEATURES if c in feat.columns]
     train = feat[(feat[["n_h", "n_a"]].min(axis=1) >= 3) & feat["total"].notna()]
     return make_totals_model().fit(train[cols], train["total"]), cols
 
 
-@st.cache_resource(show_spinner=False)
+@st.cache_resource(show_spinner=False, max_entries=1)
 def season_model(feat: pd.DataFrame):
     """Model trained only on seasons before the current one: the same model walk_forward uses for this
     season, so live picks are out of sample."""
@@ -152,7 +155,7 @@ def predict_matchup(games, home, away, neutral, model, cols) -> pd.Series:
     return predict_cached(((home, away, bool(neutral)),), None).iloc[0]
 
 
-@st.cache_data(show_spinner=False, max_entries=200)
+@st.cache_data(show_spinner=False, max_entries=50)
 def predict_cached(matchups: tuple, day):
     """Cached so moving a slider or switching tabs does not replay 30,000 games again."""
     model, cols = full_model(feat)
@@ -180,7 +183,7 @@ def _fetched_store() -> list:
     return []
 
 
-@st.cache_data(ttl=900, show_spinner="Fetching live lines (1 Odds API credit)...")
+@st.cache_data(ttl=900, max_entries=4, show_spinner="Fetching live lines (1 Odds API credit)...")
 def live_snapshot(_key: str, nonce: int, markets: str = "spreads"):
     """Cached 15 min for everyone, so reloading the page does not spend credits. 1 credit per market."""
     return fetch_current(_key, markets)
@@ -399,6 +402,7 @@ with tab_today:
             hist = fetched_history()
             if not any(f[0]["snapshot_ts"].iloc[0] == fetched[0]["snapshot_ts"].iloc[0] for f in hist if len(f[0])):
                 hist.append(fetched)
+                del hist[:-48]  # keep only the newest 48 live fetches, not every one until the app restarts
         c2.caption("Each fetch uses 1 Odds API credit (free plan: 500/month; the GitHub logger uses ~372). "
                    "Results are reused for 15 minutes.")
     else:
@@ -515,6 +519,7 @@ with tab_totals:
             if not any(f[0]["snapshot_ts"].iloc[0] == fetched[0]["snapshot_ts"].iloc[0]
                        and set(f[0]["market"]) == set(fetched[0]["market"]) for f in hist if len(f[0])):
                 hist.append(fetched)
+                del hist[:-48]  # keep only the newest 48 live fetches, not every one until the app restarts
         c2.caption("Each fetch uses 1 Odds API credit (totals only; free plan: 500/month; the GitHub logger "
                    "uses ~372). Results are reused for 15 minutes.")
     else:
