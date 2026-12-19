@@ -116,9 +116,10 @@ def book_lines(snaps: pd.DataFrame, game) -> pd.DataFrame:
     return out.reset_index().sort_values("home_line")
 
 
-def line_history(snaps: pd.DataFrame, game) -> pd.DataFrame:
+def line_history(snaps: pd.DataFrame, game, prefiltered: bool = False) -> pd.DataFrame:
     """Median home spread (our orientation) at every pre-game snapshot of one game, oldest first."""
-    snaps = pregame(snaps)
+    if not prefiltered:
+        snaps = pregame(snaps)
     s = snaps[(snaps["event_id"] == game["event_id"]) & (snaps["market"] == "spreads")]
     home_name = game["odds_away"] if game["flipped"] else game["odds_home"]
     s = s[s["outcome"] == home_name].dropna(subset=["point"])
@@ -130,9 +131,10 @@ def line_history(snaps: pd.DataFrame, game) -> pd.DataFrame:
 
 def open_lines(snaps: pd.DataFrame, games: pd.DataFrame) -> pd.Series:
     """First logged median home spread per game (our orientation), aligned to games' index."""
+    snaps = pregame(snaps[snaps["event_id"].isin(games["event_id"])])  # once, not per game (was ~2.5 s/page)
     first = []
     for _, g in games.iterrows():
-        h = line_history(snaps, g)
+        h = line_history(snaps, g, prefiltered=True)
         first.append(h["home_line"].iloc[0] if len(h) else float("nan"))
     return pd.Series(first, index=games.index)
 
@@ -165,9 +167,10 @@ def book_totals(snaps: pd.DataFrame, game) -> pd.DataFrame:
     return out.reset_index().sort_values("line")
 
 
-def total_history(snaps: pd.DataFrame, game) -> pd.DataFrame:
+def total_history(snaps: pd.DataFrame, game, prefiltered: bool = False) -> pd.DataFrame:
     """Median total at every pre-game snapshot of one game, oldest first (column `line`)."""
-    snaps = pregame(snaps)
+    if not prefiltered:
+        snaps = pregame(snaps)
     s = snaps[(snaps["event_id"] == game["event_id"]) & (snaps["market"] == "totals")
               & (snaps["outcome"].str.lower() == "over")].dropna(subset=["point"])
     h = (s.groupby("snapshot_ts").agg(line=("point", "median"), n_books=("book", "nunique"))
@@ -178,8 +181,9 @@ def total_history(snaps: pd.DataFrame, game) -> pd.DataFrame:
 
 def open_totals(snaps: pd.DataFrame, games: pd.DataFrame) -> pd.Series:
     """First logged median total per game, aligned to games' index."""
+    snaps = pregame(snaps[snaps["event_id"].isin(games["event_id"])])  # once, not per game
     first = []
     for _, g in games.iterrows():
-        h = total_history(snaps, g)
+        h = total_history(snaps, g, prefiltered=True)
         first.append(h["line"].iloc[0] if len(h) else float("nan"))
     return pd.Series(first, index=games.index)
