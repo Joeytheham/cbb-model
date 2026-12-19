@@ -1,0 +1,29 @@
+# Rebuild the app's prebuilt ratings (features/bundle.py) when the feature code changes on main, so the app
+# does not have to rebuild them itself on Streamlit Cloud's small CPU. log-lines.yml also rebuilds it on every
+# data refresh. "Run workflow" button for a manual rebuild. Free.
+name: app-bundle
+on:
+  push:
+    branches: [main]
+    paths: ["features/**", "ingest/barttorvik.py", "ingest/warehouse.py", "requirements.txt"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: log-lines   # never at the same time as the logger (both upload the same file)
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m features.bundle build /tmp/app_bundle.pkl.gz
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view app-cache >/dev/null 2>&1 || gh release create app-cache --latest=false \
+            --title "App cache" --notes "Prebuilt app data, rebuilt automatically. Not a software release."
+          gh release upload app-cache /tmp/app_bundle.pkl.gz --clobber

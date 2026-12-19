@@ -17,6 +17,10 @@ walk-forward against closing spreads. See README.md for commands.
   "Totals" (same table/clicks for over/unders: market total, model total via models/totals.py explain_total,
   books, movement; own "Fetch live totals" button = 1 credit, totals only). Spreads always shown signed (-9.5, +8.5).
   Caches keep max_entries=1 (memory: the running app sees 6 results refreshes/day; uncapped caches got it throttled 2026-12-19).
+  App start does NOT build ratings (stuck on Streamlit Cloud's throttled CPU, 2026-12-19): features/bundle.py builds
+  games+feat+states into a gzip pickle; log-lines.yml (each run, before its push) and app-bundle.yml (feature code
+  pushes) upload it to release `app-cache`; app downloads it and rebuilds locally only if its key (hash of inputs,
+  feature code, pandas/numpy versions; pinned in requirements.txt) differs.
   Why panel starts with a plain-language "Analyst breakdown" (models/narrative.py, one sentence per factor >= 0.3 pts).
 - `ingest/live_lines.py`: today's lines (live Odds API call if ODDS_API_KEY in env/Streamlit secrets, else newest
   data/live CSVs + in-memory live fetches), PRE-GAME snapshots only (feed carries in-game lines), consensus home

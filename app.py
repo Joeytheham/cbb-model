@@ -22,12 +22,12 @@ from backtest import performance as perf
 from backtest.walkforward import BREAKEVEN, walk_forward
 from features.absences import add_absences, load_table
 from features import transfers
-from features.boxscore import box_features_from_state, build_box_features
+from features.boxscore import box_features_from_state
 from features.prior import add_prior, prior_table
-from features.ratings import RATINGS_VERSION, build_features, features_from_state
+from features.bundle import build_features_bundle, data_key, fetch as fetch_bundle, load_games_from_raw
+from features.ratings import features_from_state
 from ingest.live_lines import (book_lines, book_totals, consensus, line_history, open_lines, open_totals, fetch_current,
                                logged_snapshots, schedule, todays_games, total_history, totals_consensus)
-from ingest.warehouse import read_games
 from models.baseline import FEATURES, explain, make_model
 from models.narrative import analyst_notes
 from models.totals import TOTAL_FEATURES, explain_total, make_totals_model, total_notes
@@ -39,39 +39,34 @@ DB = "data/warehouse.duckdb"
 st.set_page_config(page_title="CBB model", layout="wide")
 
 
-@st.cache_data(show_spinner="Loading games...", max_entries=1)
-def load_games(db: str, raw_stamp: float = 0.0) -> pd.DataFrame:
-    """raw_stamp (newest data/raw mtime) is only a cache key: new results -> reload."""
-    raw = list(Path("data/raw").glob("super_sked_*.csv"))
-    stale = Path(db).exists() and raw and max(f.stat().st_mtime for f in raw) > Path(db).stat().st_mtime
-    if not Path(db).exists() or stale:  # e.g. on Streamlit Community Cloud, or after the daily results refresh
-        from ingest.barttorvik import load_seasons
-        years = sorted(int(p.stem.rsplit("_", 1)[1]) for p in Path("data/raw").glob("super_sked_*.csv"))
-        load_seasons(years, db)
-    try:
-        return read_games(db, "games_lines")
-    except Exception:
-        return read_games(db)
+def input_stamp() -> tuple:
+    """Modification times of every input file: cheap to read, changes whenever the logger commits new data."""
+    files = sorted(Path("data/raw").glob("super_sked_*.csv")) + [Path("data/absences.csv"), Path("data/rosters.csv")]
+    return tuple((str(f), f.stat().st_mtime) for f in files if f.exists())
 
 
-@st.cache_resource(show_spinner="Building leakage-safe ratings for every game (once per app start)...", max_entries=1)
-def ratings_bundle(_games: pd.DataFrame, n_games: int, version: int = RATINGS_VERSION):
-    """Features for every played game plus the end-of-history ratings, so new games are scored from the
-    saved ratings instead of replaying all games again. n_games and version are only the cache key: a running
-    app keeps this cache across a redeploy, so a new RATINGS_VERSION forces a rebuild in the new format."""
-    feat, st_r = build_features(_games, return_state=True)
-    st_b = None
-    if "poss" in _games.columns:
-        box, st_b = build_box_features(_games, return_state=True)
-        feat = feat.merge(box, on="game_id", how="left")
-    feat = add_prior(feat, prior_table(feat))
-    absences = load_table()  # data/absences.csv; without it abs_diff is simply not a column (not used)
-    if absences is not None:
-        feat = add_absences(feat, absences)
-    rosters = transfers.load_table()  # data/rosters.csv; without it the rost_* features are not used
-    if rosters is not None:
-        feat = transfers.add_roster(feat, rosters)
-    return feat, st_r, st_b
+@st.cache_data(show_spinner=False, max_entries=1)
+def input_key(stamp: tuple) -> str:
+    """Hash of the input files and feature code (features/bundle.py); stamp is only the cache key."""
+    return data_key()
+
+
+@st.cache_resource(show_spinner="Loading the model's ratings...", max_entries=1)
+def app_data(key: str):
+    """(games, feat, ratings state, box state). Normally downloaded ready-made: the GitHub logger builds it after
+    each results refresh (features/bundle.py), because rebuilding ~30,000 games on Streamlit Cloud's throttled CPU
+    left the app stuck. Built here only if that file is missing or was made from other data/code."""
+    b = fetch_bundle(key)
+    if b is not None:
+        return b["games"], b["feat"], b["st_r"], b["st_b"]
+    with st.spinner("Building leakage-safe ratings for every game (prebuilt file not available, takes a while)..."):
+        games = load_games_from_raw(DB)
+        return (games,) + build_features_bundle(games)
+
+
+def ratings_bundle(*_):
+    """(feat, ratings state, box state) for the current data."""
+    return app_data(input_key(input_stamp()))[1:]
 
 
 @st.cache_data(show_spinner="Running walk-forward backtest...", max_entries=1)
@@ -138,11 +133,11 @@ def predict_games(games: pd.DataFrame, matchups, model, cols, day=None) -> pd.Da
         when = max(when, pd.Timestamp(day).as_unit(when.unit))  # same unit, or later merges fail
     new = pd.DataFrame([dict(game_id=f"whatif-{i}", season=last["season"], date=when, home=h, away=a,
                              neutral=bool(nt)) for i, (h, a, nt) in enumerate(matchups)])
-    _, st_r, st_b = ratings_bundle(games, len(games), RATINGS_VERSION)
+    _, st_r, st_b = ratings_bundle()
     f = features_from_state(st_r, new)
     if st_b is not None:
         f = f.merge(box_features_from_state(st_b, new), on="game_id", how="left")
-    f = add_prior(f, prior_table(ratings_bundle(games, len(games), RATINGS_VERSION)[0]))
+    f = add_prior(f, prior_table(ratings_bundle()[0]))
     if "abs_diff" in cols:
         f = add_absences(f, load_table())
     if "rost_old_diff" in cols:
@@ -351,12 +346,12 @@ def show_total_reason(g, r):
 
 
 try:
-    games = load_games(DB, max((f.stat().st_mtime for f in Path("data/raw").glob("super_sked_*.csv")), default=0.0))
+    games = app_data(input_key(input_stamp()))[0]
 except Exception as e:
     st.error(f"Could not read {DB}: {e}\n\nBuild it first: `python -m ingest.barttorvik load 2022 2023 2024 2025 2026 2027`")
     st.stop()
 
-feat = ratings_bundle(games, len(games), RATINGS_VERSION)[0]
+feat = ratings_bundle()[0]
 preds = backtest(feat)
 preds["error"] = preds["pred_margin"] - preds["margin"]
 resid_sd = float(preds["error"].std())

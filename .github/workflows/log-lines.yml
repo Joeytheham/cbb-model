@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas duckdb
+      - run: pip install -r requirements.txt   # same packages as Streamlit Cloud: the app bundle's key holds their versions
       # named books instead of regions=us: 9 books (<= 10) bill like one region, verified 2026-12-12 (1 credit
       # per market, Pinnacle included). Pinnacle = sharp reference line for sharp-move tracking.
       - run: >
@@ -43,6 +43,20 @@ jobs:
       # roster prior (rost_*): this season's rosters from the logs just downloaded + data/player_priors.csv
       - run: python -m features.transfers refresh
         continue-on-error: true
+      # prebuilt ratings for the app (features/bundle.py): Streamlit Cloud's throttled CPU got stuck rebuilding
+      # ~30,000 games on every start. Uploaded to the "app-cache" release BEFORE the push, so the app finds a
+      # matching file as soon as it sees the new data. Free (GitHub Actions minutes + a release asset).
+      - id: bundle
+        run: python -m features.bundle build /tmp/app_bundle.pkl.gz
+        continue-on-error: true
+      - if: steps.bundle.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view app-cache >/dev/null 2>&1 || gh release create app-cache --latest=false \
+            --title "App cache" --notes "Prebuilt app data, rebuilt automatically. Not a software release."
+          gh release upload app-cache /tmp/app_bundle.pkl.gz --clobber
       - run: |
           git config user.name "odds-logger"
           git config user.email "odds-logger@users.noreply.github.com"

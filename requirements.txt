@@ -1,6 +1,6 @@
 duckdb
 scikit-learn
-pandas
-numpy
+pandas==3.0.5  # pinned: the app bundle (features/bundle.py) is a pickle, shared only between equal versions
+numpy==2.5.3
 pytest
 streamlit
