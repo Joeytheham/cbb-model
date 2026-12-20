@@ -222,7 +222,10 @@ def log_current_csv(client, csv_dir, markets="spreads") -> int:
     df = flatten(payload, now)
     os.makedirs(csv_dir, exist_ok=True)
     path = os.path.join(csv_dir, f"{now.date()}.csv")
-    df.to_csv(path, mode="a", header=not os.path.exists(path), index=False)
+    # explicit format: pandas drops the time when every value is midnight (a 00:00 UTC run),
+    # which mixes "2026-12-20" with "2026-12-20 04:16:00" in one file
+    df.to_csv(path, mode="a", header=not os.path.exists(path), index=False,
+              date_format="%Y-%m-%d %H:%M:%S")
     left, last = headers.get("x-requests-remaining", "?"), headers.get("x-requests-last", "?")
     books = ",".join(sorted(df["book"].unique())) if len(df) else "-"
     print(f"{now} logged {len(payload)} events, {len(df)} rows -> {path}; this call cost {last} credit(s); "
@@ -236,7 +239,7 @@ def read_live_csvs(csv_dir) -> pd.DataFrame:
         return pd.DataFrame(columns=COLS)
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     for c in ("snapshot_ts", "commence_time"):
-        df[c] = pd.to_datetime(df[c])
+        df[c] = pd.to_datetime(df[c], format="ISO8601")  # tolerates date-only rows from old midnight runs
     return df[COLS]
 
 
