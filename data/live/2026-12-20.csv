@@ -2453,3 +2453,1067 @@ snapshot_ts,event_id,commence_time,home_team,away_team,book,market,outcome,price
 2026-12-20 02:11:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betrivers,spreads,UC Irvine Anteaters,-125,1.5
 2026-12-20 02:11:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betrivers,totals,Over,-115,141.5
 2026-12-20 02:11:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betrivers,totals,Under,-108,141.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,fanduel,totals,Over,240,113.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,fanduel,totals,Under,-350,113.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,draftkings,spreads,Cincinnati Bearcats,-128,-12.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,draftkings,spreads,Clemson Tigers,-101,12.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,draftkings,totals,Over,-139,119.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,draftkings,totals,Under,107,119.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,betmgm,spreads,Cincinnati Bearcats,-300,-12.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,betmgm,spreads,Clemson Tigers,220,12.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,betmgm,totals,Over,-115,114.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,betmgm,totals,Under,-110,114.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,betrivers,spreads,Cincinnati Bearcats,-124,-12.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,betrivers,spreads,Clemson Tigers,-114,12.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,betrivers,totals,Over,108,116.5
+2026-12-20 04:16:00,b942d607b9ca489a11174df88b40d56a,2026-12-20 02:00:00,Clemson Tigers,Cincinnati Bearcats,betrivers,totals,Under,-157,116.5
+2026-12-20 04:16:00,39fe4c8836cc7668408387bf7569f3e0,2026-12-20 02:00:00,Tulsa Golden Hurricane,Utah State Aggies,fanduel,spreads,Tulsa Golden Hurricane,102,10.5
+2026-12-20 04:16:00,39fe4c8836cc7668408387bf7569f3e0,2026-12-20 02:00:00,Tulsa Golden Hurricane,Utah State Aggies,fanduel,spreads,Utah State Aggies,-136,-10.5
+2026-12-20 04:16:00,39fe4c8836cc7668408387bf7569f3e0,2026-12-20 02:00:00,Tulsa Golden Hurricane,Utah State Aggies,draftkings,spreads,Tulsa Golden Hurricane,-158,12.5
+2026-12-20 04:16:00,39fe4c8836cc7668408387bf7569f3e0,2026-12-20 02:00:00,Tulsa Golden Hurricane,Utah State Aggies,draftkings,spreads,Utah State Aggies,122,-12.5
+2026-12-20 04:16:00,39fe4c8836cc7668408387bf7569f3e0,2026-12-20 02:00:00,Tulsa Golden Hurricane,Utah State Aggies,betmgm,spreads,Tulsa Golden Hurricane,-155,11.5
+2026-12-20 04:16:00,39fe4c8836cc7668408387bf7569f3e0,2026-12-20 02:00:00,Tulsa Golden Hurricane,Utah State Aggies,betmgm,spreads,Utah State Aggies,118,-11.5
+2026-12-20 04:16:00,39fe4c8836cc7668408387bf7569f3e0,2026-12-20 02:00:00,Tulsa Golden Hurricane,Utah State Aggies,betmgm,totals,Over,-118,150.5
+2026-12-20 04:16:00,39fe4c8836cc7668408387bf7569f3e0,2026-12-20 02:00:00,Tulsa Golden Hurricane,Utah State Aggies,betmgm,totals,Under,-110,150.5
+2026-12-20 04:16:00,39fe4c8836cc7668408387bf7569f3e0,2026-12-20 02:00:00,Tulsa Golden Hurricane,Utah State Aggies,pinnacle,spreads,Tulsa Golden Hurricane,-115,9.5
+2026-12-20 04:16:00,39fe4c8836cc7668408387bf7569f3e0,2026-12-20 02:00:00,Tulsa Golden Hurricane,Utah State Aggies,pinnacle,spreads,Utah State Aggies,-110,-9.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,fanduel,spreads,BYU Cougars,-108,-1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,fanduel,spreads,San Diego St Aztecs,-122,1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,fanduel,totals,Over,-106,154.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,fanduel,totals,Under,-125,154.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,draftkings,spreads,BYU Cougars,-121,-1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,draftkings,spreads,San Diego St Aztecs,-107,1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,draftkings,totals,Over,-109,154.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,draftkings,totals,Under,-118,154.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,betmgm,spreads,BYU Cougars,-115,-1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,betmgm,spreads,San Diego St Aztecs,-110,1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,betmgm,totals,Over,-118,154.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,betmgm,totals,Under,-110,154.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,betrivers,spreads,BYU Cougars,-129,-1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,betrivers,spreads,San Diego St Aztecs,-110,1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,betrivers,totals,Over,-115,155.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,betrivers,totals,Under,-125,155.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,pinnacle,spreads,BYU Cougars,-119,-2.0
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,pinnacle,spreads,San Diego St Aztecs,-106,2.0
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,pinnacle,totals,Over,-112,156.0
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,pinnacle,totals,Under,-112,156.0
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,bovada,spreads,BYU Cougars,-110,-1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,bovada,spreads,San Diego St Aztecs,-120,1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,bovada,totals,Over,-115,154.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,bovada,totals,Under,-115,154.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,mybookieag,spreads,BYU Cougars,-111,-1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,mybookieag,spreads,San Diego St Aztecs,-111,1.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,mybookieag,totals,Over,-118,153.5
+2026-12-20 04:16:00,7dc75447d34388632fb0c1557ee919d0,2026-12-20 03:00:00,San Diego St Aztecs,BYU Cougars,mybookieag,totals,Under,-105,153.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,fanduel,spreads,Baylor Bears,-106,-5.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,fanduel,spreads,Washington Huskies,-125,5.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,fanduel,totals,Over,-110,136.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,fanduel,totals,Under,-120,136.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,draftkings,spreads,Baylor Bears,-112,-4.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,draftkings,spreads,Washington Huskies,-116,4.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,draftkings,totals,Over,-113,134.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,draftkings,totals,Under,-114,134.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,betmgm,spreads,Baylor Bears,-125,-4.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,betmgm,spreads,Washington Huskies,-105,4.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,betmgm,totals,Over,-105,134.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,betmgm,totals,Under,-125,134.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,betrivers,spreads,Baylor Bears,-132,-4.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,betrivers,spreads,Washington Huskies,-108,4.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,betrivers,totals,Over,-121,134.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,betrivers,totals,Under,-120,134.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,pinnacle,spreads,Baylor Bears,-112,-4.0
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,pinnacle,spreads,Washington Huskies,-104,4.0
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,pinnacle,totals,Over,-101,135.0
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,pinnacle,totals,Under,-116,135.0
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,mybookieag,spreads,Baylor Bears,-111,-5.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,mybookieag,spreads,Washington Huskies,-111,5.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,mybookieag,totals,Over,-111,134.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,mybookieag,totals,Under,-111,134.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,bovada,spreads,Baylor Bears,-110,-5.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,bovada,spreads,Washington Huskies,-120,5.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,bovada,totals,Over,-115,135.5
+2026-12-20 04:16:00,1361e6368dd031f64992a6d73986af66,2026-12-20 03:00:00,Washington Huskies,Baylor Bears,bovada,totals,Under,-115,135.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,fanduel,spreads,Army Knights,-110,23.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,fanduel,spreads,Rutgers Scarlet Knights,-110,-23.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,fanduel,totals,Over,-110,149.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,fanduel,totals,Under,-110,149.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betonlineag,spreads,Army Knights,-115,23.0
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betonlineag,spreads,Rutgers Scarlet Knights,-105,-23.0
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betonlineag,totals,Over,-110,151.0
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betonlineag,totals,Under,-110,151.0
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,lowvig,spreads,Army Knights,-111,23.0
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,lowvig,spreads,Rutgers Scarlet Knights,-101,-23.0
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,lowvig,totals,Over,-108,151.0
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,lowvig,totals,Under,-108,151.0
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,draftkings,spreads,Army Knights,-113,23.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,draftkings,spreads,Rutgers Scarlet Knights,-107,-23.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,draftkings,totals,Over,-110,150.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,draftkings,totals,Under,-110,150.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betmgm,spreads,Army Knights,-115,23.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betmgm,spreads,Rutgers Scarlet Knights,-105,-23.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betmgm,totals,Over,-110,150.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betmgm,totals,Under,-110,150.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,bovada,spreads,Army Knights,-115,23.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,bovada,spreads,Rutgers Scarlet Knights,-105,-23.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,bovada,totals,Over,-110,150.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,bovada,totals,Under,-110,150.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betrivers,spreads,Army Knights,-114,23.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betrivers,spreads,Rutgers Scarlet Knights,-109,-23.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betrivers,totals,Over,-109,150.5
+2026-12-20 04:16:00,f5517d1d967bd6d1d706b268340eb128,2026-12-20 17:00:00,Rutgers Scarlet Knights,Army Knights,betrivers,totals,Under,-114,150.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betonlineag,spreads,Boston College Eagles,-110,-25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betonlineag,spreads,New Haven Chargers,-110,25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betonlineag,totals,Over,-115,127.0
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betonlineag,totals,Under,-105,127.0
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,lowvig,spreads,Boston College Eagles,-106,-25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,lowvig,spreads,New Haven Chargers,-106,25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,lowvig,totals,Over,-113,127.0
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,lowvig,totals,Under,-103,127.0
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,draftkings,spreads,Boston College Eagles,-109,-25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,draftkings,spreads,New Haven Chargers,-111,25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,draftkings,totals,Over,-116,126.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,draftkings,totals,Under,-105,126.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,bovada,spreads,Boston College Eagles,-110,-25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,bovada,spreads,New Haven Chargers,-110,25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,bovada,totals,Over,-115,126.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,bovada,totals,Under,-105,126.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betmgm,spreads,Boston College Eagles,-105,-25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betmgm,spreads,New Haven Chargers,-115,25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betmgm,totals,Over,-105,127.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betmgm,totals,Under,-115,127.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betrivers,spreads,Boston College Eagles,-105,-25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betrivers,spreads,New Haven Chargers,-120,25.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betrivers,totals,Over,106,128.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,betrivers,totals,Under,-132,128.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,fanduel,spreads,Boston College Eagles,-110,-24.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,fanduel,spreads,New Haven Chargers,-110,24.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,fanduel,totals,Over,-115,126.5
+2026-12-20 04:16:00,d6b9178ecd24447f55d27c67afa72de8,2026-12-20 17:00:00,Boston College Eagles,New Haven Chargers,fanduel,totals,Under,-105,126.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betonlineag,spreads,Colgate Raiders,-110,3.0
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betonlineag,spreads,Siena Saints,-110,-3.0
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betonlineag,totals,Over,-110,161.0
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betonlineag,totals,Under,-110,161.0
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,lowvig,spreads,Colgate Raiders,-106,3.0
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,lowvig,spreads,Siena Saints,-106,-3.0
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,lowvig,totals,Over,-108,161.0
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,lowvig,totals,Under,-108,161.0
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,draftkings,spreads,Colgate Raiders,-115,3.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,draftkings,spreads,Siena Saints,-105,-3.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,draftkings,totals,Over,-113,160.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,draftkings,totals,Under,-107,160.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betmgm,spreads,Colgate Raiders,-105,2.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betmgm,spreads,Siena Saints,-115,-2.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betmgm,totals,Over,-115,160.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betmgm,totals,Under,-105,160.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,bovada,spreads,Colgate Raiders,-105,3.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,bovada,spreads,Siena Saints,-115,-3.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,bovada,totals,Over,-110,160.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,bovada,totals,Under,-110,160.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betrivers,spreads,Colgate Raiders,100,2.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betrivers,spreads,Siena Saints,-122,-2.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betrivers,totals,Over,-115,162.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,betrivers,totals,Under,-108,162.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,fanduel,spreads,Colgate Raiders,-120,3.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,fanduel,spreads,Siena Saints,-102,-3.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,fanduel,totals,Over,-110,160.5
+2026-12-20 04:16:00,60e7e52be7e482cdd76b83aa556d8f51,2026-12-20 17:00:00,Colgate Raiders,Siena Saints,fanduel,totals,Under,-110,160.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betonlineag,spreads,Boston Univ. Terriers,-110,-1.0
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betonlineag,spreads,UMass Lowell River Hawks,-110,1.0
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betonlineag,totals,Over,-110,140.0
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betonlineag,totals,Under,-110,140.0
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,lowvig,spreads,Boston Univ. Terriers,-106,-1.0
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,lowvig,spreads,UMass Lowell River Hawks,-106,1.0
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,lowvig,totals,Over,-108,140.0
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,lowvig,totals,Under,-108,140.0
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,draftkings,spreads,Boston Univ. Terriers,-105,-1.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,draftkings,spreads,UMass Lowell River Hawks,-115,1.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,draftkings,totals,Over,-113,139.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,draftkings,totals,Under,-107,139.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,bovada,spreads,Boston Univ. Terriers,-105,-1.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,bovada,spreads,UMass Lowell River Hawks,-115,1.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,bovada,totals,Over,-115,139.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,bovada,totals,Under,-105,139.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betmgm,spreads,Boston Univ. Terriers,-102,-1.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betmgm,spreads,UMass Lowell River Hawks,-118,1.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betmgm,totals,Over,-105,140.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betmgm,totals,Under,-115,140.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betrivers,spreads,Boston Univ. Terriers,-108,-1.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betrivers,spreads,UMass Lowell River Hawks,-115,1.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betrivers,totals,Over,-108,140.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,betrivers,totals,Under,-115,140.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,fanduel,spreads,Boston Univ. Terriers,100,-1.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,fanduel,spreads,UMass Lowell River Hawks,-122,1.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,fanduel,totals,Over,-115,140.5
+2026-12-20 04:16:00,ac0730cb82de8d0cbd5cb294ac1813a1,2026-12-20 18:00:00,UMass Lowell River Hawks,Boston Univ. Terriers,fanduel,totals,Under,-105,140.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betonlineag,spreads,Bryant Bulldogs,-110,1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betonlineag,spreads,Delaware Blue Hens,-110,-1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betonlineag,totals,Over,-110,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betonlineag,totals,Under,-110,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,lowvig,spreads,Bryant Bulldogs,-106,1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,lowvig,spreads,Delaware Blue Hens,-106,-1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,lowvig,totals,Over,-108,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,lowvig,totals,Under,-108,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,draftkings,spreads,Bryant Bulldogs,-107,1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,draftkings,spreads,Delaware Blue Hens,-113,-1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,draftkings,totals,Over,-110,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,draftkings,totals,Under,-109,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betmgm,spreads,Bryant Bulldogs,-105,1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betmgm,spreads,Delaware Blue Hens,-115,-1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betmgm,totals,Over,-105,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betmgm,totals,Under,-115,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,bovada,spreads,Bryant Bulldogs,-105,1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,bovada,spreads,Delaware Blue Hens,-115,-1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,bovada,totals,Over,-110,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,bovada,totals,Under,-110,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betrivers,spreads,Bryant Bulldogs,-112,1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betrivers,spreads,Delaware Blue Hens,-112,-1.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betrivers,totals,Over,-113,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,betrivers,totals,Under,-109,136.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,fanduel,spreads,Bryant Bulldogs,-110,2.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,fanduel,spreads,Delaware Blue Hens,-110,-2.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,fanduel,totals,Over,-115,135.5
+2026-12-20 04:16:00,37c703451a95daf55f049520ba3d1f49,2026-12-20 18:00:00,Bryant Bulldogs,Delaware Blue Hens,fanduel,totals,Under,-105,135.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betonlineag,spreads,Florida St Seminoles,-105,12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betonlineag,spreads,Houston Cougars,-115,-12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betonlineag,totals,Over,-110,149.0
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betonlineag,totals,Under,-110,149.0
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,lowvig,spreads,Florida St Seminoles,-101,12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,lowvig,spreads,Houston Cougars,-111,-12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,lowvig,totals,Over,-108,149.0
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,lowvig,totals,Under,-108,149.0
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,fanduel,spreads,Florida St Seminoles,-110,12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,fanduel,spreads,Houston Cougars,-110,-12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,fanduel,totals,Over,-110,150.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,fanduel,totals,Under,-110,150.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,draftkings,spreads,Florida St Seminoles,-108,12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,draftkings,spreads,Houston Cougars,-112,-12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,draftkings,totals,Over,-109,149.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,draftkings,totals,Under,-111,149.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,bovada,spreads,Florida St Seminoles,-105,12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,bovada,spreads,Houston Cougars,-115,-12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,bovada,totals,Over,-110,150.0
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,bovada,totals,Under,-110,150.0
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betmgm,spreads,Florida St Seminoles,-110,12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betmgm,spreads,Houston Cougars,-110,-12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betmgm,totals,Over,-110,149.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betmgm,totals,Under,-110,149.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betrivers,spreads,Florida St Seminoles,-108,12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betrivers,spreads,Houston Cougars,-115,-12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betrivers,totals,Over,-113,150.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,betrivers,totals,Under,-110,150.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,pinnacle,spreads,Florida St Seminoles,-105,12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,pinnacle,spreads,Houston Cougars,-111,-12.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,pinnacle,totals,Over,-102,150.5
+2026-12-20 04:16:00,47756232234ebaa20f75b8594e18a3a5,2026-12-20 18:00:00,Florida St Seminoles,Houston Cougars,pinnacle,totals,Under,-119,150.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betonlineag,spreads,Manhattan Jaspers,-110,2.0
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betonlineag,spreads,New Hampshire Wildcats,-110,-2.0
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betonlineag,totals,Over,-110,144.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betonlineag,totals,Under,-110,144.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,lowvig,spreads,Manhattan Jaspers,-106,2.0
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,lowvig,spreads,New Hampshire Wildcats,-106,-2.0
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,lowvig,totals,Over,-108,144.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,lowvig,totals,Under,-108,144.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,draftkings,spreads,Manhattan Jaspers,-106,1.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,draftkings,spreads,New Hampshire Wildcats,-114,-1.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,draftkings,totals,Over,-109,144.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,draftkings,totals,Under,-111,144.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betmgm,spreads,Manhattan Jaspers,-115,2.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betmgm,spreads,New Hampshire Wildcats,-105,-2.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betmgm,totals,Over,-110,144.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betmgm,totals,Under,-110,144.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,bovada,spreads,Manhattan Jaspers,-105,1.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,bovada,spreads,New Hampshire Wildcats,-115,-1.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,bovada,totals,Over,-110,142.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,bovada,totals,Under,-110,142.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betrivers,spreads,Manhattan Jaspers,-103,1.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betrivers,spreads,New Hampshire Wildcats,-121,-1.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betrivers,totals,Over,100,145.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,betrivers,totals,Under,-122,145.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,fanduel,spreads,Manhattan Jaspers,-110,2.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,fanduel,spreads,New Hampshire Wildcats,-110,-2.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,fanduel,totals,Over,-115,142.5
+2026-12-20 04:16:00,303300ec1c3c832259f8751b1fddf075,2026-12-20 18:00:00,New Hampshire Wildcats,Manhattan Jaspers,fanduel,totals,Under,-105,142.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betonlineag,spreads,Northwestern Wildcats,-110,16.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betonlineag,spreads,Oklahoma St Cowboys,-110,-16.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betonlineag,totals,Over,-110,149.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betonlineag,totals,Under,-110,149.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,lowvig,spreads,Northwestern Wildcats,-106,16.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,lowvig,spreads,Oklahoma St Cowboys,-106,-16.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,lowvig,totals,Over,-108,149.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,lowvig,totals,Under,-108,149.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,fanduel,spreads,Northwestern Wildcats,-110,16.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,fanduel,spreads,Oklahoma St Cowboys,-110,-16.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,fanduel,totals,Over,-110,148.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,fanduel,totals,Under,-110,148.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,draftkings,spreads,Northwestern Wildcats,-118,16.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,draftkings,spreads,Oklahoma St Cowboys,-102,-16.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,draftkings,totals,Over,-112,148.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,draftkings,totals,Under,-108,148.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,bovada,spreads,Northwestern Wildcats,-110,16.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,bovada,spreads,Oklahoma St Cowboys,-110,-16.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,bovada,totals,Over,-110,148.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,bovada,totals,Under,-110,148.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betrivers,spreads,Northwestern Wildcats,-137,16.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betrivers,spreads,Oklahoma St Cowboys,112,-16.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betrivers,totals,Over,-109,148.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betrivers,totals,Under,-114,148.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betmgm,spreads,Northwestern Wildcats,-115,16.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betmgm,spreads,Oklahoma St Cowboys,-105,-16.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betmgm,totals,Over,-110,148.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,betmgm,totals,Under,-110,148.5
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,pinnacle,spreads,Northwestern Wildcats,-109,16.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,pinnacle,spreads,Oklahoma St Cowboys,-107,-16.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,pinnacle,totals,Over,-115,148.0
+2026-12-20 04:16:00,ad2793c4c155c70740b41e34a0e2761b,2026-12-20 18:00:00,Oklahoma St Cowboys,Northwestern Wildcats,pinnacle,totals,Under,-105,148.0
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betonlineag,spreads,Alcorn St Braves,-115,37.0
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betonlineag,spreads,Minnesota Golden Gophers,-105,-37.0
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betonlineag,totals,Over,-110,151.0
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betonlineag,totals,Under,-110,151.0
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,lowvig,spreads,Alcorn St Braves,-111,37.0
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,lowvig,spreads,Minnesota Golden Gophers,-101,-37.0
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,lowvig,totals,Over,-108,151.0
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,lowvig,totals,Under,-108,151.0
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,draftkings,spreads,Alcorn St Braves,-108,36.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,draftkings,spreads,Minnesota Golden Gophers,-112,-36.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,draftkings,totals,Over,-110,150.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,draftkings,totals,Under,-110,150.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,bovada,spreads,Alcorn St Braves,-110,36.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,bovada,spreads,Minnesota Golden Gophers,-110,-36.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,bovada,totals,Over,-110,150.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,bovada,totals,Under,-110,150.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betmgm,spreads,Alcorn St Braves,-105,36.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betmgm,spreads,Minnesota Golden Gophers,-115,-36.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betmgm,totals,Over,-110,150.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betmgm,totals,Under,-110,150.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betrivers,spreads,Alcorn St Braves,-114,37.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betrivers,spreads,Minnesota Golden Gophers,-109,-37.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betrivers,totals,Over,-109,150.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,betrivers,totals,Under,-114,150.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,fanduel,spreads,Alcorn St Braves,-110,36.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,fanduel,spreads,Minnesota Golden Gophers,-110,-36.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,fanduel,totals,Over,-115,149.5
+2026-12-20 04:16:00,817a583abd074a8eaf2cc85d54539bed,2026-12-20 19:00:00,Minnesota Golden Gophers,Alcorn St Braves,fanduel,totals,Under,-105,149.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betonlineag,spreads,Central Connecticut St Blue Devils,-110,17.0
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betonlineag,spreads,Fordham Rams,-110,-17.0
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betonlineag,totals,Over,-115,137.0
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betonlineag,totals,Under,-105,137.0
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,lowvig,spreads,Central Connecticut St Blue Devils,-106,17.0
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,lowvig,spreads,Fordham Rams,-106,-17.0
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,lowvig,totals,Over,-113,137.0
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,lowvig,totals,Under,-103,137.0
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,draftkings,spreads,Central Connecticut St Blue Devils,-103,16.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,draftkings,spreads,Fordham Rams,-117,-16.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,draftkings,totals,Over,-109,137.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,draftkings,totals,Under,-111,137.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,bovada,spreads,Central Connecticut St Blue Devils,-105,16.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,bovada,spreads,Fordham Rams,-115,-16.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,bovada,totals,Over,-110,137.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,bovada,totals,Under,-110,137.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betmgm,spreads,Central Connecticut St Blue Devils,-105,16.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betmgm,spreads,Fordham Rams,-115,-16.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betmgm,totals,Over,-105,137.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betmgm,totals,Under,-115,137.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betrivers,spreads,Central Connecticut St Blue Devils,-129,17.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betrivers,spreads,Fordham Rams,104,-17.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betrivers,totals,Over,-110,137.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,betrivers,totals,Under,-113,137.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,fanduel,spreads,Central Connecticut St Blue Devils,-110,16.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,fanduel,spreads,Fordham Rams,-110,-16.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,fanduel,totals,Over,-115,136.5
+2026-12-20 04:16:00,b2ef9c3d81a908f6eff76166e4c65370,2026-12-20 19:00:00,Fordham Rams,Central Connecticut St Blue Devils,fanduel,totals,Under,-105,136.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betonlineag,spreads,Dartmouth Big Green,-110,-3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betonlineag,spreads,Sacred Heart Pioneers,-110,3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betonlineag,totals,Over,-110,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betonlineag,totals,Under,-110,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,lowvig,spreads,Dartmouth Big Green,-106,-3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,lowvig,spreads,Sacred Heart Pioneers,-106,3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,lowvig,totals,Over,-108,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,lowvig,totals,Under,-108,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,fanduel,spreads,Dartmouth Big Green,-120,-3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,fanduel,spreads,Sacred Heart Pioneers,-102,3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,fanduel,totals,Over,-110,155.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,fanduel,totals,Under,-110,155.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,draftkings,spreads,Dartmouth Big Green,-112,-3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,draftkings,spreads,Sacred Heart Pioneers,-108,3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,draftkings,totals,Over,-109,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,draftkings,totals,Under,-110,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,bovada,spreads,Dartmouth Big Green,-115,-3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,bovada,spreads,Sacred Heart Pioneers,-105,3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,bovada,totals,Over,-110,155.0
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,bovada,totals,Under,-110,155.0
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betmgm,spreads,Dartmouth Big Green,-115,-3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betmgm,spreads,Sacred Heart Pioneers,-105,3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betmgm,totals,Over,-115,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betmgm,totals,Under,-105,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betrivers,spreads,Dartmouth Big Green,-115,-3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betrivers,spreads,Sacred Heart Pioneers,-108,3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betrivers,totals,Over,-107,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,betrivers,totals,Under,-117,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,pinnacle,spreads,Dartmouth Big Green,-112,-3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,pinnacle,spreads,Sacred Heart Pioneers,-106,3.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,pinnacle,totals,Over,-117,154.5
+2026-12-20 04:16:00,1d7b74fd6cf4da14972de5be8b1be3c5,2026-12-20 19:00:00,Dartmouth Big Green,Sacred Heart Pioneers,pinnacle,totals,Under,-105,154.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betonlineag,spreads,Duquesne Dukes,-110,-16.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betonlineag,spreads,Niagara Purple Eagles,-110,16.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betonlineag,totals,Over,-110,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betonlineag,totals,Under,-110,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,lowvig,spreads,Duquesne Dukes,-106,-16.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,lowvig,spreads,Niagara Purple Eagles,-106,16.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,lowvig,totals,Over,-108,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,lowvig,totals,Under,-108,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,fanduel,spreads,Duquesne Dukes,-120,-16.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,fanduel,spreads,Niagara Purple Eagles,-102,16.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,fanduel,totals,Over,-115,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,fanduel,totals,Under,-105,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,draftkings,spreads,Duquesne Dukes,-105,-17.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,draftkings,spreads,Niagara Purple Eagles,-115,17.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,draftkings,totals,Over,-105,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,draftkings,totals,Under,-115,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,bovada,spreads,Duquesne Dukes,-115,-17.0
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,bovada,spreads,Niagara Purple Eagles,-105,17.0
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,bovada,totals,Over,-110,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,bovada,totals,Under,-110,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betmgm,spreads,Duquesne Dukes,-118,-16.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betmgm,spreads,Niagara Purple Eagles,-102,16.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betmgm,totals,Over,-110,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betmgm,totals,Under,-110,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betrivers,spreads,Duquesne Dukes,-137,-15.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betrivers,spreads,Niagara Purple Eagles,112,15.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betrivers,totals,Over,-117,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,betrivers,totals,Under,-107,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,pinnacle,spreads,Duquesne Dukes,-112,-17.0
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,pinnacle,spreads,Niagara Purple Eagles,-106,17.0
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,pinnacle,totals,Over,-111,141.5
+2026-12-20 04:16:00,6b53741c34c951fa201ca55032aa1afe,2026-12-20 19:00:00,Duquesne Dukes,Niagara Purple Eagles,pinnacle,totals,Under,-111,141.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betonlineag,spreads,Florida Int'l Golden Panthers,-110,-10.0
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betonlineag,spreads,Lehigh Mountain Hawks,-110,10.0
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betonlineag,totals,Over,-115,155.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betonlineag,totals,Under,-105,155.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,lowvig,spreads,Florida Int'l Golden Panthers,-106,-10.0
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,lowvig,spreads,Lehigh Mountain Hawks,-106,10.0
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,lowvig,totals,Over,-113,155.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,lowvig,totals,Under,-103,155.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,draftkings,spreads,Florida Int'l Golden Panthers,-110,-10.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,draftkings,spreads,Lehigh Mountain Hawks,-110,10.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,draftkings,totals,Over,-108,156.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,draftkings,totals,Under,-112,156.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,bovada,spreads,Florida Int'l Golden Panthers,-110,-10.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,bovada,spreads,Lehigh Mountain Hawks,-110,10.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,bovada,totals,Over,-110,156.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,bovada,totals,Under,-110,156.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betmgm,spreads,Florida Int'l Golden Panthers,-105,-10.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betmgm,spreads,Lehigh Mountain Hawks,-115,10.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betmgm,totals,Over,-110,156.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betmgm,totals,Under,-110,156.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betrivers,spreads,Florida Int'l Golden Panthers,112,-11.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betrivers,spreads,Lehigh Mountain Hawks,-137,11.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betrivers,totals,Over,-118,155.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,betrivers,totals,Under,-106,155.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,fanduel,spreads,Florida Int'l Golden Panthers,-105,-10.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,fanduel,spreads,Lehigh Mountain Hawks,-115,10.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,fanduel,totals,Over,-115,156.5
+2026-12-20 04:16:00,02b9ec636eb8b77d24bc74e71ad60ad8,2026-12-20 19:00:00,Florida Int'l Golden Panthers,Lehigh Mountain Hawks,fanduel,totals,Under,-105,156.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betonlineag,spreads,Gardner-Webb Bulldogs,-110,30.0
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betonlineag,spreads,Georgia Bulldogs,-110,-30.0
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betonlineag,totals,Over,-110,152.0
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betonlineag,totals,Under,-110,152.0
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,lowvig,spreads,Gardner-Webb Bulldogs,-106,30.0
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,lowvig,spreads,Georgia Bulldogs,-106,-30.0
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,lowvig,totals,Over,-108,152.0
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,lowvig,totals,Under,-108,152.0
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,draftkings,spreads,Gardner-Webb Bulldogs,-107,30.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,draftkings,spreads,Georgia Bulldogs,-113,-30.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,draftkings,totals,Over,-110,151.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,draftkings,totals,Under,-110,151.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,bovada,spreads,Gardner-Webb Bulldogs,-105,30.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,bovada,spreads,Georgia Bulldogs,-115,-30.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,bovada,totals,Over,-110,151.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,bovada,totals,Under,-110,151.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betmgm,spreads,Gardner-Webb Bulldogs,-110,30.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betmgm,spreads,Georgia Bulldogs,-110,-30.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betmgm,totals,Over,-110,151.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betmgm,totals,Under,-110,151.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betrivers,spreads,Gardner-Webb Bulldogs,-110,30.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betrivers,spreads,Georgia Bulldogs,-113,-30.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betrivers,totals,Over,-110,152.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,betrivers,totals,Under,-112,152.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,fanduel,spreads,Gardner-Webb Bulldogs,-110,30.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,fanduel,spreads,Georgia Bulldogs,-110,-30.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,fanduel,totals,Over,-110,151.5
+2026-12-20 04:16:00,ef50f1a2165a925e882247880402b131,2026-12-20 19:00:00,Georgia Bulldogs,Gardner-Webb Bulldogs,fanduel,totals,Under,-110,151.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betonlineag,spreads,Idaho State Bengals,-110,8.0
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betonlineag,spreads,North Dakota St Bison,-110,-8.0
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betonlineag,totals,Over,-110,154.0
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betonlineag,totals,Under,-110,154.0
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,lowvig,spreads,Idaho State Bengals,-106,8.0
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,lowvig,spreads,North Dakota St Bison,-106,-8.0
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,lowvig,totals,Over,-108,154.0
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,lowvig,totals,Under,-108,154.0
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,fanduel,spreads,Idaho State Bengals,-102,7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,fanduel,spreads,North Dakota St Bison,-120,-7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,fanduel,totals,Over,-110,153.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,fanduel,totals,Under,-110,153.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,draftkings,spreads,Idaho State Bengals,-104,7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,draftkings,spreads,North Dakota St Bison,-116,-7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,draftkings,totals,Over,-113,153.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,draftkings,totals,Under,-107,153.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,bovada,spreads,Idaho State Bengals,-110,7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,bovada,spreads,North Dakota St Bison,-110,-7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,bovada,totals,Over,-105,153.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,bovada,totals,Under,-115,153.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betmgm,spreads,Idaho State Bengals,-102,7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betmgm,spreads,North Dakota St Bison,-118,-7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betmgm,totals,Over,-110,153.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betmgm,totals,Under,-110,153.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betrivers,spreads,Idaho State Bengals,-112,7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betrivers,spreads,North Dakota St Bison,-110,-7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betrivers,totals,Over,-112,152.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,betrivers,totals,Under,-112,152.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,pinnacle,spreads,Idaho State Bengals,-107,7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,pinnacle,spreads,North Dakota St Bison,-111,-7.5
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,pinnacle,totals,Over,-115,153.0
+2026-12-20 04:16:00,942b4f153f95b8070bcf3e3251755c54,2026-12-20 19:00:00,North Dakota St Bison,Idaho State Bengals,pinnacle,totals,Under,-107,153.0
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betonlineag,spreads,Robert Morris Colonials,-110,1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betonlineag,spreads,Vermont Catamounts,-110,-1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betonlineag,totals,Over,-110,133.0
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betonlineag,totals,Under,-110,133.0
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,lowvig,spreads,Robert Morris Colonials,-106,1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,lowvig,spreads,Vermont Catamounts,-106,-1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,lowvig,totals,Over,-108,133.0
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,lowvig,totals,Under,-108,133.0
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,draftkings,spreads,Robert Morris Colonials,-110,1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,draftkings,spreads,Vermont Catamounts,-110,-1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,draftkings,totals,Over,-108,133.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,draftkings,totals,Under,-112,133.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,bovada,spreads,Robert Morris Colonials,-110,1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,bovada,spreads,Vermont Catamounts,-110,-1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,bovada,totals,Over,-110,133.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,bovada,totals,Under,-110,133.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betmgm,spreads,Robert Morris Colonials,-110,1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betmgm,spreads,Vermont Catamounts,-110,-1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betmgm,totals,Over,-105,133.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betmgm,totals,Under,-115,133.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betrivers,spreads,Robert Morris Colonials,-108,1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betrivers,spreads,Vermont Catamounts,-115,-1.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betrivers,totals,Over,-110,132.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,betrivers,totals,Under,-113,132.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,fanduel,spreads,Robert Morris Colonials,-120,2.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,fanduel,spreads,Vermont Catamounts,-102,-2.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,fanduel,totals,Over,-110,133.5
+2026-12-20 04:16:00,c9e9b904abc5274c67d24446fce4607a,2026-12-20 19:00:00,Robert Morris Colonials,Vermont Catamounts,fanduel,totals,Under,-110,133.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betonlineag,spreads,California Golden Bears,-110,-24.0
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betonlineag,spreads,Southern Jaguars,-110,24.0
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betonlineag,totals,Over,-110,157.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betonlineag,totals,Under,-110,157.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,lowvig,spreads,California Golden Bears,-106,-24.0
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,lowvig,spreads,Southern Jaguars,-106,24.0
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,lowvig,totals,Over,-108,157.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,lowvig,totals,Under,-108,157.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,draftkings,spreads,California Golden Bears,-111,-23.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,draftkings,spreads,Southern Jaguars,-109,23.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,draftkings,totals,Over,-112,158.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,draftkings,totals,Under,-108,158.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betmgm,spreads,California Golden Bears,-115,-23.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betmgm,spreads,Southern Jaguars,-105,23.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betmgm,totals,Over,-105,158.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betmgm,totals,Under,-115,158.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,bovada,spreads,California Golden Bears,-110,-23.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,bovada,spreads,Southern Jaguars,-110,23.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,bovada,totals,Over,-110,158.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,bovada,totals,Under,-110,158.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betrivers,spreads,California Golden Bears,-104,-24.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betrivers,spreads,Southern Jaguars,-121,24.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betrivers,totals,Over,-109,158.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,betrivers,totals,Under,-114,158.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,fanduel,spreads,California Golden Bears,-110,-23.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,fanduel,spreads,Southern Jaguars,-110,23.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,fanduel,totals,Over,-110,155.5
+2026-12-20 04:16:00,e1450486d9646a2b4b62038869b4655c,2026-12-20 20:00:00,California Golden Bears,Southern Jaguars,fanduel,totals,Under,-110,155.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betonlineag,spreads,Jackson St Tigers,-110,30.0
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betonlineag,spreads,Saint Louis Billikens,-110,-30.0
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betonlineag,totals,Over,-110,159.0
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betonlineag,totals,Under,-110,159.0
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,lowvig,spreads,Jackson St Tigers,-106,30.0
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,lowvig,spreads,Saint Louis Billikens,-106,-30.0
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,lowvig,totals,Over,-108,159.0
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,lowvig,totals,Under,-108,159.0
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,draftkings,spreads,Jackson St Tigers,-115,30.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,draftkings,spreads,Saint Louis Billikens,-105,-30.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,draftkings,totals,Over,-109,159.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,draftkings,totals,Under,-111,159.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betmgm,spreads,Jackson St Tigers,-110,30.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betmgm,spreads,Saint Louis Billikens,-110,-30.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betmgm,totals,Over,-110,159.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betmgm,totals,Under,-110,159.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,bovada,spreads,Jackson St Tigers,-115,30.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,bovada,spreads,Saint Louis Billikens,-105,-30.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,bovada,totals,Over,-110,159.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,bovada,totals,Under,-110,159.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betrivers,spreads,Jackson St Tigers,-112,30.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betrivers,spreads,Saint Louis Billikens,-112,-30.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betrivers,totals,Over,-112,160.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,betrivers,totals,Under,-112,160.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,fanduel,spreads,Jackson St Tigers,-102,29.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,fanduel,spreads,Saint Louis Billikens,-118,-29.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,fanduel,totals,Over,-115,159.5
+2026-12-20 04:16:00,8c58e17cbba724fcb509fdea42736870,2026-12-20 20:00:00,Saint Louis Billikens,Jackson St Tigers,fanduel,totals,Under,-105,159.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betonlineag,spreads,UConn Huskies,-110,-4.0
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betonlineag,spreads,Virginia Cavaliers,-110,4.0
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betonlineag,totals,Over,-108,144.0
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betonlineag,totals,Under,-112,144.0
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,lowvig,spreads,UConn Huskies,-106,-4.0
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,lowvig,spreads,Virginia Cavaliers,-106,4.0
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,lowvig,totals,Over,-106,144.0
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,lowvig,totals,Under,-110,144.0
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,draftkings,spreads,UConn Huskies,-113,-3.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,draftkings,spreads,Virginia Cavaliers,-107,3.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,draftkings,totals,Over,-104,144.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,draftkings,totals,Under,-116,144.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,fanduel,spreads,UConn Huskies,-120,-2.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,fanduel,spreads,Virginia Cavaliers,-102,2.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,fanduel,totals,Over,-110,143.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,fanduel,totals,Under,-110,143.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,bovada,spreads,UConn Huskies,-115,-3.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,bovada,spreads,Virginia Cavaliers,-105,3.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,bovada,totals,Over,-115,143.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,bovada,totals,Under,-105,143.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betmgm,spreads,UConn Huskies,-110,-3.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betmgm,spreads,Virginia Cavaliers,-110,3.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betmgm,totals,Over,-115,143.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betmgm,totals,Under,-105,143.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betrivers,spreads,UConn Huskies,-130,-1.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betrivers,spreads,Virginia Cavaliers,105,1.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betrivers,totals,Over,-113,143.5
+2026-12-20 04:16:00,236e15ad1b14f8dd1b0641cedc8d363c,2026-12-20 20:00:00,Virginia Cavaliers,UConn Huskies,betrivers,totals,Under,-110,143.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betonlineag,spreads,Bethune-Cookman Wildcats,-108,11.0
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betonlineag,spreads,North Texas Mean Green,-112,-11.0
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betonlineag,totals,Over,-110,143.0
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betonlineag,totals,Under,-110,143.0
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,lowvig,spreads,Bethune-Cookman Wildcats,-104,11.0
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,lowvig,spreads,North Texas Mean Green,-108,-11.0
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,lowvig,totals,Over,-108,143.0
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,lowvig,totals,Under,-108,143.0
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,draftkings,spreads,Bethune-Cookman Wildcats,-111,11.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,draftkings,spreads,North Texas Mean Green,-109,-11.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,draftkings,totals,Over,-112,142.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,draftkings,totals,Under,-108,142.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,bovada,spreads,Bethune-Cookman Wildcats,-110,11.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,bovada,spreads,North Texas Mean Green,-110,-11.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,bovada,totals,Over,-110,142.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,bovada,totals,Under,-110,142.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betmgm,spreads,Bethune-Cookman Wildcats,-115,11.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betmgm,spreads,North Texas Mean Green,-105,-11.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betmgm,totals,Over,-115,142.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betmgm,totals,Under,-105,142.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betrivers,spreads,Bethune-Cookman Wildcats,-118,11.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betrivers,spreads,North Texas Mean Green,-106,-11.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betrivers,totals,Over,-115,142.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,betrivers,totals,Under,-108,142.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,fanduel,spreads,Bethune-Cookman Wildcats,-102,10.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,fanduel,spreads,North Texas Mean Green,-120,-10.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,fanduel,totals,Over,-110,143.5
+2026-12-20 04:16:00,53c90fb3fc4c3ff7b3698df446f10cc4,2026-12-20 21:00:00,North Texas Mean Green,Bethune-Cookman Wildcats,fanduel,totals,Under,-110,143.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betonlineag,spreads,Fairleigh Dickinson Knights,-110,33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betonlineag,spreads,Nebraska Cornhuskers,-110,-33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betonlineag,totals,Over,-110,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betonlineag,totals,Under,-110,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,lowvig,spreads,Fairleigh Dickinson Knights,-106,33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,lowvig,spreads,Nebraska Cornhuskers,-106,-33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,lowvig,totals,Over,-108,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,lowvig,totals,Under,-108,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,draftkings,spreads,Fairleigh Dickinson Knights,-111,33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,draftkings,spreads,Nebraska Cornhuskers,-109,-33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,draftkings,totals,Over,-109,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,draftkings,totals,Under,-111,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betmgm,spreads,Fairleigh Dickinson Knights,-110,33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betmgm,spreads,Nebraska Cornhuskers,-110,-33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betmgm,totals,Over,-110,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betmgm,totals,Under,-110,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,bovada,spreads,Fairleigh Dickinson Knights,-110,33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,bovada,spreads,Nebraska Cornhuskers,-110,-33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,bovada,totals,Over,-110,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,bovada,totals,Under,-110,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betrivers,spreads,Fairleigh Dickinson Knights,-110,33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betrivers,spreads,Nebraska Cornhuskers,-113,-33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betrivers,totals,Over,-112,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,betrivers,totals,Under,-112,150.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,fanduel,spreads,Fairleigh Dickinson Knights,-110,33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,fanduel,spreads,Nebraska Cornhuskers,-110,-33.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,fanduel,totals,Over,-110,148.5
+2026-12-20 04:16:00,adea7c9fcbd3a4a84cb8feffb6606344,2026-12-20 21:00:00,Nebraska Cornhuskers,Fairleigh Dickinson Knights,fanduel,totals,Under,-110,148.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betonlineag,spreads,Harvard Crimson,-110,-6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betonlineag,spreads,Northern Kentucky Norse,-110,6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betonlineag,totals,Over,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betonlineag,totals,Under,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,lowvig,spreads,Harvard Crimson,-106,-6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,lowvig,spreads,Northern Kentucky Norse,-106,6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,lowvig,totals,Over,-108,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,lowvig,totals,Under,-108,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,fanduel,spreads,Harvard Crimson,-110,-6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,fanduel,spreads,Northern Kentucky Norse,-110,6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,fanduel,totals,Over,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,fanduel,totals,Under,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,draftkings,spreads,Harvard Crimson,-110,-6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,draftkings,spreads,Northern Kentucky Norse,-110,6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,draftkings,totals,Over,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,draftkings,totals,Under,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,bovada,spreads,Harvard Crimson,-110,-6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,bovada,spreads,Northern Kentucky Norse,-110,6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,bovada,totals,Over,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,bovada,totals,Under,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betmgm,spreads,Harvard Crimson,-110,-6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betmgm,spreads,Northern Kentucky Norse,-110,6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betmgm,totals,Over,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betmgm,totals,Under,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betrivers,spreads,Harvard Crimson,-112,-6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betrivers,spreads,Northern Kentucky Norse,-112,6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betrivers,totals,Over,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,betrivers,totals,Under,-113,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,pinnacle,spreads,Harvard Crimson,-108,-6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,pinnacle,spreads,Northern Kentucky Norse,-110,6.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,pinnacle,totals,Over,-110,138.5
+2026-12-20 04:16:00,0b3ea0ae5313a1bd2e9fff2fda89f98e,2026-12-20 21:00:00,Harvard Crimson,Northern Kentucky Norse,pinnacle,totals,Under,-112,138.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,betonlineag,spreads,Marist Red Foxes,-110,29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,betonlineag,spreads,Tennessee Volunteers,-110,-29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,betonlineag,totals,Over,-115,131.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,betonlineag,totals,Under,-105,131.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,lowvig,spreads,Marist Red Foxes,-106,29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,lowvig,spreads,Tennessee Volunteers,-106,-29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,lowvig,totals,Over,-113,131.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,lowvig,totals,Under,-103,131.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,fanduel,spreads,Marist Red Foxes,-102,29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,fanduel,spreads,Tennessee Volunteers,-118,-29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,fanduel,totals,Over,-110,130.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,fanduel,totals,Under,-110,130.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,draftkings,spreads,Marist Red Foxes,-113,29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,draftkings,spreads,Tennessee Volunteers,-107,-29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,draftkings,totals,Over,-112,131.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,draftkings,totals,Under,-108,131.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,bovada,spreads,Marist Red Foxes,-115,29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,bovada,spreads,Tennessee Volunteers,-105,-29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,bovada,totals,Over,-110,131.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,bovada,totals,Under,-110,131.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,betmgm,spreads,Marist Red Foxes,-110,29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,betmgm,spreads,Tennessee Volunteers,-110,-29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,betmgm,totals,Over,-105,131.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,betmgm,totals,Under,-115,131.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,pinnacle,spreads,Marist Red Foxes,-113,29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,pinnacle,spreads,Tennessee Volunteers,-105,-29.5
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,pinnacle,totals,Over,-115,131.0
+2026-12-20 04:16:00,1f9bfe35c8caabcd656cd49771e73e47,2026-12-20 21:00:00,Tennessee Volunteers,Marist Red Foxes,pinnacle,totals,Under,-107,131.0
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betonlineag,spreads,Oregon Ducks,-110,-14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betonlineag,spreads,Portland St Vikings,-110,14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betonlineag,totals,Over,-110,156.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betonlineag,totals,Under,-110,156.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,lowvig,spreads,Oregon Ducks,-106,-14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,lowvig,spreads,Portland St Vikings,-106,14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,lowvig,totals,Over,-108,156.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,lowvig,totals,Under,-108,156.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,fanduel,spreads,Oregon Ducks,-120,-13.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,fanduel,spreads,Portland St Vikings,-102,13.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,fanduel,totals,Over,-110,155.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,fanduel,totals,Under,-110,155.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,draftkings,spreads,Oregon Ducks,-110,-14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,draftkings,spreads,Portland St Vikings,-110,14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,draftkings,totals,Over,-115,155.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,draftkings,totals,Under,-105,155.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,bovada,spreads,Oregon Ducks,-110,-14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,bovada,spreads,Portland St Vikings,-110,14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,bovada,totals,Over,-110,155.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,bovada,totals,Under,-110,155.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betmgm,spreads,Oregon Ducks,-110,-14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betmgm,spreads,Portland St Vikings,-110,14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betmgm,totals,Over,-115,155.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betmgm,totals,Under,-105,155.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betrivers,spreads,Oregon Ducks,102,-14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betrivers,spreads,Portland St Vikings,-129,14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betrivers,totals,Over,-106,156.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,betrivers,totals,Under,-118,156.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,pinnacle,spreads,Oregon Ducks,-112,-14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,pinnacle,spreads,Portland St Vikings,-106,14.5
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,pinnacle,totals,Over,-105,156.0
+2026-12-20 04:16:00,471e20cf5f923043fdcf3bc9d67b59fc,2026-12-20 21:30:00,Oregon Ducks,Portland St Vikings,pinnacle,totals,Under,-118,156.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betonlineag,spreads,CSU Fullerton Titans,-110,-9.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betonlineag,spreads,Utah Tech Trailblazers,-110,9.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betonlineag,totals,Over,-110,167.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betonlineag,totals,Under,-110,167.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,lowvig,spreads,CSU Fullerton Titans,-106,-9.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,lowvig,spreads,Utah Tech Trailblazers,-106,9.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,lowvig,totals,Over,-108,167.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,lowvig,totals,Under,-108,167.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,fanduel,spreads,CSU Fullerton Titans,-120,-8.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,fanduel,spreads,Utah Tech Trailblazers,-102,8.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,fanduel,totals,Over,-110,166.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,fanduel,totals,Under,-110,166.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,draftkings,spreads,CSU Fullerton Titans,-113,-8.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,draftkings,spreads,Utah Tech Trailblazers,-107,8.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,draftkings,totals,Over,-105,167.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,draftkings,totals,Under,-115,167.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,bovada,spreads,CSU Fullerton Titans,-110,-9.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,bovada,spreads,Utah Tech Trailblazers,-110,9.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,bovada,totals,Over,-110,166.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,bovada,totals,Under,-110,166.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betmgm,spreads,CSU Fullerton Titans,-118,-8.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betmgm,spreads,Utah Tech Trailblazers,-102,8.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betmgm,totals,Over,-115,166.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betmgm,totals,Under,-105,166.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betrivers,spreads,CSU Fullerton Titans,-137,-7.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betrivers,spreads,Utah Tech Trailblazers,112,7.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betrivers,totals,Over,-118,166.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,betrivers,totals,Under,-106,166.5
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,pinnacle,spreads,CSU Fullerton Titans,-108,-9.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,pinnacle,spreads,Utah Tech Trailblazers,-110,9.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,pinnacle,totals,Over,-104,167.0
+2026-12-20 04:16:00,f065cbe4838e897ec6b8c5dabc8b8c64,2026-12-20 22:00:00,CSU Fullerton Titans,Utah Tech Trailblazers,pinnacle,totals,Under,-118,167.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betonlineag,spreads,Colorado St Rams,-110,-5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betonlineag,spreads,Florida Atlantic Owls,-110,5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betonlineag,totals,Over,-110,157.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betonlineag,totals,Under,-110,157.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,lowvig,spreads,Colorado St Rams,-106,-5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,lowvig,spreads,Florida Atlantic Owls,-106,5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,lowvig,totals,Over,-108,157.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,lowvig,totals,Under,-108,157.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,fanduel,spreads,Colorado St Rams,-105,-5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,fanduel,spreads,Florida Atlantic Owls,-115,5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,fanduel,totals,Over,-110,157.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,fanduel,totals,Under,-110,157.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,draftkings,spreads,Colorado St Rams,-105,-5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,draftkings,spreads,Florida Atlantic Owls,-116,5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,draftkings,totals,Over,-115,156.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,draftkings,totals,Under,-105,156.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,bovada,spreads,Colorado St Rams,-110,-5.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,bovada,spreads,Florida Atlantic Owls,-110,5.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,bovada,totals,Over,-110,157.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,bovada,totals,Under,-110,157.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betmgm,spreads,Colorado St Rams,-105,-5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betmgm,spreads,Florida Atlantic Owls,-115,5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betmgm,totals,Over,-105,157.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betmgm,totals,Under,-115,157.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betrivers,spreads,Colorado St Rams,-112,-5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betrivers,spreads,Florida Atlantic Owls,-112,5.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betrivers,totals,Over,108,159.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,betrivers,totals,Under,-134,159.5
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,pinnacle,spreads,Colorado St Rams,-111,-5.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,pinnacle,spreads,Florida Atlantic Owls,-107,5.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,pinnacle,totals,Over,-110,157.0
+2026-12-20 04:16:00,6ac8717cbc1f52d37d03770f5cd25370,2026-12-20 23:00:00,Colorado St Rams,Florida Atlantic Owls,pinnacle,totals,Under,-112,157.0
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betonlineag,spreads,Montana St Bobcats,-110,-10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betonlineag,spreads,North Dakota Fighting Hawks,-110,10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betonlineag,totals,Over,-110,151.0
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betonlineag,totals,Under,-110,151.0
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,lowvig,spreads,Montana St Bobcats,-106,-10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,lowvig,spreads,North Dakota Fighting Hawks,-106,10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,lowvig,totals,Over,-108,151.0
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,lowvig,totals,Under,-108,151.0
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,draftkings,spreads,Montana St Bobcats,-111,-10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,draftkings,spreads,North Dakota Fighting Hawks,-109,10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,draftkings,totals,Over,-113,150.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,draftkings,totals,Under,-107,150.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,fanduel,spreads,Montana St Bobcats,-120,-10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,fanduel,spreads,North Dakota Fighting Hawks,-102,10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,fanduel,totals,Over,-110,150.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,fanduel,totals,Under,-110,150.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,bovada,spreads,Montana St Bobcats,-110,-10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,bovada,spreads,North Dakota Fighting Hawks,-110,10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,bovada,totals,Over,-115,150.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,bovada,totals,Under,-105,150.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betmgm,spreads,Montana St Bobcats,-115,-10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betmgm,spreads,North Dakota Fighting Hawks,-105,10.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betmgm,totals,Over,-105,151.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betmgm,totals,Under,-115,151.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betrivers,spreads,Montana St Bobcats,-103,-11.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betrivers,spreads,North Dakota Fighting Hawks,-122,11.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betrivers,totals,Over,-106,151.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,betrivers,totals,Under,-118,151.5
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,pinnacle,spreads,Montana St Bobcats,-104,-11.0
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,pinnacle,spreads,North Dakota Fighting Hawks,-114,11.0
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,pinnacle,totals,Over,-108,151.0
+2026-12-20 04:16:00,3773e9080991253550f2282447784c58,2026-12-20 23:00:00,Montana St Bobcats,North Dakota Fighting Hawks,pinnacle,totals,Under,-115,151.0
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betonlineag,spreads,Arizona St Sun Devils,-116,-13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betonlineag,spreads,San Diego Toreros,-104,13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betonlineag,totals,Over,-110,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betonlineag,totals,Under,-110,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,lowvig,spreads,Arizona St Sun Devils,-112,-13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,lowvig,spreads,San Diego Toreros,100,13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,lowvig,totals,Over,-108,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,lowvig,totals,Under,-108,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,fanduel,spreads,Arizona St Sun Devils,-120,-12.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,fanduel,spreads,San Diego Toreros,-102,12.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,fanduel,totals,Over,-110,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,fanduel,totals,Under,-110,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,draftkings,spreads,Arizona St Sun Devils,-112,-13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,draftkings,spreads,San Diego Toreros,-108,13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,draftkings,totals,Over,-116,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,draftkings,totals,Under,-104,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,bovada,spreads,Arizona St Sun Devils,-110,-13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,bovada,spreads,San Diego Toreros,-110,13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,bovada,totals,Over,-110,141.0
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,bovada,totals,Under,-110,141.0
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betmgm,spreads,Arizona St Sun Devils,-110,-13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betmgm,spreads,San Diego Toreros,-110,13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betmgm,totals,Over,-115,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betmgm,totals,Under,-105,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betrivers,spreads,Arizona St Sun Devils,-114,-13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betrivers,spreads,San Diego Toreros,-109,13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betrivers,totals,Over,-112,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,betrivers,totals,Under,-112,140.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,pinnacle,spreads,Arizona St Sun Devils,-111,-13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,pinnacle,spreads,San Diego Toreros,-107,13.5
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,pinnacle,totals,Over,-110,141.0
+2026-12-20 04:16:00,f5423e39cf96d0eb350cd818dc3b1edf,2026-12-21 00:00:00,Arizona St Sun Devils,San Diego Toreros,pinnacle,totals,Under,-112,141.0
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betonlineag,spreads,Kent State Golden Flashes,-115,-9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betonlineag,spreads,Omaha Mavericks,-105,9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betonlineag,totals,Over,-115,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betonlineag,totals,Under,-105,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,lowvig,spreads,Kent State Golden Flashes,-111,-9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,lowvig,spreads,Omaha Mavericks,-101,9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,lowvig,totals,Over,-113,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,lowvig,totals,Under,-103,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,draftkings,spreads,Kent State Golden Flashes,-114,-9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,draftkings,spreads,Omaha Mavericks,-106,9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,draftkings,totals,Over,-113,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,draftkings,totals,Under,-107,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,bovada,spreads,Kent State Golden Flashes,-110,-10.0
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,bovada,spreads,Omaha Mavericks,-110,10.0
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,bovada,totals,Over,-110,145.0
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,bovada,totals,Under,-110,145.0
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,fanduel,spreads,Kent State Golden Flashes,-110,-9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,fanduel,spreads,Omaha Mavericks,-110,9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,fanduel,totals,Over,-115,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,fanduel,totals,Under,-105,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betmgm,spreads,Kent State Golden Flashes,-115,-9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betmgm,spreads,Omaha Mavericks,-105,9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betmgm,totals,Over,-115,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betmgm,totals,Under,-105,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betrivers,spreads,Kent State Golden Flashes,-114,-9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betrivers,spreads,Omaha Mavericks,-109,9.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betrivers,totals,Over,-112,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,betrivers,totals,Under,-112,144.5
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,pinnacle,spreads,Kent State Golden Flashes,-109,-10.0
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,pinnacle,spreads,Omaha Mavericks,-109,10.0
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,pinnacle,totals,Over,-111,145.0
+2026-12-20 04:16:00,3a9ce89a7389562b1f8121ab482148f2,2026-12-21 00:00:00,Omaha Mavericks,Kent State Golden Flashes,pinnacle,totals,Under,-111,145.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betonlineag,spreads,Illinois Fighting Illini,-113,-20.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betonlineag,spreads,Missouri Tigers,-107,20.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betonlineag,totals,Over,-110,170.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betonlineag,totals,Under,-110,170.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,lowvig,spreads,Illinois Fighting Illini,-109,-20.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,lowvig,spreads,Missouri Tigers,-103,20.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,lowvig,totals,Over,-108,170.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,lowvig,totals,Under,-108,170.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,fanduel,spreads,Illinois Fighting Illini,-110,-20.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,fanduel,spreads,Missouri Tigers,-110,20.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,fanduel,totals,Over,-110,170.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,fanduel,totals,Under,-110,170.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,draftkings,spreads,Illinois Fighting Illini,-106,-20.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,draftkings,spreads,Missouri Tigers,-115,20.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,draftkings,totals,Over,-105,170.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,draftkings,totals,Under,-115,170.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,bovada,spreads,Illinois Fighting Illini,-105,-20.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,bovada,spreads,Missouri Tigers,-115,20.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,bovada,totals,Over,-115,169.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,bovada,totals,Under,-105,169.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betmgm,spreads,Illinois Fighting Illini,-105,-20.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betmgm,spreads,Missouri Tigers,-115,20.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betmgm,totals,Over,-105,170.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betmgm,totals,Under,-115,170.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betrivers,spreads,Illinois Fighting Illini,-125,-19.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betrivers,spreads,Missouri Tigers,102,19.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betrivers,totals,Over,-108,169.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,betrivers,totals,Under,-115,169.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,pinnacle,spreads,Illinois Fighting Illini,-115,-20.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,pinnacle,spreads,Missouri Tigers,-104,20.0
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,pinnacle,totals,Over,-115,169.5
+2026-12-20 04:16:00,24552395aea48129184bccf0620fdb28,2026-12-21 00:30:00,Missouri Tigers,Illinois Fighting Illini,pinnacle,totals,Under,-107,169.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betonlineag,spreads,Loyola (Chi) Ramblers,-109,8.0
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betonlineag,spreads,Nevada Wolf Pack,-111,-8.0
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betonlineag,totals,Over,-110,142.0
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betonlineag,totals,Under,-110,142.0
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,lowvig,spreads,Loyola (Chi) Ramblers,-105,8.0
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,lowvig,spreads,Nevada Wolf Pack,-107,-8.0
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,lowvig,totals,Over,-108,142.0
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,lowvig,totals,Under,-108,142.0
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,fanduel,spreads,Loyola (Chi) Ramblers,-120,8.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,fanduel,spreads,Nevada Wolf Pack,-102,-8.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,fanduel,totals,Over,-115,141.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,fanduel,totals,Under,-105,141.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,draftkings,spreads,Loyola (Chi) Ramblers,-103,7.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,draftkings,spreads,Nevada Wolf Pack,-117,-7.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,draftkings,totals,Over,-115,141.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,draftkings,totals,Under,-105,141.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,bovada,spreads,Loyola (Chi) Ramblers,-115,8.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,bovada,spreads,Nevada Wolf Pack,-105,-8.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,bovada,totals,Over,-115,141.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,bovada,totals,Under,-105,141.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betmgm,spreads,Loyola (Chi) Ramblers,-118,8.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betmgm,spreads,Nevada Wolf Pack,-102,-8.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betmgm,totals,Over,-105,142.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betmgm,totals,Under,-115,142.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betrivers,spreads,Loyola (Chi) Ramblers,112,6.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betrivers,spreads,Nevada Wolf Pack,-141,-6.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betrivers,totals,Over,-105,143.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,betrivers,totals,Under,-120,143.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,pinnacle,spreads,Loyola (Chi) Ramblers,-102,8.0
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,pinnacle,spreads,Nevada Wolf Pack,-117,-8.0
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,pinnacle,totals,Over,-109,142.5
+2026-12-20 04:16:00,66dfd08f50f45ef0490f9f72be0697e9,2026-12-21 01:30:00,Loyola (Chi) Ramblers,Nevada Wolf Pack,pinnacle,totals,Under,-113,142.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betonlineag,spreads,Howard Bison,-110,7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betonlineag,spreads,UTEP Miners,-110,-7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betonlineag,totals,Over,-110,141.0
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betonlineag,totals,Under,-110,141.0
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,lowvig,spreads,Howard Bison,-106,7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,lowvig,spreads,UTEP Miners,-106,-7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,lowvig,totals,Over,-108,141.0
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,lowvig,totals,Under,-108,141.0
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,draftkings,spreads,Howard Bison,-110,7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,draftkings,spreads,UTEP Miners,-110,-7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,draftkings,totals,Over,-114,141.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,draftkings,totals,Under,-106,141.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,bovada,spreads,Howard Bison,-110,7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,bovada,spreads,UTEP Miners,-110,-7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,bovada,totals,Over,-115,141.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,bovada,totals,Under,-105,141.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betmgm,spreads,Howard Bison,-105,7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betmgm,spreads,UTEP Miners,-115,-7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betmgm,totals,Over,-110,141.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betmgm,totals,Under,-110,141.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betrivers,spreads,Howard Bison,-112,7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betrivers,spreads,UTEP Miners,-110,-7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betrivers,totals,Over,-109,141.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,betrivers,totals,Under,-114,141.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,fanduel,spreads,Howard Bison,-102,7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,fanduel,spreads,UTEP Miners,-120,-7.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,fanduel,totals,Over,-110,141.5
+2026-12-20 04:16:00,77152d8909d4bee1078ac7de7b6a8c31,2026-12-21 02:00:00,UTEP Miners,Howard Bison,fanduel,totals,Under,-110,141.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betonlineag,spreads,Hawai'i Rainbow Warriors,-105,0.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betonlineag,spreads,UC Irvine Anteaters,-115,0.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betonlineag,totals,Over,-115,142.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betonlineag,totals,Under,-105,142.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,lowvig,spreads,Hawai'i Rainbow Warriors,-101,0.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,lowvig,spreads,UC Irvine Anteaters,-111,0.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,lowvig,totals,Over,-113,142.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,lowvig,totals,Under,-103,142.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,fanduel,spreads,Hawai'i Rainbow Warriors,-122,1.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,fanduel,spreads,UC Irvine Anteaters,100,-1.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,fanduel,totals,Over,-110,141.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,fanduel,totals,Under,-110,141.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,draftkings,spreads,Hawai'i Rainbow Warriors,-113,1.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,draftkings,spreads,UC Irvine Anteaters,-107,-1.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,draftkings,totals,Over,-106,142.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,draftkings,totals,Under,-114,142.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,bovada,spreads,Hawai'i Rainbow Warriors,-115,1.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,bovada,spreads,UC Irvine Anteaters,-105,-1.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,bovada,totals,Over,-105,142.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,bovada,totals,Under,-115,142.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betmgm,spreads,Hawai'i Rainbow Warriors,-120,1.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betmgm,spreads,UC Irvine Anteaters,100,-1.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betmgm,totals,Over,-105,142.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betmgm,totals,Under,-115,142.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betrivers,spreads,Hawai'i Rainbow Warriors,102,-1.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betrivers,spreads,UC Irvine Anteaters,-125,1.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betrivers,totals,Over,-115,141.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,betrivers,totals,Under,-108,141.5
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,pinnacle,spreads,Hawai'i Rainbow Warriors,-114,1.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,pinnacle,spreads,UC Irvine Anteaters,-104,-1.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,pinnacle,totals,Over,-107,142.0
+2026-12-20 04:16:00,f4d3c049ee6ec2cd96ad8c9a1cc35968,2026-12-21 03:00:00,Hawai'i Rainbow Warriors,UC Irvine Anteaters,pinnacle,totals,Under,-115,142.0
