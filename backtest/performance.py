@@ -12,6 +12,7 @@ import pandas as pd
 from backtest.walkforward import BREAKEVEN, WIN_PAYOUT, wilson
 from ingest.live_lines import pregame
 from ingest.names import build_mapping
+from models.baseline import shooting_fade
 
 ET = "America/New_York"
 
@@ -127,4 +128,30 @@ def clv(j: pd.DataFrame, min_edge: float = 0.0, max_close_age: float = FRESH_CLO
                 avg_pts=float(pts.mean()) if len(j) else np.nan, points=pts)
 
 
-__all__ = ["straight_up", "by_season", "logged_lines", "join_lines", "ats", "clv", "line_moves_toward_model", "BREAKEVEN"]
+FADE_START = pd.Timestamp("2026-12-21")  # shooting-fade rule found on Dec 11-19 games; live record starts here
+
+
+def _record(side: np.ndarray, margin: pd.Series, line: pd.Series) -> dict:
+    """W-L-push for betting `side` (+1 home, -1 away) at home spread `line`, -110."""
+    d = side * (margin.to_numpy() + line.to_numpy())
+    w, l, pu = int((d > 0).sum()), int((d < 0).sum()), int((d == 0).sum())
+    lo, hi = wilson(w, w + l)
+    return dict(bets=len(d), w=w, l=l, push=pu, pct=w / (w + l) if w + l else np.nan, lo=lo, hi=hi,
+                roi=(w * WIN_PAYOUT - l) / (w + l) if w + l else np.nan)
+
+
+def fade_record(j: pd.DataFrame, start=FADE_START, end=None) -> tuple:
+    """Shooting-fade plays (models.baseline.shooting_fade, judged at the first logged line) among finished games
+    from `start` (before `end`). j needs a shoot_piece column. Returns (record at first line, record at close,
+    plays table with fade side, line move toward the play)."""
+    j = j.dropna(subset=["open_spread", "close_spread", "margin", "shoot_piece"])
+    d = pd.to_datetime(j["date"])
+    j = j[(d >= start) & ((d < end) if end is not None else True)].drop_duplicates(["date", "home", "away"])
+    f = shooting_fade(j["shoot_piece"], j["pred_margin"] + j["open_spread"], j["open_spread"])
+    k = j[f != 0].assign(fade=f[f != 0])
+    k["moved"] = k["fade"] * (k["open_spread"] - k["close_spread"])
+    return (_record(k["fade"].to_numpy(), k["margin"], k["open_spread"]),
+            _record(k["fade"].to_numpy(), k["margin"], k["close_spread"]), k)
+
+
+__all__ = ["fade_record", "FADE_START", "straight_up", "by_season", "logged_lines", "join_lines", "ats", "clv", "line_moves_toward_model", "BREAKEVEN"]

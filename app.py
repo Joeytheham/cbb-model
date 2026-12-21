@@ -652,6 +652,39 @@ def edge_boxes(j: pd.DataFrame) -> None:
     st.caption(note)
 
 
+def fade_section(j: pd.DataFrame) -> None:
+    """Shooting-fade record (Spreads tab 🎯 column), live from perf.FADE_START; the discovery games shown apart."""
+    st.markdown("#### 🎯 Shooting-fade plays")
+    if j.empty:
+        st.caption("No logged lines joined to finished games yet.")
+        return
+    m, cols = season_model(feat)  # same out-of-sample model as the walk-forward picks
+    j = j.assign(shoot_piece=shooting_piece(m, cols, j))
+    r_open, r_close, k = perf.fade_record(j)
+    a, b = st.columns(2)
+    a.markdown(record_box(f"At first logged line (since {perf.FADE_START:%b %d})", r_open), unsafe_allow_html=True)
+    b.markdown(record_box("At last pre-game line", r_close, small=True), unsafe_allow_html=True)
+    o_open, _, ko = perf.fade_record(j, TRACK_START, perf.FADE_START)
+    mv = k["moved"]
+    st.caption(f"Bet = the 🎯 side at the first logged line, -110. Line moved toward the play in {int((mv > 0).sum())} "
+               f"and against it in {int((mv < 0).sum())} of {len(k)} plays"
+               + (f" (avg {mv.mean():+.2f} pts)" if len(k) else "") + ". "
+               f"The rule was found on {TRACK_START:%b %d}-{perf.FADE_START - pd.Timedelta(days=1):%b %d} games, where it "
+               f"went {o_open['w']}-{o_open['l']}-{o_open['push']} (line moved our way {int((ko['moved'] > 0).sum())}-"
+               f"{int((ko['moved'] < 0).sum())}); that sample flatters it, so only the record above is a real test.")
+    if len(k):
+        t = k.sort_values("date", ascending=False)
+        side = t["fade"].to_numpy()
+        st.dataframe(pd.DataFrame({
+            "date": pd.to_datetime(t["date"]).dt.strftime("%b %d"),
+            "backed": np.where(side > 0, t["home"], t["away"]), "faded": np.where(side > 0, t["away"], t["home"]),
+            "first line": (side * t["open_spread"]).map(fmt_line), "close": (side * t["close_spread"]).map(fmt_line),
+            "backed margin": (side * t["margin"]).astype(int),
+            "result": np.where(side * (t["margin"] + t["open_spread"]) > 0, "W",
+                               np.where(side * (t["margin"] + t["open_spread"]) < 0, "L", "P"))}),
+            width="stretch", hide_index=True)
+
+
 with tab_perf:
     st.subheader("Performance history")
     st.caption("Live record since 2026-12-11 (first game: Denver at UTSA). Each pick uses ratings from earlier "
@@ -663,6 +696,7 @@ with tab_perf:
                                   dict(zip(ov2["odds_name"], ov2["canonical"])) if ov2 is not None else {})
     j = perf.join_lines(live, lines_all)
     edge_boxes(j)
+    fade_section(j)
     if live.empty:
         st.info("No finished games since tracking started yet. Today's games (starting with Denver at UTSA) "
                 "show up here after tomorrow morning's results refresh.")

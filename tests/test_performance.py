@@ -53,3 +53,15 @@ def test_stale_close_is_not_counted():
     j = join_lines(_preds(), _lines())
     j.loc[j["home"] == "A", "close_min_before_tip"] = 150.0
     assert clv(j)["bets"] == 2
+
+
+def test_fade_record_live_only():
+    from backtest.performance import fade_record
+    j = pd.DataFrame({"date": pd.to_datetime(["2026-12-19", "2026-12-21", "2026-12-21", "2026-12-22"]),
+                      "home": ["A", "C", "E", "G"], "away": ["B", "D", "F", "H"],
+                      "shoot_piece": [2.0, 2.0, -2.0, 0.5], "pred_margin": [8.0, 8.0, -5.0, 9.0],
+                      "open_spread": [-6.0, -6.0, 3.0, -6.0], "close_spread": [-7.0, -7.0, 3.5, -6.0],
+                      "margin": [10.0, 3.0, -10.0, 1.0]})
+    r_open, r_close, k = fade_record(j)  # from 2026-12-21: C (back home -6, won by 3: L), E (back away +3... away by 10: W)
+    assert (r_open["w"], r_open["l"]) == (1, 1) and len(k) == 2
+    assert k["moved"].tolist() == [1.0, 0.5]
