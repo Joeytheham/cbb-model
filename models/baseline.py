@@ -68,3 +68,33 @@ def explain(model, cols, x, hca: float = 3.5) -> tuple:
     contrib["home_flag"] = contrib.get("home_flag", 0.0) + home_part
     out = {g: sum(contrib.get(c, 0.0) for c in cs) for g, cs in FEATURE_GROUPS.items() if any(c in cols for c in cs)}
     return out, const
+
+
+# "Shooting fade" spot (found 2026-12-21 on the 350 logged games since 2026-12-11). Holding the ratings fixed, the
+# model marks down a team whose edge comes from expected shooting (efg_diff, about -20 pts per 1.0 of eFG%
+# difference; learned on 2022-26). Early lines do not include this piece and the market moves toward it by
+# tip-off: 0.52 pts of line move per pt of piece (t=6.1), vs 0.20 for the rest of the model. With piece >= 1.5
+# and the model's edge >= 1 on the same side, the line moved our way 33-9 (+1.0 pt). ATS at the first line was
+# only 26-23 (CI includes 50%), and by close the edge is priced in: bet early or not at all.
+FADE_MIN_PIECE, FADE_MIN_EDGE, FADE_MAX_LINE = 1.5, 1.0, 25.0
+
+
+def shooting_piece(model, cols, X: pd.DataFrame) -> np.ndarray:
+    """Points of home margin the model adds or removes for expected shooting, relative to an average game
+    (positive = favors home, i.e. the AWAY team is the better shooting team being marked down)."""
+    if "efg_diff" not in cols:
+        return np.zeros(len(X))
+    scaler, ridge = model[0], model[-1]
+    i = cols.index("efg_diff")
+    w = ridge.coef_[i] / scaler.scale_[i]
+    return w * (X["efg_diff"].to_numpy(dtype=float) - scaler.mean_[i])
+
+
+def shooting_fade(piece, home_edge, home_line) -> np.ndarray:
+    """+1: back home, -1: back away, 0: no spot. home_edge = model home margin minus the line's home margin
+    (use the FIRST line of the day); home_line = home spread (-5.5 = home favored). Skips huge mismatches,
+    whose lines barely moved in the sample."""
+    piece, edge, line = (np.asarray(v, dtype=float) for v in (piece, home_edge, home_line))
+    side = np.sign(piece)
+    ok = ((np.abs(piece) >= FADE_MIN_PIECE) & (side * edge >= FADE_MIN_EDGE) & (np.abs(line) < FADE_MAX_LINE))
+    return np.where(ok, side, 0).astype(int)

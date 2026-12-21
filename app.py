@@ -28,7 +28,7 @@ from features.bundle import build_features_bundle, data_key, fetch as fetch_bund
 from features.ratings import features_from_state
 from ingest.live_lines import (book_lines, book_totals, consensus, line_history, open_lines, open_totals, fetch_current,
                                logged_snapshots, schedule, todays_games, total_history, totals_consensus)
-from models.baseline import FEATURES, explain, make_model
+from models.baseline import FADE_MIN_PIECE, FEATURES, explain, make_model, shooting_fade, shooting_piece
 from models.narrative import analyst_notes
 from models.totals import TOTAL_FEATURES, explain_total, make_totals_model, total_notes
 
@@ -436,15 +436,25 @@ with tab_today:
             # points the line moved toward the model's side since the first logged line (home spread falling
             # = market moving toward home). >= 0.5 counts as a real move.
             ok["toward"] = np.where(ok["difference"] < 0, -ok["move"], ok["move"])
+            # shooting fade: judged at the FIRST line of the day (the market prices it in by tip-off)
+            first = ok["open_line"].fillna(ok["mkt_home_spread"])
+            ok["shoot_piece"] = shooting_piece(model, cols, p)
+            ok["fade"] = shooting_fade(ok["shoot_piece"], p["pred_margin"].values + first, first)
             n_tow = int((ok["toward"] >= 0.5).sum())
             st.markdown(f"**🟢 {n_tow} game(s) with the line moving toward the model** (green rows) · "
                         f"🔴 {int((ok['toward'] <= -0.5).sum())} moving against")
-            f1, f2 = st.columns([1, 2])
+            st.markdown(f"**🎯 {int((ok['fade'] != 0).sum())} shooting-fade spot(s)**: the model marks down a team whose "
+                        f"edge comes from shooting by {FADE_MIN_PIECE}+ pts and is 1+ pt off the first line that way. "
+                        "Early lines tend to move toward these; bet them early or not at all.")
+            f1, f2, f3 = st.columns([1, 1, 2])
             only_tow = f1.toggle("Only lines moving toward the model", value=False)
-            min_diff = f2.slider("Only show games where |difference| is at least", 0.0, 10.0, 0.0, 0.5)
+            only_fade = f2.toggle("Only shooting-fade spots", value=False)
+            min_diff = f3.slider("Only show games where |difference| is at least", 0.0, 10.0, 0.0, 0.5)
             view = ok[ok["difference"].abs() >= min_diff]
             if only_tow:
                 view = view[view["toward"] >= 0.5]
+            if only_fade:
+                view = view[view["fade"] != 0]
             view = view.sort_values("difference", key=abs, ascending=False)
             view = view.reset_index(drop=True)
             out = pd.DataFrame({
@@ -457,6 +467,8 @@ with tab_today:
                 "model spread (home)": view["model_spread"].map(fmt_line),
                 "difference": view["difference"].map(lambda d: f"{d:+.1f}"),
                 "model leans": view["model_side"],
+                "shooting fade": [("🎯 back %s (fade %s, %.1f pts)" % (((h, a) if f > 0 else (a, h)) + (abs(sp),))) if f else ""
+                                  for f, h, a, sp in zip(view["fade"], view["home"], view["away"], view["shoot_piece"])],
                 "line vs model": [("" if pd.isna(t) else "🟢 toward +%.1f" % t if t >= 0.5 else
                                    "🔴 against %.1f" % t if t <= -0.5 else "⚪ flat") for t in view["toward"]],
                 "open": view["open_line"].map(lambda x: "" if pd.isna(x) else fmt_line(x)),
