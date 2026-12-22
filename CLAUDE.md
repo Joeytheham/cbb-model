@@ -95,7 +95,12 @@ Height: getadvstats 2026 retried 2026-12-11 -> "Human Verification" page again (
    better in all 4 seasons (2024 -0.026, 2025 -0.031, 2026 -0.054, 2027 -0.120). Test MAE 8.96 -> 8.93.
    Totals MAE unchanged within noise (13.199 -> 13.207). Big favorites still beat the model in Nov-Dec
    (~2.4 pts in 2027); curve terms, Nov-Dec interactions, rolling corrections, carry/k0 changes all TESTED,
-   none helped (see project memory). NOTE: `features.transfers build` now takes priors from solved ratings
+   none helped (see project memory).
+   Roster fade TESTED 2026-12-22, NOT USED (live: bets where the roster/last-season piece pointed toward the bet went
+   78-113 Dec 11-21). Walk-forward dMAE select/confirm: rost_* faded by exp(-n/T) T=6/10/15/25 +0.015/+0.002,
+   +0.007/+0.005, +0.001/+0.005, -0.002/+0.004; learned late term (rost_diff*min(n,30)/30) -0.006/-0.001 (games 20+
+   -0.015); prior tau 4/6 +0.002/+0.005, +0.001/+0.001; no roster +0.037/+0.001 (games 5-9 +0.072). No variant moves
+   logged ATS (195-233..202-226 vs 199-229). Roster info is not stale; the market likely over-prices it already. NOTE: `features.transfers build` now takes priors from solved ratings
    (committed rosters/player_priors were built from the old ones; untested difference).
 
 ## Box scores (used since 2026-12-11, step 2b)
