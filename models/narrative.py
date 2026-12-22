@@ -113,6 +113,9 @@ def _sentence(group, r, home, away, edge=None):
                 bits.append(f"{team} has players back who had missed earlier games (about {-a * 40:.0f} minutes a "
                             f"game more than usual)")
         return ("; ".join(bits) + ".") if bits else None
+    if g.startswith("early conference"):
+        return ("Early conference play: league rivals play closer games than ratings built mostly on non-conference "
+                "games suggest, so the model trims the rating gap and the home edge for a team's first conference games.")
     return None
 
 

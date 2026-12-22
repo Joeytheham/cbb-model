@@ -23,7 +23,9 @@ ROSTER_FEATURES = ["rost_old_diff", "rost_indiv_diff", "rost_new_diff"]
 # 2026-12-14: raw_margin now comes from daily re-solved ratings (features/ratings.py); the old step-by-step
 # margin is kept as elo_margin. Select -0.029 (CI -0.053..-0.005), confirm -0.064 (CI -0.092..-0.035).
 ELO_FEATURES = ["elo_margin"]
-FEATURES = BASE_FEATURES + BOX_FEATURES + PRIOR_FEATURES + ABSENCE_FEATURES + ROSTER_FEATURES + ELO_FEATURES
+# early conference play: smaller home edge and rating gaps in a team's first conference games (features/conference.py)
+CONF_FEATURES = ["conf_early_hf", "conf_early_m"]
+FEATURES = BASE_FEATURES + BOX_FEATURES + PRIOR_FEATURES + ABSENCE_FEATURES + ROSTER_FEATURES + ELO_FEATURES + CONF_FEATURES
 
 
 def make_model(alpha: float = 10.0):
@@ -44,6 +46,7 @@ FEATURE_GROUPS = {
     "Last season's rating (fades after ~10 games)": ["prior_diff_early"],
     "This season's players: last season's teams (incl. transfers) and production": ROSTER_FEATURES,
     "Recent absences (regular players missing the last 3 games, or back)": ["abs_diff"],
+    "Early conference play (closer games, smaller home edge)": CONF_FEATURES,
 }
 
 

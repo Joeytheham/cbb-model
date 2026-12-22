@@ -23,6 +23,7 @@ from backtest.walkforward import BREAKEVEN, walk_forward
 from features.absences import add_absences, load_table
 from features import transfers
 from features.boxscore import box_features_from_state
+from features.conference import add_conference, conf_table
 from features.prior import add_prior, prior_table
 from features.bundle import build_features_bundle, data_key, fetch as fetch_bundle, load_games_from_raw
 from features.ratings import features_from_state
@@ -142,6 +143,8 @@ def predict_games(games: pd.DataFrame, matchups, model, cols, day=None) -> pd.Da
         f = add_absences(f, load_table())
     if "rost_old_diff" in cols:
         f = transfers.add_roster(f, transfers.load_table())
+    if "conf_early_m" in cols:
+        f = add_conference(f, conf_table(), played=ratings_bundle()[0])
     f["pred_margin"] = model.predict(f[cols].astype(float))
     return f.reset_index(drop=True)
 

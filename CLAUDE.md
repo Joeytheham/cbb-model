@@ -37,6 +37,8 @@ walk-forward against closing spreads. See README.md for commands.
   data/player_priors.csv + data/rosters.csv; logger runs `python -m features.transfers refresh`. NEW SEASON: run
   `python -m features.transfers build <year>` locally once (needs the warehouse), else refresh stops with a message.
 - `features/boxscore.py`: as-of-date opponent-adjusted tempo + Four Factors ratings from box scores (step 2b).
+- `features/conference.py`: conf_early_hf/conf_early_m (in FEATURES): early conference play trims home edge + rating
+  gap (conference from super_sked col 2, VERIFIED 2026-12-22; counts use earlier dates only).
 - Speed: build_features/build_box_features(return_state=True) + features_from_state/box_features_from_state score
   new games from saved end-of-history ratings (no replay). Tests prove identical output to a full replay.
 
@@ -100,7 +102,12 @@ Height: getadvstats 2026 retried 2026-12-11 -> "Human Verification" page again (
    78-113 Dec 11-21). Walk-forward dMAE select/confirm: rost_* faded by exp(-n/T) T=6/10/15/25 +0.015/+0.002,
    +0.007/+0.005, +0.001/+0.005, -0.002/+0.004; learned late term (rost_diff*min(n,30)/30) -0.006/-0.001 (games 20+
    -0.015); prior tau 4/6 +0.002/+0.005, +0.001/+0.001; no roster +0.037/+0.001 (games 5-9 +0.072). No variant moves
-   logged ATS (195-233..202-226 vs 199-229). Roster info is not stale; the market likely over-prices it already. NOTE: `features.transfers build` now takes priors from solved ratings
+   logged ATS (195-233..202-226 vs 199-229). Roster info is not stale; the market likely over-prices it already.
+   Early conference play KEPT 2026-12-22 (features/conference.py): first conference meetings over-rated the home team
+   0.55-0.86 pts every season 2024-26 and overstated gaps. early = conf_game*exp(-k/6), k = mean earlier conf games;
+   features early*home_flag, early*raw_margin. dMAE select -0.0088 (CI -0.020..+0.002), confirm -0.0086 (CI
+   -0.024..+0.006), all 4 seasons better, early-conf games -0.043. Weaker variants: T=3 -0.006/-0.005, home-only,
+   all-conf-games, flag-only ~0. Test vs logged lines once January conference games are logged. NOTE: `features.transfers build` now takes priors from solved ratings
    (committed rosters/player_priors were built from the old ones; untested difference).
 
 ## Box scores (used since 2026-12-11, step 2b)

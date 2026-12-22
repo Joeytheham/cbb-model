@@ -12,11 +12,12 @@ from backtest.walkforward import evaluate, walk_forward
 from features.absences import add_absences, load_table
 from features.boxscore import GROUPS, build_box_features
 from features import transfers
+from features.conference import add_conference, conf_table
 from features.prior import add_prior, prior_table
 from features.ratings import build_features
 from ingest.synthetic import add_synthetic_box, make_synthetic
 from ingest.warehouse import read_games, write_games
-from models.baseline import ABSENCE_FEATURES, BASE_FEATURES, FEATURES, PRIOR_FEATURES, ROSTER_FEATURES
+from models.baseline import ABSENCE_FEATURES, BASE_FEATURES, FEATURES, PRIOR_FEATURES, ROSTER_FEATURES, CONF_FEATURES
 
 
 def ablate(feat, select_seasons, confirm_seasons):
@@ -81,6 +82,10 @@ def main():
             features = [c for c in features if c not in ROSTER_FEATURES]
         else:
             feat = transfers.add_roster(feat, rosters)
+        if a.synthetic:
+            features = [c for c in features if c not in CONF_FEATURES]
+        else:
+            feat = add_conference(feat, conf_table())
     else:
         print("No box-score columns: re-run `python -m ingest.barttorvik load ...`. Using base features.\n")
 

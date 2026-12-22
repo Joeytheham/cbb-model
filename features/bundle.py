@@ -28,7 +28,7 @@ BUNDLE_URL = os.environ.get(
     "APP_BUNDLE_URL", "https://github.com/Joeytheham/cbb-model/releases/download/app-cache/app_bundle.pkl.gz")
 _ROOT = Path(__file__).resolve().parent.parent
 _CODE = ["features/ratings.py", "features/boxscore.py", "features/prior.py", "features/absences.py",
-         "features/transfers.py", "features/bundle.py", "ingest/barttorvik.py", "ingest/warehouse.py"]
+         "features/transfers.py", "features/conference.py", "features/bundle.py", "ingest/barttorvik.py", "ingest/warehouse.py"]
 
 
 def data_key(root: Path = _ROOT) -> str:
@@ -61,6 +61,7 @@ def build_features_bundle(games: pd.DataFrame):
     from features import transfers
     from features.absences import add_absences, load_table
     from features.boxscore import build_box_features
+    from features.conference import add_conference, conf_table
     from features.prior import add_prior, prior_table
     from features.ratings import build_features
     feat, st_r = build_features(games, return_state=True)
@@ -75,6 +76,7 @@ def build_features_bundle(games: pd.DataFrame):
     rosters = transfers.load_table()
     if rosters is not None:
         feat = transfers.add_roster(feat, rosters)
+    feat = add_conference(feat, conf_table())
     return feat, st_r, st_b
 
 
