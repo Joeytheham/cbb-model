@@ -14,9 +14,32 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import quote_plus
 
+import sys
+
 import numpy as np
 import pandas as pd
 import streamlit as st
+
+# Streamlit Cloud re-runs this file after a git pull but keeps the project's other modules (models/, features/, ...)
+# loaded from the app's start, so new code here could import names an old models/baseline.py lacks (ImportError,
+# 2026-12-23). Forget every project module when any project file changed since the last run (or on the first run
+# of this code in a process), so the imports below load the current files.
+_ROOT = os.path.dirname(os.path.abspath(__file__)) + os.sep
+_proj = {n: m.__file__ for n, m in list(sys.modules.items())
+         if getattr(m, "__file__", None) and m.__file__.startswith(_ROOT) and n != "__main__"}
+_seen = getattr(sys, "_cbb_mtimes", None)
+
+
+def _mtime(f):
+    try:
+        return os.path.getmtime(f)
+    except OSError:
+        return None
+
+
+if _seen is None or any(_mtime(f) != t for f, t in _seen.items()):
+    for _n in _proj:
+        sys.modules.pop(_n, None)
 
 from backtest import fade_log, performance as perf
 from backtest.walkforward import BREAKEVEN, walk_forward, wilson
@@ -33,6 +56,9 @@ from models.predict import predict_new
 from models.baseline import FADE_MIN_PIECE, FEATURES, explain, make_model, shooting_fade, shooting_piece
 from models.narrative import analyst_notes
 from models.totals import TOTAL_FEATURES, explain_total, make_totals_model, total_notes
+
+sys._cbb_mtimes = {m.__file__: _mtime(m.__file__) for n, m in list(sys.modules.items())
+                   if getattr(m, "__file__", None) and m.__file__.startswith(_ROOT) and n != "__main__"}
 
 DB = "data/warehouse.duckdb"
 # Every cache below keeps only its newest entry (max_entries). The logger commits new results 6x/day and a running
