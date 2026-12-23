@@ -18,8 +18,8 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from backtest import performance as perf
-from backtest.walkforward import BREAKEVEN, walk_forward
+from backtest import fade_log, performance as perf
+from backtest.walkforward import BREAKEVEN, walk_forward, wilson
 from features.absences import add_absences, load_table
 from features import transfers
 from features.boxscore import box_features_from_state
@@ -29,6 +29,7 @@ from features.bundle import build_features_bundle, data_key, fetch as fetch_bund
 from features.ratings import features_from_state
 from ingest.live_lines import (book_lines, book_totals, consensus, line_history, open_lines, open_totals, fetch_current,
                                logged_snapshots, schedule, todays_games, total_history, totals_consensus)
+from models.predict import predict_new
 from models.baseline import FADE_MIN_PIECE, FEATURES, explain, make_model, shooting_fade, shooting_piece
 from models.narrative import analyst_notes
 from models.totals import TOTAL_FEATURES, explain_total, make_totals_model, total_notes
@@ -126,27 +127,9 @@ def clv_games(lines_all: pd.DataFrame, j: pd.DataFrame) -> pd.DataFrame:
 
 
 def predict_games(games: pd.DataFrame, matchups, model, cols, day=None) -> pd.DataFrame:
-    """Score unplayed games (home, away, neutral) on `day` (default: the day after the last game) from the
-    saved end-of-history ratings. They all share one date, so they never see each other."""
-    last = games.sort_values("date").iloc[-1]
-    when = pd.to_datetime(last["date"]) + pd.Timedelta(days=1)
-    if day is not None:
-        when = max(when, pd.Timestamp(day).as_unit(when.unit))  # same unit, or later merges fail
-    new = pd.DataFrame([dict(game_id=f"whatif-{i}", season=last["season"], date=when, home=h, away=a,
-                             neutral=bool(nt)) for i, (h, a, nt) in enumerate(matchups)])
-    _, st_r, st_b = ratings_bundle()
-    f = features_from_state(st_r, new)
-    if st_b is not None:
-        f = f.merge(box_features_from_state(st_b, new), on="game_id", how="left")
-    f = add_prior(f, prior_table(ratings_bundle()[0]))
-    if "abs_diff" in cols:
-        f = add_absences(f, load_table())
-    if "rost_old_diff" in cols:
-        f = transfers.add_roster(f, transfers.load_table())
-    if "conf_early_m" in cols:
-        f = add_conference(f, conf_table(), played=ratings_bundle()[0])
-    f["pred_margin"] = model.predict(f[cols].astype(float))
-    return f.reset_index(drop=True)
+    """Score unplayed games (home, away, neutral) on `day` (models/predict.py, shared with the logger)."""
+    feat_all, st_r, st_b = ratings_bundle()
+    return predict_new(feat_all, st_r, st_b, matchups, model, cols, day)
 
 
 def predict_matchup(games, home, away, neutral, model, cols) -> pd.Series:
@@ -655,37 +638,45 @@ def edge_boxes(j: pd.DataFrame) -> None:
     st.caption(note)
 
 
-def fade_section(j: pd.DataFrame) -> None:
-    """Shooting-fade record (Spreads tab 🎯 column), live from perf.FADE_START; the discovery games shown apart."""
+def fade_section(j: pd.DataFrame, lines_all: pd.DataFrame) -> None:
+    """Shooting-fade record (Spreads tab 🎯 column) from the frozen log data/fade_plays.csv (backtest/fade_log.py):
+    plays are saved when flagged, so later model changes cannot rewrite the record."""
     st.markdown("#### 🎯 Shooting-fade plays")
-    if j.empty:
-        st.caption("No logged lines joined to finished games yet.")
-        return
-    m, cols = season_model(feat)  # same out-of-sample model as the walk-forward picks
-    j = j.assign(shoot_piece=shooting_piece(m, cols, j))
-    r_open, r_close, k = perf.fade_record(j)
-    a, b = st.columns(2)
-    a.markdown(record_box(f"At first logged line (since {perf.FADE_START:%b %d})", r_open), unsafe_allow_html=True)
-    b.markdown(record_box("At last pre-game line", r_close, small=True), unsafe_allow_html=True)
-    o_open, _, ko = perf.fade_record(j, TRACK_START, perf.FADE_START)
-    mv = k["moved"]
-    st.caption(f"Bet = the 🎯 side at the first logged line, -110. Line moved toward the play in {int((mv > 0).sum())} "
-               f"and against it in {int((mv < 0).sum())} of {len(k)} plays"
-               + (f" (avg {mv.mean():+.2f} pts)" if len(k) else "") + ". "
-               f"The rule was found on {TRACK_START:%b %d}-{perf.FADE_START - pd.Timedelta(days=1):%b %d} games, where it "
-               f"went {o_open['w']}-{o_open['l']}-{o_open['push']} (line moved our way {int((ko['moved'] > 0).sum())}-"
-               f"{int((ko['moved'] < 0).sum())}); that sample flatters it, so only the record above is a real test.")
-    if len(k):
-        t = k.sort_values("date", ascending=False)
+    q = fade_log.grade(fade_log.load(), games, lines_all)
+    done = q[q["win_first"].notna()] if len(q) else q
+
+    def rec(col):
+        x = done[col] if len(done) else pd.Series(dtype=float)
+        w, l, pu = int((x > 0).sum()), int((x < 0).sum()), int((x == 0).sum())
+        lo, hi = wilson(w, w + l)
+        return dict(w=w, l=l, push=pu, pct=w / (w + l) if w + l else np.nan, lo=lo, hi=hi)
+
+    a, b, c = st.columns(3)
+    a.markdown(record_box(f"At first logged line (since {perf.FADE_START:%b %d})", rec("win_first")), unsafe_allow_html=True)
+    b.markdown(record_box("At the line when flagged", rec("win_flag"), small=True), unsafe_allow_html=True)
+    c.markdown(record_box("At last pre-game line", rec("win_close"), small=True), unsafe_allow_html=True)
+    note = (f"{len(fade_log.load())} plays logged, {len(done)} graded. Each play is saved the first time it is flagged "
+            "(the logger checks every run) and never changed, so model updates cannot rewrite this record. "
+            "Bet = the 🎯 side, -110.")
+    if len(done):
+        mv = done["moved"]
+        note += f" Line moved toward the play in {int((mv > 0).sum())} and against it in {int((mv < 0).sum())}."
+    if not j.empty:  # discovery sample, recomputed with today's model: context only
+        m, cols = season_model(feat)
+        o, _, ko = perf.fade_record(j.assign(shoot_piece=shooting_piece(m, cols, j)), TRACK_START, perf.FADE_START)
+        note += (f" The rule was found on {TRACK_START:%b %d}-{perf.FADE_START - pd.Timedelta(days=1):%b %d} games, where "
+                 f"it went {o['w']}-{o['l']}-{o['push']}; that sample flatters it, so only the boxes above are a real test.")
+    st.caption(note)
+    if len(q):
+        t = q.sort_values("date", ascending=False)
         side = t["fade"].to_numpy()
+        res = lambda x: np.where(x > 0, "W", np.where(x < 0, "L", np.where(x == 0, "P", "")))
         st.dataframe(pd.DataFrame({
             "date": pd.to_datetime(t["date"]).dt.strftime("%b %d"),
             "backed": np.where(side > 0, t["home"], t["away"]), "faded": np.where(side > 0, t["away"], t["home"]),
-            "first line": (side * t["open_spread"]).map(fmt_line), "close": (side * t["close_spread"]).map(fmt_line),
-            "backed margin": (side * t["margin"]).astype(int),
-            "result": np.where(side * (t["margin"] + t["open_spread"]) > 0, "W",
-                               np.where(side * (t["margin"] + t["open_spread"]) < 0, "L", "P"))}),
-            width="stretch", hide_index=True)
+            "first line": (side * t["first_line"]).map(fmt_line), "when flagged": (side * t["line_at_flag"]).map(fmt_line),
+            "close": (side * t["close_spread"]).map(fmt_line), "backed margin": (side * t["margin"]).map(lambda x: "pending" if pd.isna(x) else f"{x:+.0f}"),
+            "result (first line)": res(t["win_first"])}), width="stretch", hide_index=True)
 
 
 with tab_perf:
@@ -699,7 +690,7 @@ with tab_perf:
                                   dict(zip(ov2["odds_name"], ov2["canonical"])) if ov2 is not None else {})
     j = perf.join_lines(live, lines_all)
     edge_boxes(j)
-    fade_section(j)
+    fade_section(j, lines_all)
     if live.empty:
         st.info("No finished games since tracking started yet. Today's games (starting with Denver at UTSA) "
                 "show up here after tomorrow morning's results refresh.")

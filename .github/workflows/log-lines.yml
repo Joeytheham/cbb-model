@@ -57,9 +57,13 @@ jobs:
           gh release view app-cache >/dev/null 2>&1 || gh release create app-cache --latest=false \
             --title "App cache" --notes "Prebuilt app data, rebuilt automatically. Not a software release."
           gh release upload app-cache /tmp/app_bundle.pkl.gz --clobber
+      # freeze today's shooting-fade plays (backtest/fade_log.py): flagged at the first logged line, appended once,
+      # never rewritten by later model changes. Uses the bundle just built (or the release copy).
+      - run: python -m backtest.fade_log record --bundle /tmp/app_bundle.pkl.gz
+        continue-on-error: true
       - run: |
           git config user.name "odds-logger"
           git config user.email "odds-logger@users.noreply.github.com"
-          git add data/live data/raw data/absences.csv data/rosters.csv
+          git add data/live data/raw data/absences.csv data/rosters.csv data/fade_plays.csv
           git diff --cached --quiet || git commit -m "log lines $(date -u +%F-%H%M)"
           git push
