@@ -207,3 +207,19 @@ snapshot_ts,event_id,commence_time,home_team,away_team,book,market,outcome,price
 2026-12-24 02:25:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:02:07,Arizona St Sun Devils,Idaho Vandals,mybookieag,spreads,Idaho Vandals,-105,15.5
 2026-12-24 02:25:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:02:07,Arizona St Sun Devils,Idaho Vandals,mybookieag,totals,Over,-118,126.5
 2026-12-24 02:25:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:02:07,Arizona St Sun Devils,Idaho Vandals,mybookieag,totals,Under,-105,126.5
+2026-12-24 19:44:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,draftkings,spreads,Clemson Tigers,-109,10.5
+2026-12-24 19:44:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,draftkings,spreads,Virginia Cavaliers,-111,-10.5
+2026-12-24 19:44:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,draftkings,totals,Over,-107,140.5
+2026-12-24 19:44:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,draftkings,totals,Under,-113,140.5
+2026-12-24 19:44:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,draftkings,spreads,Florida St Seminoles,-102,-1.5
+2026-12-24 19:44:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,draftkings,spreads,Syracuse Orange,-118,1.5
+2026-12-24 19:44:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,draftkings,totals,Over,-111,160.5
+2026-12-24 19:44:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,draftkings,totals,Under,-109,160.5
+2026-12-24 19:44:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,draftkings,spreads,Miami Hurricanes,-102,-10.5
+2026-12-24 19:44:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,draftkings,spreads,NC State Wolfpack,-119,10.5
+2026-12-24 19:44:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,draftkings,totals,Over,-113,156.5
+2026-12-24 19:44:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,draftkings,totals,Under,-107,156.5
+2026-12-24 19:44:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,draftkings,spreads,San Diego St Aztecs,-112,9.5
+2026-12-24 19:44:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,draftkings,spreads,UCLA Bruins,-108,-9.5
+2026-12-24 19:44:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,draftkings,totals,Over,-113,148.5
+2026-12-24 19:44:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,draftkings,totals,Under,-107,148.5
