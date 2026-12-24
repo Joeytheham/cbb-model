@@ -1,0 +1,155 @@
+snapshot_ts,event_id,commence_time,home_team,away_team,book,market,outcome,price,point
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,fanduel,spreads,Butler Bulldogs,-114,13.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,fanduel,spreads,Marquette Golden Eagles,-114,-13.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,fanduel,totals,Over,-125,148.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,fanduel,totals,Under,-106,148.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,draftkings,spreads,Butler Bulldogs,-116,13.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,draftkings,spreads,Marquette Golden Eagles,-112,-13.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,draftkings,totals,Over,-114,148.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,draftkings,totals,Under,-114,148.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,betrivers,spreads,Butler Bulldogs,-127,14.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,betrivers,spreads,Marquette Golden Eagles,-112,-14.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,betrivers,totals,Over,-124,149.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,betrivers,totals,Under,-117,149.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,betmgm,spreads,Butler Bulldogs,-110,14.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,betmgm,spreads,Marquette Golden Eagles,-118,-14.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,betmgm,totals,Over,-118,149.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,betmgm,totals,Under,-110,149.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,bovada,spreads,Butler Bulldogs,-110,8.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,bovada,spreads,Marquette Golden Eagles,-120,-8.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,bovada,totals,Over,-115,146.0
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,bovada,totals,Under,-115,146.0
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,mybookieag,spreads,Butler Bulldogs,-111,12.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,mybookieag,spreads,Marquette Golden Eagles,-111,-12.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,mybookieag,totals,Over,-118,150.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,mybookieag,totals,Under,-111,150.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,pinnacle,spreads,Butler Bulldogs,-112,8.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,pinnacle,spreads,Marquette Golden Eagles,-112,-8.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,pinnacle,totals,Over,-111,148.5
+2026-12-24 00:12:00,29f48346f66ef6cd9d2bb37e496a54ce,2026-12-23 23:00:00,Butler Bulldogs,Marquette Golden Eagles,pinnacle,totals,Under,-113,148.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,fanduel,spreads,Oregon St Beavers,-108,-9.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,fanduel,spreads,Santa Clara Broncos,-122,9.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,fanduel,totals,Over,-120,172.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,fanduel,totals,Under,-110,172.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,draftkings,spreads,Oregon St Beavers,-108,-9.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,draftkings,spreads,Santa Clara Broncos,-120,9.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,draftkings,totals,Over,-109,172.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,draftkings,totals,Under,-118,172.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,betrivers,spreads,Oregon St Beavers,-114,-8.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,betrivers,spreads,Santa Clara Broncos,-127,8.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,betrivers,totals,Over,-121,171.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,betrivers,totals,Under,-122,171.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,betmgm,spreads,Oregon St Beavers,-118,-9.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,betmgm,spreads,Santa Clara Broncos,-110,9.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,betmgm,totals,Over,-110,172.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,betmgm,totals,Under,-118,172.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,bovada,spreads,Oregon St Beavers,-110,-9.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,bovada,spreads,Santa Clara Broncos,-120,9.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,bovada,totals,Over,-110,172.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,bovada,totals,Under,-120,172.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,mybookieag,spreads,Oregon St Beavers,-125,-8.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,mybookieag,spreads,Santa Clara Broncos,-105,8.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,mybookieag,totals,Over,-111,172.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,mybookieag,totals,Under,-118,172.5
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,pinnacle,spreads,Oregon St Beavers,-107,-9.0
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,pinnacle,spreads,Santa Clara Broncos,-109,9.0
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,pinnacle,totals,Over,-106,172.0
+2026-12-24 00:12:00,d04896219d57dc57b3b2e237fcec9223,2026-12-23 23:00:00,Oregon St Beavers,Santa Clara Broncos,pinnacle,totals,Under,-110,172.0
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betonlineag,spreads,Dayton Flyers,-110,-15.0
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betonlineag,spreads,SE Louisiana Lions,-110,15.0
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betonlineag,totals,Over,-110,143.0
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betonlineag,totals,Under,-110,143.0
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,lowvig,spreads,Dayton Flyers,-106,-15.0
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,lowvig,spreads,SE Louisiana Lions,-106,15.0
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,lowvig,totals,Over,-108,143.0
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,lowvig,totals,Under,-108,143.0
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,fanduel,spreads,Dayton Flyers,-112,-15.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,fanduel,spreads,SE Louisiana Lions,-118,15.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,fanduel,totals,Over,-114,141.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,fanduel,totals,Under,-114,141.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,draftkings,spreads,Dayton Flyers,-105,-15.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,draftkings,spreads,SE Louisiana Lions,-125,15.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,draftkings,totals,Over,-115,140.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,draftkings,totals,Under,-115,140.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betrivers,spreads,Dayton Flyers,-129,-15.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betrivers,spreads,SE Louisiana Lions,-118,15.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betrivers,totals,Over,-124,142.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betrivers,totals,Under,-121,142.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betmgm,spreads,Dayton Flyers,-105,-15.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betmgm,spreads,SE Louisiana Lions,-125,15.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betmgm,totals,Over,-110,142.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,betmgm,totals,Under,-118,142.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,bovada,spreads,Dayton Flyers,-120,-14.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,bovada,spreads,SE Louisiana Lions,-110,14.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,bovada,totals,Over,-115,140.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,bovada,totals,Under,-115,140.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,pinnacle,spreads,Dayton Flyers,-106,-15.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,pinnacle,spreads,SE Louisiana Lions,-110,15.5
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,pinnacle,totals,Over,-103,143.0
+2026-12-24 00:12:00,eb0ecf30584c1b24bc08a8b7cbbfbeb0,2026-12-24 00:02:35,Dayton Flyers,SE Louisiana Lions,pinnacle,totals,Under,-118,143.0
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betonlineag,spreads,Arizona St Sun Devils,-110,-21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betonlineag,spreads,Idaho Vandals,-110,21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betonlineag,totals,Over,-110,144.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betonlineag,totals,Under,-110,144.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,lowvig,spreads,Arizona St Sun Devils,-106,-21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,lowvig,spreads,Idaho Vandals,-106,21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,lowvig,totals,Over,-108,144.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,lowvig,totals,Under,-108,144.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,fanduel,spreads,Arizona St Sun Devils,-105,-21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,fanduel,spreads,Idaho Vandals,-115,21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,fanduel,totals,Over,-110,143.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,fanduel,totals,Under,-110,143.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,draftkings,spreads,Arizona St Sun Devils,-108,-21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,draftkings,spreads,Idaho Vandals,-112,21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,draftkings,totals,Over,-104,144.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,draftkings,totals,Under,-116,144.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betrivers,spreads,Arizona St Sun Devils,-107,-21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betrivers,spreads,Idaho Vandals,-117,21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betrivers,totals,Over,-117,143.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betrivers,totals,Under,-107,143.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betmgm,spreads,Arizona St Sun Devils,-105,-21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betmgm,spreads,Idaho Vandals,-115,21.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betmgm,totals,Over,-115,143.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,betmgm,totals,Under,-105,143.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,bovada,spreads,Arizona St Sun Devils,-110,-21.0
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,bovada,spreads,Idaho Vandals,-110,21.0
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,bovada,totals,Over,-110,143.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,bovada,totals,Under,-110,143.5
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,pinnacle,spreads,Arizona St Sun Devils,-116,-21.0
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,pinnacle,spreads,Idaho Vandals,-101,21.0
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,pinnacle,totals,Over,-106,145.0
+2026-12-24 00:12:00,3eb19fa8502a3b23ef67e3c16973e0d2,2026-12-24 01:00:00,Arizona St Sun Devils,Idaho Vandals,pinnacle,totals,Under,-114,145.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,fanduel,spreads,Seton Hall Pirates,-110,7.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,fanduel,spreads,St. John's Red Storm,-110,-7.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,fanduel,totals,Over,-110,141.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,fanduel,totals,Under,-110,141.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,lowvig,spreads,Seton Hall Pirates,-106,8.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,lowvig,spreads,St. John's Red Storm,-106,-8.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,lowvig,totals,Over,-113,139.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,lowvig,totals,Under,-103,139.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,betonlineag,spreads,Seton Hall Pirates,-110,8.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,betonlineag,spreads,St. John's Red Storm,-110,-8.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,betonlineag,totals,Over,-115,139.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,betonlineag,totals,Under,-105,139.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,draftkings,spreads,Seton Hall Pirates,-119,8.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,draftkings,spreads,St. John's Red Storm,-101,-8.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,draftkings,totals,Over,-112,139.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,draftkings,totals,Under,-108,139.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,betrivers,spreads,Seton Hall Pirates,-122,8.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,betrivers,spreads,St. John's Red Storm,-103,-8.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,betrivers,totals,Over,-110,141.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,betrivers,totals,Under,-113,141.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,betmgm,totals,Over,-115,140.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,betmgm,totals,Under,-105,140.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,bovada,spreads,Seton Hall Pirates,-115,8.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,bovada,spreads,St. John's Red Storm,-105,-8.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,bovada,totals,Over,-105,141.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,bovada,totals,Under,-115,141.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,mybookieag,spreads,Seton Hall Pirates,-110,8.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,mybookieag,spreads,St. John's Red Storm,-110,-8.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,mybookieag,totals,Over,-110,140.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,mybookieag,totals,Under,-110,140.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,pinnacle,spreads,Seton Hall Pirates,-111,8.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,pinnacle,spreads,St. John's Red Storm,-105,-8.0
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,pinnacle,totals,Over,-102,141.5
+2026-12-24 00:12:00,4d1d26810af86a4006a39dbc32458ed2,2026-12-24 01:00:00,Seton Hall Pirates,St. John's Red Storm,pinnacle,totals,Under,-119,141.5
