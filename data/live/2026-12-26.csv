@@ -159,3 +159,59 @@ snapshot_ts,event_id,commence_time,home_team,away_team,book,market,outcome,price
 2026-12-26 19:36:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,betrivers,spreads,UCLA Bruins,-110,-9.5
 2026-12-26 19:36:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,betrivers,totals,Over,-114,148.5
 2026-12-26 19:36:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,betrivers,totals,Under,-109,148.5
+2026-12-26 23:07:00,6e25088f50cd8557f2fbf145a870ad55,2026-12-29 00:30:00,Mississippi St Bulldogs,Campbell Fighting Camels,draftkings,spreads,Campbell Fighting Camels,-115,16.5
+2026-12-26 23:07:00,6e25088f50cd8557f2fbf145a870ad55,2026-12-29 00:30:00,Mississippi St Bulldogs,Campbell Fighting Camels,draftkings,spreads,Mississippi St Bulldogs,-105,-16.5
+2026-12-26 23:07:00,6e25088f50cd8557f2fbf145a870ad55,2026-12-29 00:30:00,Mississippi St Bulldogs,Campbell Fighting Camels,draftkings,totals,Over,-112,153.5
+2026-12-26 23:07:00,6e25088f50cd8557f2fbf145a870ad55,2026-12-29 00:30:00,Mississippi St Bulldogs,Campbell Fighting Camels,draftkings,totals,Under,-108,153.5
+2026-12-26 23:07:00,6e25088f50cd8557f2fbf145a870ad55,2026-12-29 00:30:00,Mississippi St Bulldogs,Campbell Fighting Camels,betrivers,spreads,Campbell Fighting Camels,-113,16.5
+2026-12-26 23:07:00,6e25088f50cd8557f2fbf145a870ad55,2026-12-29 00:30:00,Mississippi St Bulldogs,Campbell Fighting Camels,betrivers,spreads,Mississippi St Bulldogs,-110,-16.5
+2026-12-26 23:07:00,6e25088f50cd8557f2fbf145a870ad55,2026-12-29 00:30:00,Mississippi St Bulldogs,Campbell Fighting Camels,betrivers,totals,Over,-113,153.5
+2026-12-26 23:07:00,6e25088f50cd8557f2fbf145a870ad55,2026-12-29 00:30:00,Mississippi St Bulldogs,Campbell Fighting Camels,betrivers,totals,Under,-110,153.5
+2026-12-26 23:07:00,5842eba937740ae02ed257b67881dc26,2026-12-29 01:00:00,LSU Tigers,Washington St Cougars,draftkings,spreads,LSU Tigers,-116,-19.5
+2026-12-26 23:07:00,5842eba937740ae02ed257b67881dc26,2026-12-29 01:00:00,LSU Tigers,Washington St Cougars,draftkings,spreads,Washington St Cougars,-104,19.5
+2026-12-26 23:07:00,5842eba937740ae02ed257b67881dc26,2026-12-29 01:00:00,LSU Tigers,Washington St Cougars,draftkings,totals,Over,-116,152.5
+2026-12-26 23:07:00,5842eba937740ae02ed257b67881dc26,2026-12-29 01:00:00,LSU Tigers,Washington St Cougars,draftkings,totals,Under,-104,152.5
+2026-12-26 23:07:00,7fefbb55e86ca0d1c686e91830da7017,2026-12-29 01:00:00,Oklahoma Sooners,UL Monroe Warhawks,draftkings,spreads,Oklahoma Sooners,-106,-25.5
+2026-12-26 23:07:00,7fefbb55e86ca0d1c686e91830da7017,2026-12-29 01:00:00,Oklahoma Sooners,UL Monroe Warhawks,draftkings,spreads,UL Monroe Warhawks,-114,25.5
+2026-12-26 23:07:00,7fefbb55e86ca0d1c686e91830da7017,2026-12-29 01:00:00,Oklahoma Sooners,UL Monroe Warhawks,draftkings,totals,Over,-111,144.5
+2026-12-26 23:07:00,7fefbb55e86ca0d1c686e91830da7017,2026-12-29 01:00:00,Oklahoma Sooners,UL Monroe Warhawks,draftkings,totals,Under,-108,144.5
+2026-12-26 23:07:00,7fefbb55e86ca0d1c686e91830da7017,2026-12-29 01:00:00,Oklahoma Sooners,UL Monroe Warhawks,betrivers,spreads,Oklahoma Sooners,-110,-25.5
+2026-12-26 23:07:00,7fefbb55e86ca0d1c686e91830da7017,2026-12-29 01:00:00,Oklahoma Sooners,UL Monroe Warhawks,betrivers,spreads,UL Monroe Warhawks,-113,25.5
+2026-12-26 23:07:00,7fefbb55e86ca0d1c686e91830da7017,2026-12-29 01:00:00,Oklahoma Sooners,UL Monroe Warhawks,betrivers,totals,Over,-110,144.5
+2026-12-26 23:07:00,7fefbb55e86ca0d1c686e91830da7017,2026-12-29 01:00:00,Oklahoma Sooners,UL Monroe Warhawks,betrivers,totals,Under,-113,144.5
+2026-12-26 23:07:00,05df94b23600bcb58539bac252393ba0,2026-12-29 03:00:00,Washington Huskies,Cornell Big Red,draftkings,spreads,Cornell Big Red,-106,12.5
+2026-12-26 23:07:00,05df94b23600bcb58539bac252393ba0,2026-12-29 03:00:00,Washington Huskies,Cornell Big Red,draftkings,spreads,Washington Huskies,-114,-12.5
+2026-12-26 23:07:00,05df94b23600bcb58539bac252393ba0,2026-12-29 03:00:00,Washington Huskies,Cornell Big Red,draftkings,totals,Over,-107,160.5
+2026-12-26 23:07:00,05df94b23600bcb58539bac252393ba0,2026-12-29 03:00:00,Washington Huskies,Cornell Big Red,draftkings,totals,Under,-113,160.5
+2026-12-26 23:07:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,draftkings,spreads,Clemson Tigers,-109,10.5
+2026-12-26 23:07:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,draftkings,spreads,Virginia Cavaliers,-111,-10.5
+2026-12-26 23:07:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,draftkings,totals,Over,-107,140.5
+2026-12-26 23:07:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,draftkings,totals,Under,-113,140.5
+2026-12-26 23:07:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,betrivers,spreads,Clemson Tigers,-110,10.5
+2026-12-26 23:07:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,betrivers,spreads,Virginia Cavaliers,-113,-10.5
+2026-12-26 23:07:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,betrivers,totals,Over,-109,140.5
+2026-12-26 23:07:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00,Clemson Tigers,Virginia Cavaliers,betrivers,totals,Under,-114,140.5
+2026-12-26 23:07:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,draftkings,spreads,Florida St Seminoles,-102,-1.5
+2026-12-26 23:07:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,draftkings,spreads,Syracuse Orange,-118,1.5
+2026-12-26 23:07:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,draftkings,totals,Over,-111,160.5
+2026-12-26 23:07:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,draftkings,totals,Under,-109,160.5
+2026-12-26 23:07:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,betrivers,spreads,Florida St Seminoles,-107,-1.5
+2026-12-26 23:07:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,betrivers,spreads,Syracuse Orange,-117,1.5
+2026-12-26 23:07:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,betrivers,totals,Over,-112,160.5
+2026-12-26 23:07:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00,Florida St Seminoles,Syracuse Orange,betrivers,totals,Under,-112,160.5
+2026-12-26 23:07:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,draftkings,spreads,Miami Hurricanes,-102,-10.5
+2026-12-26 23:07:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,draftkings,spreads,NC State Wolfpack,-119,10.5
+2026-12-26 23:07:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,draftkings,totals,Over,-113,156.5
+2026-12-26 23:07:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,draftkings,totals,Under,-107,156.5
+2026-12-26 23:07:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,betrivers,spreads,Miami Hurricanes,-107,-10.5
+2026-12-26 23:07:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,betrivers,spreads,NC State Wolfpack,-117,10.5
+2026-12-26 23:07:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,betrivers,totals,Over,-115,156.5
+2026-12-26 23:07:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00,Miami Hurricanes,NC State Wolfpack,betrivers,totals,Under,-108,156.5
+2026-12-26 23:07:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,draftkings,spreads,San Diego St Aztecs,-112,9.5
+2026-12-26 23:07:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,draftkings,spreads,UCLA Bruins,-108,-9.5
+2026-12-26 23:07:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,draftkings,totals,Over,-113,148.5
+2026-12-26 23:07:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,draftkings,totals,Under,-107,148.5
+2026-12-26 23:07:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,betrivers,spreads,San Diego St Aztecs,-113,9.5
+2026-12-26 23:07:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,betrivers,spreads,UCLA Bruins,-110,-9.5
+2026-12-26 23:07:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,betrivers,totals,Over,-114,148.5
+2026-12-26 23:07:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00,UCLA Bruins,San Diego St Aztecs,betrivers,totals,Under,-109,148.5
