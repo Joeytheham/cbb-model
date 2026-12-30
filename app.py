@@ -7,6 +7,7 @@ Backtest tab: walk-forward predictions (trained only on earlier seasons).
 Matchup tab: uses ratings as of today, i.e. after every game in the database. That is fine for
 predicting future games but must never be used to judge past games (it contains their results).
 """
+import hashlib
 import math
 import os
 from datetime import datetime
@@ -194,6 +195,13 @@ def _fetched_store() -> list:
 def live_snapshot(_key: str, nonce: int, markets: str = "spreads"):
     """Cached 15 min for everyone, so reloading the page does not spend credits. 1 credit per market."""
     return fetch_current(_key, markets)
+
+
+def table_key(name: str, view: pd.DataFrame) -> str:
+    """Widget key that changes whenever the table's games or order change, so Streamlit drops a remembered click
+    instead of applying its row number to different rows (IndexError when the table got shorter, 2026-12-30)."""
+    sig = "|".join(view["home"].astype(str) + "~" + view["away"].astype(str))
+    return f"{name}_{hashlib.md5(sig.encode()).hexdigest()[:10]}"
 
 
 def fmt_line(x) -> str:
@@ -502,7 +510,7 @@ with tab_today:
                 return [c] * len(row)
 
             ev = st.dataframe(out.style.apply(_tint, axis=1), width="stretch", hide_index=True, on_select="rerun",
-                              selection_mode="single-cell", key="today_table",
+                              selection_mode="single-cell", key=table_key("today_table", view),
                               column_config={"away news": st.column_config.LinkColumn("away news", display_text="news"),
                                              "home news": st.column_config.LinkColumn("home news", display_text="news")})
             st.caption("difference = model spread - market spread. Negative: model likes the home team more than "
@@ -513,6 +521,7 @@ with tab_today:
             cells = ev.selection.cells if ev is not None else []
             if cells:
                 row_i, col = cells[0]
+            if cells and row_i < len(view):  # a click kept from an earlier, longer table is ignored
                 g = view.iloc[row_i]
                 if col == "books":
                     show_books(snaps, g)
@@ -612,7 +621,7 @@ with tab_totals:
                 return [c] * len(row)
 
             ev = st.dataframe(out.style.apply(_tint, axis=1), width="stretch", hide_index=True, on_select="rerun",
-                              selection_mode="single-cell", key="totals_table",
+                              selection_mode="single-cell", key=table_key("totals_table", view),
                               column_config={"away news": st.column_config.LinkColumn("away news", display_text="news"),
                                              "home news": st.column_config.LinkColumn("home news", display_text="news")})
             st.caption("difference = model total - market total. Positive: model leans Over; negative: Under. "
@@ -621,6 +630,7 @@ with tab_totals:
             cells = ev.selection.cells if ev is not None else []
             if cells:
                 row_i, col = cells[0]
+            if cells and row_i < len(view):  # a click kept from an earlier, longer table is ignored
                 g = view.iloc[row_i]
                 r = p[p["home"].eq(g["home"]) & p["away"].eq(g["away"])].iloc[0]
                 if col == "books":
